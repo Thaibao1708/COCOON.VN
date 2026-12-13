@@ -130,7 +130,7 @@
                   <h2 class="order-card__code">Đơn hàng <span class="order-card__number">#CC-241203-0128</span></h2>
                   <p class="order-card__date">Đặt ngày <time datetime="2026-12-03">03/12/2026</time></p>
                 </div>
-                <p class="order-card__status order-card__status--processing">Đang xử lý</p>
+                <p class="order-status order-status--processing">Đang xử lý</p>
               </div>
               <div class="order-card__products">
                 <ul class="order-card__thumbs" role="list">
@@ -146,7 +146,7 @@
               <div class="order-card__foot">
                 <p class="order-card__total">Tổng cộng <strong class="order-card__price">934.000đ</strong></p>
                 <div class="order-card__actions">
-                  <a class="btn btn--dark order-card__detail" href="#" aria-label="Xem chi tiết đơn hàng CC-241203-0128">Xem chi tiết</a>
+                  <a class="btn btn--dark order-card__detail" href="order-detail.html" aria-label="Xem chi tiết đơn hàng CC-241203-0128">Xem chi tiết</a>
                 </div>
               </div>
             </li>
@@ -156,7 +156,7 @@
                   <h2 class="order-card__code">Đơn hàng <span class="order-card__number">#CC-241122-0094</span></h2>
                   <p class="order-card__date">Đặt ngày <time datetime="2026-11-22">22/11/2026</time></p>
                 </div>
-                <p class="order-card__status order-card__status--shipping">Đang giao hàng</p>
+                <p class="order-status order-status--shipping">Đang giao hàng</p>
               </div>
               <div class="order-card__products">
                 <ul class="order-card__thumbs" role="list">
@@ -181,7 +181,7 @@
                   <h2 class="order-card__code">Đơn hàng <span class="order-card__number">#CC-241105-0051</span></h2>
                   <p class="order-card__date">Đặt ngày <time datetime="2026-11-05">05/11/2026</time></p>
                 </div>
-                <p class="order-card__status order-card__status--delivered">Đã giao</p>
+                <p class="order-status order-status--delivered">Đã giao</p>
               </div>
               <div class="order-card__products">
                 <ul class="order-card__thumbs" role="list">
@@ -206,7 +206,7 @@
                   <h2 class="order-card__code">Đơn hàng <span class="order-card__number">#CC-241018-0027</span></h2>
                   <p class="order-card__date">Đặt ngày <time datetime="2026-10-18">18/10/2026</time></p>
                 </div>
-                <p class="order-card__status order-card__status--delivered">Đã giao</p>
+                <p class="order-status order-status--delivered">Đã giao</p>
               </div>
               <div class="order-card__products">
                 <ul class="order-card__thumbs" role="list">
@@ -458,12 +458,12 @@
     </form>
   </dialog>
 
-  <dialog class="account-dialog thanks-dialog" aria-labelledby="thanks-title" data-thanks-dialog>
-    <div class="thanks-dialog__body">
-      <span class="thanks-dialog__mark" aria-hidden="true"><img src="assets/icons/check-32-white.svg" alt="" width="32" height="32"></span>
+  <dialog class="account-dialog notice-dialog" aria-labelledby="thanks-title" data-thanks-dialog>
+    <div class="notice-dialog__body">
+      <span class="notice-dialog__mark" aria-hidden="true"><img src="assets/icons/check-32-white.svg" alt="" width="32" height="32"></span>
       <h2 class="account-dialog__title" id="thanks-title">Cảm ơn bạn đã đánh giá</h2>
-      <p class="thanks-dialog__text">Đánh giá của bạn sẽ hiển thị sau khi được duyệt. Bạn nhận được 50 điểm Cocoon.</p>
-      <button class="btn btn--primary thanks-dialog__btn" type="button" data-thanks-close>Xong</button>
+      <p class="notice-dialog__text">Đánh giá của bạn sẽ hiển thị sau khi được duyệt. Bạn nhận được 50 điểm Cocoon.</p>
+      <button class="btn btn--primary notice-dialog__btn" type="button" data-thanks-close>Xong</button>
     </div>
   </dialog>
 

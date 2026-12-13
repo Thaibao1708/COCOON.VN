@@ -73,7 +73,7 @@
   color: var(--color-gray-700);
 }
 
-.order-card__status {
+.order-status {
   display: flex;
   flex-shrink: 0;
   align-items: center;
@@ -84,7 +84,7 @@
   color: var(--color-black);
 }
 
-.order-card__status::before {
+.order-status::before {
   content: "";
   width: 0.625rem;
   height: 0.625rem;
@@ -92,15 +92,19 @@
   background-color: var(--color-ink);
 }
 
-.order-card__status--processing::before {
+.order-status--cancelled::before {
+  background-color: var(--color-gray-300);
+}
+
+.order-status--processing::before {
   background-color: var(--color-gold-500);
 }
 
-.order-card__status--delivered {
+.order-status--delivered {
   color: var(--color-success-700);
 }
 
-.order-card__status--delivered::before {
+.order-status--delivered::before {
   background-color: var(--color-success-500);
 }
 
@@ -209,7 +213,7 @@
 .order-card__review:focus-visible,
 .order-card__detail:focus-visible,
 .review-dialog__btn:focus-visible,
-.thanks-dialog__btn:focus-visible {
+.notice-dialog__btn:focus-visible {
   outline: 2px solid var(--color-ink);
   outline-offset: 2px;
 }
@@ -352,11 +356,11 @@
   padding-inline: var(--space-40);
 }
 
-.thanks-dialog {
+.notice-dialog {
   width: min(100% - 2.5rem, 32.5rem);
 }
 
-.thanks-dialog__body {
+.notice-dialog__body {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -364,7 +368,7 @@
   text-align: center;
 }
 
-.thanks-dialog__mark {
+.notice-dialog__mark {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -374,15 +378,31 @@
   background-color: var(--color-gold-500);
 }
 
-.thanks-dialog__text {
+.notice-dialog__mark--warning {
+  width: 4rem;
+  height: 4rem;
+  background-color: var(--color-stone-100);
+}
+
+.notice-dialog__actions {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: var(--space-12);
+}
+
+.notice-dialog__text {
   font-size: var(--font-size-body-m);
   line-height: var(--line-height-body-m);
   color: var(--color-gray-700);
 }
 
-.thanks-dialog__btn {
+.notice-dialog__btn {
   min-height: 3.5rem;
   padding-inline: var(--space-40);
+}
+
+.notice-dialog .btn--primary {
   color: var(--color-white);
 }
 
@@ -409,7 +429,7 @@
     line-height: var(--line-height-body-l);
   }
 
-  .order-card__status,
+  .order-status,
   .order-card__name,
   .order-card__review {
     font-size: var(--font-size-body-m);

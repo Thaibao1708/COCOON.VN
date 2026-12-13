@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đơn hàng #CC-241203-0128 – Cocoon Việt Nam</title>
+  <link rel="preload" href="assets/fonts/Manrope-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/account.css">
+  <link rel="stylesheet" href="css/order-history.css">
+  <link rel="stylesheet" href="css/order-detail.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header__announcement">
+      <p class="header__announcement-text">Miễn phí vận chuyển cho đơn từ 299.000đ</p>
+    </div>
+
+    <div class="header__main">
+      <div class="container">
+        <div class="header__inner">
+          <button class="header__menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false">
+            <img class="header__menu-icon header__menu-icon--mobile" src="assets/icons/menu-mobile.svg" alt="" width="44" height="44">
+            <img class="header__menu-icon header__menu-icon--tablet" src="assets/icons/menu-tablet.svg" alt="" width="26" height="26">
+          </button>
+
+          <a class="header__logo" href="index.html" aria-label="Cocoon – Trang chủ">
+            <picture>
+              <source media="(min-width: 768px)" srcset="assets/images/logo-cocoon.svg">
+              <img class="header__logo-img" src="assets/images/logo-cocoon-mobile.svg" alt="Cocoon Original Vietnam" width="99" height="39">
+            </picture>
+          </a>
+
+          <nav class="header__nav" aria-label="Menu chính">
+            <ul class="header__nav-list">
+              <li><a class="header__nav-link" href="products.html">Sản phẩm</a></li>
+              <li><a class="header__nav-link" href="#">Thương hiệu</a></li>
+              <li><a class="header__nav-link" href="#">Nguyên liệu</a></li>
+              <li><a class="header__nav-link" href="#">Hỗ trợ</a></li>
+            </ul>
+          </nav>
+
+          <div class="header__actions">
+            <a class="header__action" href="#" aria-label="Tìm kiếm">
+              <img class="header__action-icon" src="assets/icons/search.svg" alt="" width="22" height="22">
+            </a>
+            <a class="header__action header__action--account" href="login.html" aria-label="Tài khoản">
+              <img class="header__action-icon" src="assets/icons/user.svg" alt="" width="22" height="22">
+            </a>
+            <button class="header__action" type="button" aria-label="Giỏ hàng" aria-haspopup="dialog" aria-controls="mini-cart" data-mini-cart-open>
+              <img class="header__action-icon" src="assets/icons/bag.svg" alt="" width="22" height="22">
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <nav class="page-breadcrumb page-breadcrumb--always" aria-label="Đường dẫn">
+      <div class="container">
+        <ol class="breadcrumb breadcrumb--dark">
+          <li class="breadcrumb__item"><a class="breadcrumb__link" href="index.html">Trang chủ</a></li>
+          <li class="breadcrumb__item"><span class="breadcrumb__current">Tài khoản</span></li>
+        </ol>
+      </div>
+    </nav>
+
+    <section class="account" aria-labelledby="account-title" data-order-detail>
+      <div class="container account__container">
+        <h2 class="visually-hidden" id="account-title">Chi tiết đơn hàng</h2>
+
+        <div class="account-profile">
+          <img class="account-profile__avatar" src="assets/images/account-avatar.jpg" alt="" width="64" height="64">
+          <div class="account-profile__info">
+            <p class="account-profile__name" data-account-name>Trần Thái Bảo</p>
+            <p class="account-profile__email">tranthaibao@email.com</p>
+          </div>
+        </div>
+
+        <nav class="account-nav" aria-label="Tài khoản">
+          <ul class="account-nav__list" role="list">
+            <li class="account-nav__item">
+              <a class="account-nav__link" href="account.html">
+                <img class="account-nav__icon" src="assets/icons/user-22.svg" alt="" width="22" height="22">
+                <span class="account-nav__label">Hồ sơ và địa chỉ</span>
+                <img class="account-nav__caret" src="assets/icons/caret-right-16.svg" alt="" width="16" height="16">
+              </a>
+            </li>
+            <li class="account-nav__item account-nav__item--current">
+              <a class="account-nav__link account-nav__link--current" href="order-history.html">
+                <img class="account-nav__icon" src="assets/icons/package-ink-22.svg" alt="" width="22" height="22">
+                <span class="account-nav__label">Lịch sử đơn hàng</span>
+                <img class="account-nav__caret" src="assets/icons/caret-right-16.svg" alt="" width="16" height="16">
+              </a>
+            </li>
+            <li class="account-nav__item">
+              <a class="account-nav__link" href="#">
+                <img class="account-nav__icon" src="assets/icons/heart-22.svg" alt="" width="22" height="22">
+                <span class="account-nav__label">Sản phẩm yêu thích</span>
+                <img class="account-nav__caret" src="assets/icons/caret-right-16.svg" alt="" width="16" height="16">
+              </a>
+            </li>
+            <li class="account-nav__item">
+              <a class="account-nav__link" href="#">
+                <img class="account-nav__icon" src="assets/icons/lock-22.svg" alt="" width="22" height="22">
+                <span class="account-nav__label">Đổi mật khẩu</span>
+                <img class="account-nav__caret" src="assets/icons/caret-right-16.svg" alt="" width="16" height="16">
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="account__content account__content--detail">
+          <section class="delivery" aria-labelledby="delivery-title">
+            <div class="delivery__head">
+              <div class="delivery__intro">
+                <h2 class="delivery__title" id="delivery-title">Đơn hàng đang trên đường giao</h2>
+                <p class="delivery__desc">Đơn #CC-241122-0094 – Dự kiến giao ngày 07/12/2026</p>
+              </div>
+              <a class="btn btn--light delivery__btn" href="#">Theo dõi đơn</a>
+            </div>
+            <ol class="delivery__steps" aria-label="Tiến trình đơn #CC-241122-0094">
+              <li class="delivery__step delivery__step--done">
+                <span class="delivery__dot" aria-hidden="true"></span>
+                <span class="delivery__label">Đã đặt hàng</span>
+              </li>
+              <li class="delivery__step delivery__step--done">
+                <span class="delivery__dot" aria-hidden="true"></span>
+                <span class="delivery__label">Đã đóng gói</span>
+              </li>
+              <li class="delivery__step delivery__step--current">
+                <span class="delivery__dot" aria-hidden="true"></span>
+                <span class="delivery__label">Đang giao</span>
+              </li>
+              <li class="delivery__step">
+                <span class="delivery__dot" aria-hidden="true"></span>
+                <span class="delivery__label">Đã giao</span>
+              </li>
+            </ol>
+          </section>
+
+          <div class="order-detail__head">
+            <div class="order-detail__heading">
+              <h1 class="order-detail__title">Đơn hàng <span class="order-card__number">#CC-241203-0128</span></h1>
+              <p class="order-detail__date">Đặt ngày <time datetime="2026-12-03T14:32">03/12/2026 lúc 14:32</time> – 3 sản phẩm</p>
+            </div>
+            <p class="order-status order-status--processing" role="status" data-detail-status>Đang xử lý</p>
+          </div>
+
+          <div class="order-detail__track" data-detail-track>
+            <ol class="order-steps order-steps--detail" aria-label="Tiến trình giao hàng">
+              <li class="order-steps__step order-steps__step--done">
+                <span class="order-steps__icon"><img class="order-steps__img" src="assets/icons/receipt-26.svg" alt="" width="26" height="26"></span>
+                <span class="order-steps__text">
+                  <span class="order-steps__name">Đã đặt hàng</span>
+                  <span class="order-steps__date"><span class="order-detail__gap">03/12</span><span>14:32</span></span>
+                </span>
+              </li>
+              <li class="order-steps__line order-steps__line--done" aria-hidden="true"></li>
+              <li class="order-steps__step">
+                <span class="order-steps__icon"><img class="order-steps__img" src="assets/icons/pack-26.svg" alt="" width="26" height="26"></span>
+                <span class="order-steps__text">
+                  <span class="order-steps__name">Đóng gói</span>
+                  <span class="order-steps__date">Dự kiến 04/12</span>
+                </span>
+              </li>
+              <li class="order-steps__line" aria-hidden="true"></li>
+              <li class="order-steps__step">
+                <span class="order-steps__icon"><img class="order-steps__img" src="assets/icons/truck-26.svg" alt="" width="26" height="26"></span>
+                <span class="order-steps__text">
+                  <span class="order-steps__name">Vận chuyển</span>
+                  <span class="order-steps__date">Dự kiến 05/12</span>
+                </span>
+              </li>
+              <li class="order-steps__line" aria-hidden="true"></li>
+              <li class="order-steps__step">
+                <span class="order-steps__icon"><img class="order-steps__img" src="assets/icons/house-26.svg" alt="" width="26" height="26"></span>
+                <span class="order-steps__text">
+                  <span class="order-steps__name">Giao hàng</span>
+                  <span class="order-steps__date">Dự kiến 06–07/12</span>
+                </span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="order-detail__columns">
+            <section class="order-items" aria-labelledby="order-items-title">
+              <h2 class="order-items__title" id="order-items-title">Sản phẩm đã đặt (3)</h2>
+              <ul class="order-items__list" role="list">
+                <li class="order-item" data-reorder-item data-name="Tinh chất bí đao N7" data-variant="140ml" data-price="295000" data-qty="1">
+                  <img class="order-item__image" src="assets/images/order-son-duong.jpg" alt="" width="80" height="100" loading="lazy">
+                  <div class="order-item__body">
+                    <div class="order-item__info">
+                      <p class="order-item__name">Tinh chất bí đao N7</p>
+                      <p class="order-item__meta"><span>140ml</span><span>SL 1</span></p>
+                    </div>
+                    <p class="order-item__price">295.000đ</p>
+                  </div>
+                </li>
+                <li class="order-item" data-reorder-item data-name="Sữa chống nắng vô cơ Sen Hậu Giang" data-variant="140ml" data-price="340000" data-qty="2">
+                  <img class="order-item__image" src="assets/images/order-sua-chong-nang.jpg" alt="" width="80" height="100" loading="lazy">
+                  <div class="order-item__body">
+                    <div class="order-item__info">
+                      <p class="order-item__name">Sữa chống nắng vô cơ Sen Hậu Giang</p>
+                      <p class="order-item__meta"><span>140ml</span><span>SL 2</span></p>
+                    </div>
+                    <p class="order-item__price">680.000đ</p>
+                  </div>
+                </li>
+                <li class="order-item" data-reorder-item data-name="Dầu gội bưởi không sulfate" data-variant="5g" data-price="59000" data-qty="1">
+                  <img class="order-item__image" src="assets/images/order-dau-goi-buoi.jpg" alt="" width="80" height="100" loading="lazy">
+                  <div class="order-item__body">
+                    <div class="order-item__info">
+                      <p class="order-item__name">Dầu gội bưởi không sulfate</p>
+                      <p class="order-item__meta"><span>5g</span><span>SL 1</span></p>
+                    </div>
+                    <p class="order-item__price">59.000đ</p>
+                  </div>
+                </li>
+              </ul>
+            </section>
+
+            <div class="order-detail__aside">
+              <section class="order-info" aria-labelledby="order-address-title">
+                <div class="order-info__head">
+                  <img src="assets/icons/map-pin-28.svg" alt="" width="28" height="28">
+                  <h2 class="order-info__title" id="order-address-title">Địa chỉ nhận hàng</h2>
+                </div>
+                <p class="order-info__main">Trần Thái Bảo&ensp;|&ensp;0768686868</p>
+                <p class="order-info__sub">20 Ngô Y Linh, phường An Lạc, TP. Hồ Chí Minh</p>
+              </section>
+
+              <section class="order-info" aria-labelledby="order-payment-title">
+                <div class="order-info__head">
+                  <img src="assets/icons/credit-card-28.svg" alt="" width="28" height="28">
+                  <h2 class="order-info__title" id="order-payment-title">Thanh toán</h2>
+                </div>
+                <p class="order-info__main">Thanh toán khi nhận hàng (COD)</p>
+                <p class="order-info__sub">Giao hàng tiêu chuẩn&ensp;| 2–3 ngày làm việc</p>
+              </section>
+
+              <section class="order-info order-info--summary" aria-labelledby="order-summary-title">
+                <h2 class="order-info__title" id="order-summary-title">Tổng kết</h2>
+                <dl class="order-summary">
+                  <div class="order-summary__row">
+                    <dt class="order-summary__label">Tạm tính</dt>
+                    <dd class="order-summary__value">934.000đ</dd>
+                  </div>
+                  <div class="order-summary__row">
+                    <dt class="order-summary__label">Phí vận chuyển</dt>
+                    <dd class="order-summary__value">Miễn phí</dd>
+                  </div>
+                  <div class="order-summary__row">
+                    <dt class="order-summary__label">Giảm giá (WELLCOME)</dt>
+                    <dd class="order-summary__value">-----</dd>
+                  </div>
+                  <div class="order-summary__row order-summary__row--total">
+                    <dt class="order-summary__label">Tổng cộng</dt>
+                    <dd class="order-summary__value">934.000đ</dd>
+                  </div>
+                </dl>
+              </section>
+
+              <div class="order-detail__actions">
+                <button class="btn order-detail__rebuy" type="button" data-reorder>Mua lại đơn hàng</button>
+                <button class="order-detail__cancel" type="button" data-cancel-open>Hủy đơn hàng</button>
+              </div>
+
+              <p class="order-detail__help">
+                <img src="assets/icons/question-18.svg" alt="" width="18" height="18">
+                <span>Cần hỗ trợ về đơn hàng này?</span>
+                <a class="order-detail__contact" href="#">Liên hệ chúng tôi</a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <a class="account-logout" href="login.html">
+          <img src="assets/icons/sign-out-22.svg" alt="" width="22" height="22">
+          Đăng xuất
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__columns">
+        <div class="footer__col footer__col--about">
+          <a class="footer__logo" href="index.html" aria-label="Cocoon – Trang chủ">
+            <picture>
+              <source media="(min-width: 768px)" srcset="assets/images/logo-cocoon-footer.svg" width="244" height="96">
+              <img class="footer__logo-img" src="assets/images/logo-cocoon-footer-mobile.svg" alt="Cocoon Original Vietnam" width="129" height="44">
+            </picture>
+          </a>
+          <p class="footer__desc">Mỗi sản phẩm của Cocoon là sự kết hợp giữa nguyên liệu bản địa Việt Nam và công thức thuần chay, an toàn cho làn da.</p>
+        </div>
+
+        <nav class="footer__col" aria-labelledby="footer-heading-products">
+          <h2 class="footer__heading" id="footer-heading-products">Sản phẩm</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="#">Chăm sóc da mặt</a></li>
+            <li><a class="footer__link" href="#">Chăm sóc tóc</a></li>
+            <li><a class="footer__link" href="#">Chăm sóc cơ thể</a></li>
+            <li><a class="footer__link" href="#">Chăm sóc môi</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col footer__col--info" aria-labelledby="footer-heading-info">
+          <h2 class="footer__heading" id="footer-heading-info">Thông tin</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="#">Câu chuyện thương hiệu</a></li>
+            <li><a class="footer__link" href="#">Chứng nhận</a></li>
+            <li><a class="footer__link" href="#">Thư viện nguyên liệu</a></li>
+            <li><a class="footer__link" href="#">Bài viết</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col" aria-labelledby="footer-heading-support">
+          <h2 class="footer__heading" id="footer-heading-support">Hỗ trợ</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="#">Câu hỏi thường gặp</a></li>
+            <li><a class="footer__link" href="#">Đổi trả hàng</a></li>
+            <li><a class="footer__link" href="#">Vận chuyển</a></li>
+            <li><a class="footer__link" href="#">Liên hệ</a></li>
+            <li><a class="footer__link" href="#">Chính sách</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copyright">© 2026 Cocoon Việt Nam</p>
+        <ul class="footer__social" aria-label="Mạng xã hội">
+          <li>
+            <a class="footer__social-link" href="#" aria-label="Facebook">
+              <img class="footer__social-icon" src="assets/icons/facebook.svg" alt="" width="20" height="20">
+            </a>
+          </li>
+          <li>
+            <a class="footer__social-link" href="#" aria-label="Instagram">
+              <img class="footer__social-icon" src="assets/icons/instagram.svg" alt="" width="20" height="20">
+            </a>
+          </li>
+          <li>
+            <a class="footer__social-link" href="#" aria-label="YouTube">
+              <img class="footer__social-icon" src="assets/icons/youtube.svg" alt="" width="20" height="20">
+            </a>
+          </li>
+          <li>
+            <a class="footer__social-link" href="#" aria-label="TikTok">
+              <img class="footer__social-icon" src="assets/icons/tiktok.svg" alt="" width="20" height="20">
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mini-cart" id="mini-cart" data-mini-cart>
+    <div class="mini-cart__overlay" data-mini-cart-close></div>
+    <section class="mini-cart__panel" role="dialog" aria-modal="true" aria-labelledby="mini-cart-title" tabindex="-1">
+      <header class="mini-cart__head">
+        <h2 class="mini-cart__title" id="mini-cart-title">Giỏ hàng (<span data-mini-cart-count>0</span>)</h2>
+        <button class="mini-cart__close" type="button" aria-label="Đóng giỏ hàng" data-mini-cart-close>
+          <img src="assets/icons/close-24.svg" alt="" width="24" height="24">
+        </button>
+      </header>
+
+      <div class="mini-cart__offer" data-mini-cart-offer>
+        <div class="mini-cart__offer-card">
+          <div class="mini-cart__notice">
+            <img class="mini-cart__notice-icon" src="assets/icons/truck-24.svg" alt="" width="24" height="24">
+            <p class="mini-cart__message" data-mini-cart-message aria-live="polite">Đơn hàng được miễn phí vận chuyển</p>
+            <p class="mini-cart__threshold">Đơn từ 299.000đ</p>
+          </div>
+          <div class="mini-cart__progress" role="progressbar" aria-label="Tiến độ miễn phí vận chuyển" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" data-mini-cart-progress>
+            <span class="mini-cart__progress-bar" data-mini-cart-bar></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mini-cart__body">
+        <ul class="mini-cart__list" role="list" data-mini-cart-list></ul>
+        <p class="mini-cart__empty" data-mini-cart-empty hidden>Giỏ hàng của bạn đang trống.</p>
+      </div>
+
+      <footer class="mini-cart__foot" data-mini-cart-foot>
+        <p class="mini-cart__subtotal">
+          <span class="mini-cart__subtotal-label">Tạm tính</span>
+          <span class="mini-cart__subtotal-value" data-mini-cart-subtotal>0đ</span>
+        </p>
+        <a class="btn btn--dark mini-cart__checkout" href="checkout.html">Thanh toán</a>
+        <a class="mini-cart__view" href="cart.html">Xem giỏ hàng</a>
+      </footer>
+    </section>
+
+    <template data-mini-cart-template>
+      <li class="cart-line">
+        <div class="cart-line__media">
+          <img class="cart-line__img" src="" alt="" width="88" height="110" loading="lazy">
+        </div>
+        <div class="cart-line__body">
+          <p class="cart-line__name"></p>
+          <p class="cart-line__variant"></p>
+          <div class="cart-line__row">
+            <div class="qty qty--sm">
+              <button class="qty__btn" type="button" data-qty-step="-1">
+                <img src="assets/icons/minus-14.svg" alt="" width="14" height="14">
+              </button>
+              <input class="qty__input" type="number" min="1" max="99" inputmode="numeric">
+              <button class="qty__btn" type="button" data-qty-step="1">
+                <img src="assets/icons/plus-14.svg" alt="" width="14" height="14">
+              </button>
+            </div>
+            <p class="cart-line__price"></p>
+          </div>
+        </div>
+      </li>
+    </template>
+  </div>
+
+  <dialog class="account-dialog notice-dialog" aria-labelledby="cancel-title" data-cancel-dialog>
+    <div class="notice-dialog__body">
+      <span class="notice-dialog__mark notice-dialog__mark--warning" aria-hidden="true"><img src="assets/icons/warning-28.svg" alt="" width="28" height="28"></span>
+      <h2 class="account-dialog__title" id="cancel-title">Hủy đơn hàng?</h2>
+      <p class="notice-dialog__text">Đơn #CC-241203-0128 sẽ bị hủy và không thể khôi phục. Tiền sẽ được hoàn trong 3–5 ngày.</p>
+      <div class="notice-dialog__actions">
+        <button class="btn btn--primary notice-dialog__btn" type="button" data-cancel-confirm>Xác nhận hủy đơn</button>
+        <button class="btn btn--outline notice-dialog__btn" type="button" data-cancel-close autofocus>Giữ đơn hàng</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

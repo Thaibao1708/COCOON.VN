@@ -515,6 +515,14 @@ const initMiniCart = () => {
     };
   };
 
+  const fromOrder = () => Array.from(document.querySelectorAll('[data-reorder-item]'), (item) => ({
+    name: item.dataset.name,
+    variant: item.dataset.variant,
+    price: Number(item.dataset.price),
+    qty: Number(item.dataset.qty),
+    image: item.querySelector('img').getAttribute('src'),
+  }));
+
   const add = (product, trigger) => {
     cart.add(product);
     open(trigger);
@@ -534,7 +542,16 @@ const initMiniCart = () => {
     }
 
     const detailButton = event.target.closest('[data-cart-add]');
-    if (detailButton) add(fromDetail(), detailButton);
+    if (detailButton) {
+      add(fromDetail(), detailButton);
+      return;
+    }
+
+    const reorderButton = event.target.closest('[data-reorder]');
+    if (reorderButton) {
+      fromOrder().reverse().forEach((product) => cart.add(product));
+      open(reorderButton);
+    }
   });
 
   root.addEventListener('click', (event) => {
@@ -1453,12 +1470,16 @@ initAccount();
 
 const RATING_LABELS = { 1: 'Tệ', 2: 'Chưa tốt', 3: 'Bình thường', 4: 'Khá', 5: 'Tốt' };
 
+const fillAccountName = (page) => {
+  const profile = readStore(PROFILE_KEY, null);
+  if (profile && profile.name) page.querySelector('[data-account-name]').textContent = profile.name;
+};
+
 const initOrders = () => {
   const page = document.querySelector('[data-orders]');
   if (!page) return;
 
-  const profile = readStore(PROFILE_KEY, null);
-  if (profile && profile.name) page.querySelector('[data-account-name]').textContent = profile.name;
+  fillAccountName(page);
 
   const filters = [...page.querySelectorAll('[data-order-filter]')];
   const orders = [...page.querySelectorAll('[data-order-status]')];
@@ -1535,3 +1556,28 @@ const initOrders = () => {
 };
 
 initOrders();
+
+const initOrderDetail = () => {
+  const page = document.querySelector('[data-order-detail]');
+  if (!page) return;
+
+  fillAccountName(page);
+
+  const dialog = document.querySelector('[data-cancel-dialog]');
+  const openButton = page.querySelector('[data-cancel-open]');
+  const status = page.querySelector('[data-detail-status]');
+
+  openButton.addEventListener('click', () => dialog.showModal());
+  dialog.querySelector('[data-cancel-close]').addEventListener('click', () => dialog.close());
+
+  dialog.querySelector('[data-cancel-confirm]').addEventListener('click', () => {
+    status.textContent = 'Đã hủy';
+    status.classList.replace('order-status--processing', 'order-status--cancelled');
+    page.querySelector('[data-detail-track]').hidden = true;
+    openButton.hidden = true;
+    dialog.close();
+    page.querySelector('[data-reorder]').focus();
+  });
+};
+
+initOrderDetail();
