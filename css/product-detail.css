@@ -716,59 +716,6 @@
   }
 }
 
-.pdp-related {
-  padding-bottom: var(--space-40);
-}
-
-.pdp-related__more {
-  display: none;
-}
-
-.pdp-related__list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-16);
-  margin-top: var(--space-20);
-}
-
-.pdp-related .product-card__rating {
-  display: none;
-}
-
-.pdp-related .product-card__name {
-  min-height: 0;
-}
-
-@media (min-width: 768px) {
-  .pdp-related {
-    padding-bottom: var(--space-64);
-  }
-
-  .pdp-related__more {
-    display: block;
-  }
-
-  .pdp-related__list {
-    gap: var(--space-24);
-    margin-top: var(--space-40);
-  }
-
-  .pdp-related .product-card__rating {
-    display: flex;
-  }
-}
-
-@media (min-width: 1024px) {
-  .pdp-related {
-    padding-bottom: clamp(var(--space-64), 5vw, var(--space-96));
-  }
-
-  .pdp-related__list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin-top: clamp(var(--space-40), 2.5vw, var(--space-48));
-  }
-}
-
 .pdp-gallery__badge,
 .pdp-gallery__fav {
   position: absolute;
