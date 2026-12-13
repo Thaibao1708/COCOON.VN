@@ -4,16 +4,58 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Landing page Sữa chống nắng vô cơ Sen Hậu Giang</title>
+  <link rel="preload" href="assets/fonts/Manrope-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
 </head>
 <body>
 
-  <!-- Header / Navbar Section -->
+  <!-- Header (Figma: 1. Đầu trang) -->
   <header class="header">
-    <div class="container">
-      <!-- Navbar content goes here -->hello wordß
+    <div class="header__announcement">
+      <p class="header__announcement-text">Miễn phí vận chuyển cho đơn từ 299.000đ</p>
+    </div>
+
+    <div class="header__main">
+      <div class="container">
+        <div class="header__inner">
+          <button class="header__menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false">
+            <img class="header__menu-icon header__menu-icon--mobile" src="assets/icons/menu-mobile.svg" alt="" width="44" height="44">
+            <img class="header__menu-icon header__menu-icon--tablet" src="assets/icons/menu-tablet.svg" alt="" width="26" height="26">
+          </button>
+
+          <a class="header__logo" href="index.html" aria-label="Cocoon – Trang chủ">
+            <picture>
+              <source media="(min-width: 768px)" srcset="assets/images/logo-cocoon.svg">
+              <img class="header__logo-img" src="assets/images/logo-cocoon-mobile.svg" alt="Cocoon Original Vietnam" width="99" height="39">
+            </picture>
+          </a>
+
+          <nav class="header__nav" aria-label="Menu chính">
+            <ul class="header__nav-list">
+              <li><a class="header__nav-link" href="#">Sản phẩm</a></li>
+              <li><a class="header__nav-link" href="#">Thương hiệu</a></li>
+              <li><a class="header__nav-link" href="#">Nguyên liệu</a></li>
+              <li><a class="header__nav-link" href="#">Hỗ trợ</a></li>
+            </ul>
+          </nav>
+
+          <div class="header__actions">
+            <a class="header__action" href="#" aria-label="Tìm kiếm">
+              <img class="header__action-icon" src="assets/icons/search.svg" alt="" width="22" height="22">
+            </a>
+            <a class="header__action header__action--account" href="#" aria-label="Tài khoản">
+              <img class="header__action-icon" src="assets/icons/user.svg" alt="" width="22" height="22">
+            </a>
+            <a class="header__action" href="#" aria-label="Giỏ hàng">
+              <img class="header__action-icon" src="assets/icons/bag.svg" alt="" width="22" height="22">
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
 

@@ -2,7 +2,8 @@ body {
   font-family: var(--font-family-base);
   color: var(--color-text-main);
   background-color: var(--color-bg);
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-body-s);
+  line-height: var(--line-height-body-s);
 }
 
 .container {
@@ -10,4 +11,16 @@ body {
   max-width: var(--container-max-width);
   margin-inline: auto;
   padding-inline: var(--container-padding);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--container-padding-tablet);
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding-inline: var(--container-padding-desktop);
+  }
 }

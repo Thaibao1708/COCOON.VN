@@ -1,0 +1,180 @@
+/* ==========================================================================
+   COMPONENTS DÙNG CHUNG
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   HEADER – Figma "1. Đầu trang"
+   Mobile 390 (1019:5332) · Tablet 768 (966:5957) · Desktop 1920 (597:846)
+   -------------------------------------------------------------------------- */
+
+/* Thanh thông báo: chỉ có trên desktop */
+.header__announcement {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  height: 2.375rem; /* 38px */
+  background-color: var(--color-black);
+}
+
+.header__announcement-text {
+  font-size: var(--font-size-body-s);
+  line-height: var(--line-height-body-s);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-white);
+}
+
+.header__main {
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-stone-200);
+}
+
+/* Mobile: icon có vùng chạm 44px, lề trực quan 12px (= lề container 20px − 8px) */
+.header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-inline: calc(var(--space-8) * -1);
+  padding-block: 0.625rem; /* 10px */
+}
+
+.header__menu-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.header__menu-icon {
+  width: 2.75rem; /* 44px */
+  height: 2.75rem;
+}
+
+.header__menu-icon--tablet {
+  display: none;
+}
+
+.header__logo {
+  display: flex;
+  flex: 1 0 0;
+  justify-content: center;
+  min-width: 0;
+}
+
+.header__logo-img {
+  width: 6.1875rem; /* 99px */
+  height: 2.4375rem; /* 39px */
+}
+
+/* Menu chính: chỉ hiện ở desktop */
+.header__nav {
+  display: none;
+}
+
+.header__nav-list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-48);
+}
+
+.header__nav-link {
+  font-size: var(--font-size-body-m);
+  line-height: var(--line-height-body-m);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-black);
+  white-space: nowrap;
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+.header__action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem; /* vùng chạm 44px trên mobile */
+  height: 2.75rem;
+}
+
+/* Mobile không có icon tài khoản */
+.header__action--account {
+  display: none;
+}
+
+.header__action-icon {
+  width: 1.375rem; /* 22px */
+  height: 1.375rem;
+}
+
+/* ---------- Tablet ≥ 768 ---------- */
+@media (min-width: 768px) {
+  .header__inner {
+    gap: var(--space-16);
+    margin-inline: 0;
+    padding-block: 0;
+  }
+
+  .header__menu-icon--mobile {
+    display: none;
+  }
+
+  .header__menu-icon--tablet {
+    display: block;
+    width: 1.625rem; /* 26px */
+    height: 1.625rem;
+  }
+
+  .header__logo {
+    justify-content: flex-start;
+  }
+
+  .header__logo-img {
+    width: 12.375rem; /* 198px */
+    height: 4.875rem; /* 78px */
+  }
+
+  .header__actions {
+    gap: var(--space-24);
+  }
+
+  .header__action {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  .header__action--account {
+    display: flex;
+  }
+}
+
+/* ---------- Desktop ≥ 1024 ---------- */
+@media (min-width: 1024px) {
+  .header__announcement {
+    display: flex;
+  }
+
+  .header__inner {
+    gap: 0;
+    height: 5.4375rem; /* 87px + viền 1px = 88px như Figma */
+  }
+
+  .header__menu-toggle {
+    display: none;
+  }
+
+  .header__nav {
+    display: block;
+  }
+
+  .header__actions {
+    flex: 1 0 0;
+    min-width: 0;
+  }
+}
