@@ -1015,13 +1015,12 @@ const initPasswordToggles = () => {
 
 initPasswordToggles();
 
-const initAuth = () => {
+const initAuthTabs = () => {
   const page = document.querySelector('[data-auth]');
   if (!page) return;
 
   const tabs = Array.from(page.querySelectorAll('[data-auth-tab]'));
-  const forms = Array.from(page.querySelectorAll('[data-auth-form]'));
-  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const forms = Array.from(page.querySelectorAll('[data-auth-tab-panel]'));
 
   const select = (name, focus) => {
     tabs.forEach((tab) => {
@@ -1031,7 +1030,7 @@ const initAuth = () => {
       if (active && focus) tab.focus();
     });
     forms.forEach((form) => {
-      form.hidden = form.dataset.authForm !== name;
+      form.hidden = form.dataset.authTabPanel !== name;
     });
   };
 
@@ -1052,6 +1051,15 @@ const initAuth = () => {
   });
 
   select(window.location.hash === '#register' ? 'register' : 'login', false);
+};
+
+const authHandlers = {};
+
+const initAuth = () => {
+  const forms = Array.from(document.querySelectorAll('[data-auth-form]'));
+  if (forms.length === 0) return;
+
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   const rules = {
     name: (field) => (field.value.trim() ? '' : 'Bạn hãy nhập họ và tên.'),
@@ -1086,7 +1094,9 @@ const initAuth = () => {
         invalid[0].focus();
         return;
       }
-      window.location.href = form.getAttribute('action');
+      const handler = authHandlers[form.dataset.authForm];
+      if (handler) handler(form);
+      else window.location.href = form.getAttribute('action');
     });
 
     form.addEventListener('input', (event) => {
@@ -1099,4 +1109,55 @@ const initAuth = () => {
   });
 };
 
+const initRecover = () => {
+  const page = document.querySelector('[data-recover]');
+  if (!page) return;
+
+  const COOLDOWN = 45;
+  const formStep = page.querySelector('[data-recover-step="form"]');
+  const sentStep = page.querySelector('[data-recover-step="sent"]');
+  const resend = page.querySelector('[data-recover-resend]');
+  const status = page.querySelector('[data-recover-status]');
+  let timer;
+
+  const startCooldown = () => {
+    let left = COOLDOWN;
+    resend.disabled = true;
+    clearInterval(timer);
+    const render = () => {
+      resend.textContent = `Gửi lại sau 00:${String(left).padStart(2, '0')}`;
+    };
+    render();
+    timer = setInterval(() => {
+      left -= 1;
+      if (left > 0) {
+        render();
+        return;
+      }
+      clearInterval(timer);
+      resend.disabled = false;
+      resend.textContent = 'Gửi lại';
+    }, 1000);
+  };
+
+  authHandlers.forgot = (form) => {
+    page.querySelector('[data-recover-email]').textContent = form.elements.email.value.trim();
+    formStep.hidden = true;
+    sentStep.hidden = false;
+    page.querySelector('[data-recover-heading]').focus();
+    startCooldown();
+  };
+
+  resend.addEventListener('click', () => {
+    status.textContent = 'Đã gửi lại email đặt lại mật khẩu.';
+    startCooldown();
+    resend.focus();
+    setTimeout(() => {
+      status.textContent = '';
+    }, 3000);
+  });
+};
+
+initAuthTabs();
+initRecover();
 initAuth();
