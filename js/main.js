@@ -173,3 +173,15 @@ const initFilterChips = () => {
 };
 
 initFilterChips();
+
+const initLoadMore = () => {
+  const list = document.querySelector('.plp-grid__list');
+  const button = document.querySelector('.plp-grid__more-btn');
+  if (!list || !button) return;
+
+  button.addEventListener('click', () => {
+    list.classList.add('plp-grid__list--expanded');
+  });
+};
+
+initLoadMore();
