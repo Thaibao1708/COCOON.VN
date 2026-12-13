@@ -1,5 +1,5 @@
 :root {
-  /* Colors */
+
   --color-gold-100: #ede2cd;
   --color-gold-500: #c5a25d;
   --color-gold-600: #b39355;
@@ -33,7 +33,7 @@
   --color-bg: var(--color-white);
   --color-text-main: var(--color-ink);
 
-  /* Typography */
+
   --font-family-base: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-family-display: 'Playfair', Georgia, 'Times New Roman', serif;
 
@@ -73,7 +73,7 @@
   --letter-spacing-6: 0.06em;
   --letter-spacing-8: 0.08em;
 
-  /* Spacing */
+ 
   --space-0: 0;
   --space-2: 0.125rem;
   --space-4: 0.25rem;
@@ -91,16 +91,16 @@
   --space-96: 6rem;
   --space-120: 7.5rem;
 
-  /* Radius */
+
   --radius-4: 0.25rem;
   --radius-8: 0.5rem;
   --radius-full: 999px;
 
-  /* Shadow */
+
   --shadow-medium: 0 0 2rem rgba(0, 0, 0, 0.18);
   --shadow-large: 0 2rem 4rem rgba(0, 0, 0, 0.14);
 
-  /* Layout */
+
   --container-max-width: 120rem;
   --container-padding: var(--space-20);
   --container-padding-tablet: var(--space-48);
@@ -110,7 +110,7 @@
   --section-padding-block-tablet: var(--space-64);
   --section-padding-block-desktop: var(--space-96);
 
-  /* Transitions */
+
   --transition-fast: 0.15s ease;
   --transition-normal: 0.25s ease;
 }
