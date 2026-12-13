@@ -110,6 +110,10 @@
   flex-shrink: 0;
 }
 
+.account-nav__caret--down {
+  transform: rotate(90deg);
+}
+
 .account__content {
   order: 2;
   display: flex;
@@ -538,6 +542,10 @@
 }
 
 @media (min-width: 1024px) {
+  .account-nav__caret--down {
+    transform: none;
+  }
+
   .account {
     padding-block: var(--space-40) var(--space-96);
   }

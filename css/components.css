@@ -2000,3 +2000,76 @@
     padding-top: var(--space-32);
   }
 }
+
+.password-rules {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-16);
+  background-color: var(--color-stone-50);
+}
+
+.password-rules__title {
+  font-size: var(--font-size-body-s);
+  line-height: var(--line-height-body-s);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-black);
+}
+
+.password-rules__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.password-rules__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  font-size: var(--font-size-body-s);
+  line-height: var(--line-height-body-s);
+  color: var(--color-black);
+}
+
+.password-rules__mark {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1px solid var(--color-gray-300);
+  border-radius: var(--radius-full);
+  background-color: var(--color-white);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.password-rules__icon {
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.password-rules__item--met .password-rules__mark {
+  border-color: var(--color-gold-500);
+  background-color: var(--color-gold-500);
+}
+
+.password-rules__item--met .password-rules__icon {
+  opacity: 1;
+}
+
+@media (min-width: 768px) {
+  .password-rules {
+    gap: var(--space-16);
+    padding: var(--space-24);
+  }
+
+  .password-rules__title {
+    font-size: var(--font-size-body-m);
+    line-height: var(--line-height-body-m);
+  }
+
+  .password-rules__list {
+    gap: var(--space-16);
+  }
+}

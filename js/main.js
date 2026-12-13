@@ -1098,8 +1098,11 @@ const initAuth = () => {
       return field.value.length >= (Number(field.getAttribute('minlength')) || 1) ? '' : `Mật khẩu cần tối thiểu ${field.getAttribute('minlength')} ký tự.`;
     },
     terms: (field) => (field.checked ? '' : 'Bạn cần đồng ý với điều khoản để tạo tài khoản.'),
+    'current-password': (field) => (field.value ? '' : 'Bạn hãy nhập mật khẩu hiện tại.'),
     'new-password': (field) => {
       if (!field.value) return 'Bạn hãy nhập mật khẩu mới.';
+      const current = field.form.elements['current-password'];
+      if (current && current.value === field.value) return 'Mật khẩu mới cần khác mật khẩu hiện tại.';
       const passed = Object.values(PASSWORD_RULES).every((rule) => rule(field.value));
       return passed ? '' : 'Mật khẩu chưa đáp ứng đủ các điều kiện bên dưới.';
     },
@@ -1192,12 +1195,9 @@ const initRecover = () => {
   });
 };
 
-const initReset = () => {
-  const page = document.querySelector('[data-reset]');
-  if (!page) return;
-
-  const password = page.querySelector('#new-password');
-  const items = Array.from(page.querySelectorAll('[data-password-rule]'));
+const bindPasswordRules = (scope) => {
+  const password = scope.querySelector('#new-password');
+  const items = Array.from(scope.querySelectorAll('[data-password-rule]'));
 
   const update = () => {
     items.forEach((item) => {
@@ -1209,11 +1209,51 @@ const initReset = () => {
 
   password.addEventListener('input', update);
   update();
+  return update;
+};
+
+const initReset = () => {
+  const page = document.querySelector('[data-reset]');
+  if (!page) return;
+
+  bindPasswordRules(page);
 
   authHandlers.reset = () => {
     page.querySelector('[data-reset-step="form"]').hidden = true;
     page.querySelector('[data-reset-step="done"]').hidden = false;
     page.querySelector('[data-reset-heading]').focus();
+  };
+};
+
+const initChangePassword = () => {
+  const page = document.querySelector('[data-password-page]');
+  if (!page) return;
+
+  const form = page.querySelector('[data-auth-form="change"]');
+  const status = page.querySelector('[data-password-status]');
+  const updateRules = bindPasswordRules(page);
+  let timer;
+
+  const clear = () => {
+    Array.from(form.querySelectorAll('.form-field__input')).forEach((field) => showFieldError(field, ''));
+    form.querySelectorAll('[data-password-toggle][aria-pressed="true"]').forEach((toggle) => toggle.click());
+    updateRules();
+  };
+
+  form.addEventListener('reset', () => {
+    status.textContent = '';
+    setTimeout(clear);
+  });
+
+  authHandlers.change = () => {
+    form.reset();
+    setTimeout(() => {
+      status.textContent = 'Đã cập nhật mật khẩu.';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        status.textContent = '';
+      }, 3000);
+    });
   };
 };
 
@@ -1581,3 +1621,12 @@ const initOrderDetail = () => {
 };
 
 initOrderDetail();
+
+initChangePassword();
+
+const initPasswordPageName = () => {
+  const page = document.querySelector('[data-password-page]');
+  if (page) fillAccountName(page);
+};
+
+initPasswordPageName();
