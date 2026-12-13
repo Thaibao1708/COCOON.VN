@@ -92,7 +92,7 @@
               </a>
             </li>
             <li class="account-nav__item">
-              <a class="account-nav__link" href="#">
+              <a class="account-nav__link" href="order-history.html">
                 <img class="account-nav__icon" src="assets/icons/package-ink-22.svg" alt="" width="22" height="22">
                 <span class="account-nav__label">Lịch sử đơn hàng</span>
                 <img class="account-nav__caret" src="assets/icons/caret-right-16.svg" alt="" width="16" height="16">
@@ -350,11 +350,11 @@
     </template>
   </div>
 
-  <dialog class="address-dialog" aria-labelledby="address-dialog-title" data-address-dialog>
-    <form class="address-dialog__form" method="post" novalidate data-address-form>
-      <div class="address-dialog__head">
-        <h2 class="address-dialog__title" id="address-dialog-title" data-address-dialog-title>Thêm địa chỉ mới</h2>
-        <button class="address-dialog__close" type="button" aria-label="Đóng" data-address-close>
+  <dialog class="account-dialog address-dialog" aria-labelledby="address-dialog-title" data-address-dialog>
+    <form class="account-dialog__form" method="post" novalidate data-address-form>
+      <div class="account-dialog__head">
+        <h2 class="account-dialog__title" id="address-dialog-title" data-address-dialog-title>Thêm địa chỉ mới</h2>
+        <button class="account-dialog__close" type="button" aria-label="Đóng" data-address-close>
           <img src="assets/icons/close-24.svg" alt="" width="24" height="24">
         </button>
       </div>
@@ -407,9 +407,9 @@
         <span class="check__label">Đặt làm địa chỉ mặc định</span>
       </label>
 
-      <div class="address-dialog__actions">
-        <button class="btn btn--primary address-dialog__btn" type="submit">Lưu địa chỉ</button>
-        <button class="btn btn--outline address-dialog__btn" type="button" data-address-close>Hủy</button>
+      <div class="account-dialog__actions">
+        <button class="btn btn--primary account-dialog__btn" type="submit">Lưu địa chỉ</button>
+        <button class="btn btn--outline account-dialog__btn" type="button" data-address-close>Hủy</button>
       </div>
     </form>
   </dialog>

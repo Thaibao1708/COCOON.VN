@@ -1450,3 +1450,88 @@ const initAccount = () => {
 };
 
 initAccount();
+
+const RATING_LABELS = { 1: 'Tệ', 2: 'Chưa tốt', 3: 'Bình thường', 4: 'Khá', 5: 'Tốt' };
+
+const initOrders = () => {
+  const page = document.querySelector('[data-orders]');
+  if (!page) return;
+
+  const profile = readStore(PROFILE_KEY, null);
+  if (profile && profile.name) page.querySelector('[data-account-name]').textContent = profile.name;
+
+  const filters = [...page.querySelectorAll('[data-order-filter]')];
+  const orders = [...page.querySelectorAll('[data-order-status]')];
+
+  filters.forEach((filter) => {
+    filter.addEventListener('click', () => {
+      const status = filter.dataset.orderFilter;
+      filters.forEach((item) => item.setAttribute('aria-pressed', String(item === filter)));
+      orders.forEach((order) => {
+        order.hidden = status !== 'all' && order.dataset.orderStatus !== status;
+      });
+    });
+  });
+
+  const dialog = document.querySelector('[data-review-dialog]');
+  const thanks = document.querySelector('[data-thanks-dialog]');
+  const form = dialog.querySelector('[data-review-form]');
+  const ratingText = form.querySelector('[data-review-rating-text]');
+  const stars = [...form.querySelectorAll('input[name="rating"]')];
+  const photos = [...form.querySelectorAll('.review-photo')];
+  let trigger;
+
+  const paintStars = () => {
+    const rating = Number(form.elements.rating.value);
+    stars.forEach((star) => star.parentElement.classList.toggle('review-stars__item--off', Number(star.value) > rating));
+    ratingText.textContent = RATING_LABELS[rating];
+  };
+
+  const showPhoto = (slot, file) => {
+    const preview = slot.querySelector('.review-photo__preview');
+    if (preview.src) URL.revokeObjectURL(preview.src);
+    if (file) preview.src = URL.createObjectURL(file);
+    else preview.removeAttribute('src');
+    preview.hidden = !file;
+  };
+
+  form.addEventListener('change', (event) => {
+    if (event.target.name === 'rating') paintStars();
+    if (event.target.type === 'file') showPhoto(event.target.parentElement, event.target.files[0]);
+  });
+
+  page.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-review-open]');
+    if (!button) return;
+    trigger = button;
+    form.reset();
+    photos.forEach((slot) => showPhoto(slot));
+    paintStars();
+    const { reviewName, reviewSize, reviewCode, reviewImage } = button.dataset;
+    form.querySelector('[data-review-product-name]').textContent = reviewName;
+    form.querySelector('[data-review-product-size]').textContent = reviewSize;
+    form.querySelector('[data-review-product-code]').textContent = `#${reviewCode}`;
+    form.querySelector('[data-review-product-image]').src = reviewImage;
+    dialog.showModal();
+  });
+
+  dialog.querySelectorAll('[data-review-close]').forEach((button) => {
+    button.addEventListener('click', () => dialog.close());
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    dialog.close();
+    trigger.textContent = 'Đã đánh giá';
+    trigger.disabled = true;
+    thanks.showModal();
+  });
+
+  thanks.querySelector('[data-thanks-close]').addEventListener('click', () => thanks.close());
+
+  thanks.addEventListener('close', () => {
+    trigger.closest('[data-order-status]').querySelector('.order-card__detail').focus();
+  });
+};
+
+initOrders();
