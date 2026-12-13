@@ -76,3 +76,70 @@ const initOffersAutoplay = () => {
 };
 
 initOffersAutoplay();
+
+const initScrollProgress = () => {
+  const track = document.querySelector('.new-products__track');
+  const bar = document.querySelector('.new-products__progress-bar');
+  if (!track || !bar) return;
+
+  const update = () => {
+    const { scrollLeft, scrollWidth, clientWidth } = track;
+    const ratio = scrollWidth > 0 ? Math.min(1, clientWidth / scrollWidth) : 1;
+    bar.style.width = `${ratio * 100}%`;
+    bar.style.transform = `translateX(${(scrollLeft / clientWidth) * 100}%)`;
+  };
+
+  let startX = 0;
+  let startScroll = 0;
+  let dragging = false;
+  let moved = false;
+
+  track.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    dragging = true;
+    moved = false;
+    startX = event.clientX;
+    startScroll = track.scrollLeft;
+  });
+
+  window.addEventListener('pointermove', (event) => {
+    if (!dragging) return;
+    const delta = event.clientX - startX;
+    if (!moved && Math.abs(delta) > 5) {
+      moved = true;
+      track.style.scrollSnapType = 'none';
+      track.style.cursor = 'grabbing';
+    }
+    if (moved) track.scrollLeft = startScroll - delta;
+  });
+
+  window.addEventListener('pointerup', () => {
+    if (!dragging) return;
+    dragging = false;
+    if (!moved) return;
+    const left = track.scrollLeft;
+    track.style.scrollSnapType = '';
+    track.style.cursor = '';
+    track.scrollLeft = left;
+    const cards = Array.from(track.children);
+    const nearest = cards.reduce((best, card) => (
+      Math.abs(card.offsetLeft - cards[0].offsetLeft - left) < Math.abs(best.offsetLeft - cards[0].offsetLeft - left) ? card : best
+    ), cards[0]);
+    track.scrollTo({ left: nearest.offsetLeft - cards[0].offsetLeft, behavior: 'smooth' });
+  });
+
+  track.addEventListener('click', (event) => {
+    if (moved) {
+      event.preventDefault();
+      event.stopPropagation();
+      moved = false;
+    }
+  }, true);
+
+  track.addEventListener('dragstart', (event) => event.preventDefault());
+  track.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+};
+
+initScrollProgress();

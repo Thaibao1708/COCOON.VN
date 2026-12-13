@@ -237,7 +237,7 @@
   }
 
   .product-card__img {
-    aspect-ratio: 376 / 501;
+    aspect-ratio: var(--product-card-ratio-desktop, 376 / 501);
   }
 
   .product-card__name {
