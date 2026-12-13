@@ -92,13 +92,13 @@
         <aside class="cart-summary" aria-labelledby="cart-summary-title" data-cart-summary>
           <h2 class="cart-summary__title" id="cart-summary-title">Tóm tắt đơn hàng</h2>
 
-          <form class="cart-coupon" action="#" method="post" novalidate data-cart-coupon>
-            <label class="cart-coupon__label" for="cart-coupon-code">Mã giảm giá</label>
-            <div class="cart-coupon__field">
-              <input class="cart-coupon__input" id="cart-coupon-code" type="text" name="coupon" placeholder="Nhập mã giảm giá" autocomplete="off" aria-describedby="cart-coupon-status">
-              <button class="cart-coupon__submit" type="submit">Áp dụng</button>
+          <form class="coupon" action="#" method="post" novalidate data-coupon>
+            <label class="coupon__label" for="coupon-code">Mã giảm giá</label>
+            <div class="coupon__field">
+              <input class="coupon__input" id="coupon-code" type="text" name="coupon" placeholder="Nhập mã giảm giá" autocomplete="off" aria-describedby="coupon-status">
+              <button class="coupon__submit" type="submit">Áp dụng</button>
             </div>
-            <p class="cart-coupon__status" id="cart-coupon-status" aria-live="polite"></p>
+            <p class="coupon__status" id="coupon-status" aria-live="polite"></p>
           </form>
 
           <dl class="cart-summary__rows">
@@ -120,7 +120,7 @@
             <p class="cart-summary__total-value" data-cart-total>0đ</p>
           </div>
 
-          <a class="btn btn--dark cart-summary__checkout" href="#">Tiến hành thanh toán</a>
+          <a class="btn btn--dark cart-summary__checkout" href="checkout.html">Tiến hành thanh toán</a>
         </aside>
       </div>
 
@@ -373,7 +373,7 @@
           <span class="mini-cart__subtotal-label">Tạm tính</span>
           <span class="mini-cart__subtotal-value" data-mini-cart-subtotal>0đ</span>
         </p>
-        <a class="btn btn--dark mini-cart__checkout" href="#">Thanh toán</a>
+        <a class="btn btn--dark mini-cart__checkout" href="checkout.html">Thanh toán</a>
         <a class="mini-cart__view" href="cart.html">Xem giỏ hàng</a>
       </footer>
     </section>

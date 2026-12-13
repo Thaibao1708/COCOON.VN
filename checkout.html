@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thanh toán – Cocoon Việt Nam</title>
+  <link rel="preload" href="assets/fonts/Manrope-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/checkout.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header__announcement">
+      <p class="header__announcement-text">Miễn phí vận chuyển cho đơn từ 299.000đ</p>
+    </div>
+
+    <div class="header__main">
+      <div class="container">
+        <div class="header__inner">
+          <button class="header__menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false">
+            <img class="header__menu-icon header__menu-icon--mobile" src="assets/icons/menu-mobile.svg" alt="" width="44" height="44">
+            <img class="header__menu-icon header__menu-icon--tablet" src="assets/icons/menu-tablet.svg" alt="" width="26" height="26">
+          </button>
+
+          <a class="header__logo" href="index.html" aria-label="Cocoon – Trang chủ">
+            <picture>
+              <source media="(min-width: 768px)" srcset="assets/images/logo-cocoon.svg">
+              <img class="header__logo-img" src="assets/images/logo-cocoon-mobile.svg" alt="Cocoon Original Vietnam" width="99" height="39">
+            </picture>
+          </a>
+
+          <nav class="header__nav" aria-label="Menu chính">
+            <ul class="header__nav-list">
+              <li><a class="header__nav-link" href="products.html">Sản phẩm</a></li>
+              <li><a class="header__nav-link" href="#">Thương hiệu</a></li>
+              <li><a class="header__nav-link" href="#">Nguyên liệu</a></li>
+              <li><a class="header__nav-link" href="#">Hỗ trợ</a></li>
+            </ul>
+          </nav>
+
+          <div class="header__actions">
+            <a class="header__action" href="#" aria-label="Tìm kiếm">
+              <img class="header__action-icon" src="assets/icons/search.svg" alt="" width="22" height="22">
+            </a>
+            <a class="header__action header__action--account" href="#" aria-label="Tài khoản">
+              <img class="header__action-icon" src="assets/icons/user.svg" alt="" width="22" height="22">
+            </a>
+            <button class="header__action" type="button" aria-label="Giỏ hàng" aria-haspopup="dialog" aria-controls="mini-cart" data-mini-cart-open>
+              <img class="header__action-icon" src="assets/icons/bag.svg" alt="" width="22" height="22">
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="checkout" aria-labelledby="checkout-title" data-checkout>
+      <div class="container checkout__container">
+        <h1 class="visually-hidden" id="checkout-title">Thanh toán</h1>
+
+        <form class="checkout__form" action="#" method="post" novalidate data-checkout-form>
+          <section class="checkout__group" aria-labelledby="checkout-recipient">
+            <div class="checkout__head">
+              <h2 class="checkout__title" id="checkout-recipient">Thông tin người nhận</h2>
+              <p class="checkout__login">Đã có tài khoản? <a class="checkout__login-link" href="#">Đăng nhập</a></p>
+            </div>
+
+            <div class="checkout__fields">
+              <div class="checkout-field">
+                <label class="checkout-field__label" for="checkout-name">Họ và tên <span class="checkout-field__required" aria-hidden="true">(*)</span></label>
+                <input class="checkout-field__input" id="checkout-name" type="text" name="name" placeholder="Nhập họ và tên" autocomplete="name" required aria-describedby="checkout-name-error">
+                <p class="checkout-field__error" id="checkout-name-error"></p>
+              </div>
+
+              <div class="checkout-field">
+                <label class="checkout-field__label" for="checkout-phone">Số điện thoại <span class="checkout-field__required" aria-hidden="true">(*)</span></label>
+                <input class="checkout-field__input" id="checkout-phone" type="tel" name="phone" placeholder="Nhập số điện thoại" autocomplete="tel" inputmode="tel" required aria-describedby="checkout-phone-error">
+                <p class="checkout-field__error" id="checkout-phone-error"></p>
+              </div>
+
+              <div class="checkout-field checkout-field--wide">
+                <label class="checkout-field__label" for="checkout-email">Email xác nhận đơn hàng <span class="checkout-field__required" aria-hidden="true">(*)</span></label>
+                <input class="checkout-field__input" id="checkout-email" type="email" name="email" placeholder="Nhập email" autocomplete="email" required aria-describedby="checkout-email-error">
+                <p class="checkout-field__error" id="checkout-email-error"></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="checkout__group" aria-labelledby="checkout-address">
+            <div class="checkout__head">
+              <h2 class="checkout__title" id="checkout-address">Địa chỉ giao hàng</h2>
+            </div>
+
+            <div class="checkout__fields">
+              <div class="checkout-field">
+                <label class="checkout-field__label" for="checkout-province">Tỉnh / Thành phố <span class="checkout-field__required" aria-hidden="true">(*)</span></label>
+                <div class="checkout-field__control">
+                  <select class="checkout-field__input checkout-field__select" id="checkout-province" name="province" autocomplete="address-level1" required aria-describedby="checkout-province-error" data-checkout-province>
+                    <option value="">Chọn tỉnh / thành phố</option>
+                  </select>
+                  <img class="checkout-field__caret" src="assets/icons/caret-down-20.svg" alt="" width="20" height="20">
+                </div>
+                <p class="checkout-field__error" id="checkout-province-error"></p>
+              </div>
+
+              <div class="checkout-field">
+                <label class="checkout-field__label" for="checkout-ward">Phường / Xã <span class="checkout-field__required" aria-hidden="true">(*)</span></label>
+                <div class="checkout-field__control">
+                  <select class="checkout-field__input checkout-field__select" id="checkout-ward" name="ward" autocomplete="address-level2" required disabled aria-describedby="checkout-ward-error" data-checkout-ward>
+                    <option value="">Chọn phường / xã</option>
+                  </select>
+                  <img class="checkout-field__caret" src="assets/icons/caret-down-20.svg" alt="" width="20" height="20">
+                </div>
+                <p class="checkout-field__error" id="checkout-ward-error"></p>
+              </div>
+
+              <div class="checkout-field checkout-field--wide">
+                <label class="checkout-field__label" for="checkout-street">Địa chỉ <span class="checkout-field__required" aria-hidden="true">(*)</span></label>
+                <input class="checkout-field__input" id="checkout-street" type="text" name="street" placeholder="Số nhà, tên đường" autocomplete="street-address" required aria-describedby="checkout-street-error">
+                <p class="checkout-field__error" id="checkout-street-error"></p>
+              </div>
+
+              <div class="checkout-field checkout-field--note">
+                <label class="checkout-field__label" for="checkout-note">Ghi chú cho đơn hàng</label>
+                <input class="checkout-field__input" id="checkout-note" type="text" name="note" placeholder="Ví dụ: giao giờ hành chính">
+              </div>
+            </div>
+          </section>
+
+          <section class="checkout__group" aria-labelledby="checkout-shipping">
+            <div class="checkout__head">
+              <h2 class="checkout__title" id="checkout-shipping">Phương thức vận chuyển</h2>
+            </div>
+
+            <div class="checkout__options" role="radiogroup" aria-labelledby="checkout-shipping">
+              <label class="checkout-option">
+                <input class="checkout-option__input visually-hidden" type="radio" name="shipping" value="standard" checked data-checkout-shipping>
+                <span class="checkout-option__radio"></span>
+                <span class="checkout-option__body">
+                  <span class="checkout-option__name">Giao hàng tiêu chuẩn</span>
+                  <span class="checkout-option__desc">Nhận hàng trong 2–5 ngày làm việc</span>
+                </span>
+                <span class="checkout-option__fee checkout-option__fee--free" data-checkout-fee="standard">Miễn phí</span>
+              </label>
+
+              <label class="checkout-option">
+                <input class="checkout-option__input visually-hidden" type="radio" name="shipping" value="express" data-checkout-shipping>
+                <span class="checkout-option__radio"></span>
+                <span class="checkout-option__body">
+                  <span class="checkout-option__name">Giao hàng nhanh</span>
+                  <span class="checkout-option__desc">Nhận hàng trong 1–2 ngày làm việc</span>
+                </span>
+                <span class="checkout-option__fee" data-checkout-fee="express">30.000đ</span>
+              </label>
+            </div>
+          </section>
+
+          <section class="checkout__group" aria-labelledby="checkout-payment">
+            <div class="checkout__head">
+              <h2 class="checkout__title" id="checkout-payment">Phương thức thanh toán</h2>
+            </div>
+
+            <div class="checkout__options" role="radiogroup" aria-labelledby="checkout-payment">
+              <label class="checkout-option">
+                <input class="checkout-option__input visually-hidden" type="radio" name="payment" value="cod" checked>
+                <span class="checkout-option__radio"></span>
+                <span class="checkout-option__body">
+                  <span class="checkout-option__name">Thanh toán khi nhận hàng (COD)</span>
+                  <span class="checkout-option__desc">Thanh toán bằng tiền mặt khi nhận hàng</span>
+                </span>
+              </label>
+
+              <label class="checkout-option">
+                <input class="checkout-option__input visually-hidden" type="radio" name="payment" value="bank-transfer">
+                <span class="checkout-option__radio"></span>
+                <span class="checkout-option__body">
+                  <span class="checkout-option__name">Chuyển khoản ngân hàng (QR)</span>
+                  <span class="checkout-option__desc">Quét mã QR sau khi đặt hàng</span>
+                </span>
+              </label>
+
+              <label class="checkout-option">
+                <input class="checkout-option__input visually-hidden" type="radio" name="payment" value="e-wallet">
+                <span class="checkout-option__radio"></span>
+                <span class="checkout-option__body">
+                  <span class="checkout-option__name">Ví điện tử</span>
+                  <span class="checkout-option__desc">MoMo, ZaloPay, VNPay</span>
+                </span>
+              </label>
+
+              <label class="checkout-option">
+                <input class="checkout-option__input visually-hidden" type="radio" name="payment" value="card">
+                <span class="checkout-option__radio"></span>
+                <span class="checkout-option__body">
+                  <span class="checkout-option__name">Thẻ ATM nội địa / Visa / Mastercard</span>
+                  <span class="checkout-option__desc">Nhập thông tin thẻ trên cổng thanh toán bảo mật.</span>
+                </span>
+              </label>
+            </div>
+          </section>
+
+          <div class="checkout__place">
+            <button class="btn btn--dark checkout__submit" type="submit">Đặt hàng</button>
+            <p class="checkout__terms">Bằng việc đặt hàng, bạn đồng ý với <a class="checkout__terms-link" href="#">Điều khoản sử dụng</a> và <a class="checkout__terms-link" href="#">Chính sách bảo mật</a> của Cocoon.</p>
+          </div>
+        </form>
+
+        <aside class="order-summary" aria-labelledby="order-summary-title">
+          <h2 class="order-summary__title" id="order-summary-title">Đơn hàng của bạn</h2>
+
+          <ul class="order-summary__list" role="list" data-order-list></ul>
+
+          <form class="coupon" action="#" method="post" novalidate data-coupon>
+            <label class="coupon__label" for="coupon-code">Mã giảm giá</label>
+            <div class="coupon__field">
+              <input class="coupon__input" id="coupon-code" type="text" name="coupon" placeholder="Nhập mã giảm giá" autocomplete="off" aria-describedby="coupon-status">
+              <button class="coupon__submit" type="submit">Áp dụng</button>
+            </div>
+            <p class="coupon__status" id="coupon-status" aria-live="polite"></p>
+          </form>
+
+          <dl class="order-summary__rows">
+            <div class="order-summary__row">
+              <dt class="order-summary__label">Tạm tính</dt>
+              <dd class="order-summary__value" data-order-subtotal>0đ</dd>
+            </div>
+            <div class="order-summary__row">
+              <dt class="order-summary__label">Vận chuyển</dt>
+              <dd class="order-summary__value order-summary__value--free" data-order-shipping>Miễn phí</dd>
+            </div>
+          </dl>
+
+          <div class="order-summary__total">
+            <p class="order-summary__total-head">
+              <span class="order-summary__total-label">Tổng cộng</span>
+              <span class="order-summary__total-note">Đã gồm VAT</span>
+            </p>
+            <p class="order-summary__total-value" data-order-total aria-live="polite">0đ</p>
+          </div>
+
+          <template data-order-template>
+            <li class="order-item">
+              <img class="order-item__img" src="" alt="" width="60" height="75" loading="lazy">
+              <div class="order-item__body">
+                <p class="order-item__name"></p>
+                <p class="order-item__meta">
+                  <span class="order-item__variant"></span>
+                  <span class="order-item__qty"></span>
+                </p>
+              </div>
+              <p class="order-item__price"></p>
+            </li>
+          </template>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__columns">
+        <div class="footer__col footer__col--about">
+          <a class="footer__logo" href="index.html" aria-label="Cocoon – Trang chủ">
+            <picture>
+              <source media="(min-width: 768px)" srcset="assets/images/logo-cocoon-footer.svg" width="244" height="96">
+              <img class="footer__logo-img" src="assets/images/logo-cocoon-footer-mobile.svg" alt="Cocoon Original Vietnam" width="129" height="44">
+            </picture>
+          </a>
+          <p class="footer__desc">Mỗi sản phẩm của Cocoon là sự kết hợp giữa nguyên liệu bản địa Việt Nam và công thức thuần chay, an toàn cho làn da.</p>
+        </div>
+
+        <nav class="footer__col" aria-labelledby="footer-heading-products">
+          <h2 class="footer__heading" id="footer-heading-products">Sản phẩm</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="#">Chăm sóc da mặt</a></li>
+            <li><a class="footer__link" href="#">Chăm sóc tóc</a></li>
+            <li><a class="footer__link" href="#">Chăm sóc cơ thể</a></li>
+            <li><a class="footer__link" href="#">Chăm sóc môi</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col footer__col--info" aria-labelledby="footer-heading-info">
+          <h2 class="footer__heading" id="footer-heading-info">Thông tin</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="#">Câu chuyện thương hiệu</a></li>
+            <li><a class="footer__link" href="#">Chứng nhận</a></li>
+            <li><a class="footer__link" href="#">Thư viện nguyên liệu</a></li>
+            <li><a class="footer__link" href="#">Bài viết</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col" aria-labelledby="footer-heading-support">
+          <h2 class="footer__heading" id="footer-heading-support">Hỗ trợ</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="#">Câu hỏi thường gặp</a></li>
+            <li><a class="footer__link" href="#">Đổi trả hàng</a></li>
+            <li><a class="footer__link" href="#">Vận chuyển</a></li>
+            <li><a class="footer__link" href="#">Liên hệ</a></li>
+            <li><a class="footer__link" href="#">Chính sách</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copyright">© 2026 Cocoon Việt Nam</p>
+        <ul class="footer__social" aria-label="Mạng xã hội">
+          <li>
+            <a class="footer__social-link" href="#" aria-label="Facebook">
+              <img class="footer__social-icon" src="assets/icons/facebook.svg" alt="" width="20" height="20">
+            </a>
+          </li>
+          <li>
+            <a class="footer__social-link" href="#" aria-label="Instagram">
+              <img class="footer__social-icon" src="assets/icons/instagram.svg" alt="" width="20" height="20">
+            </a>
+          </li>
+          <li>
+            <a class="footer__social-link" href="#" aria-label="YouTube">
+              <img class="footer__social-icon" src="assets/icons/youtube.svg" alt="" width="20" height="20">
+            </a>
+          </li>
+          <li>
+            <a class="footer__social-link" href="#" aria-label="TikTok">
+              <img class="footer__social-icon" src="assets/icons/tiktok.svg" alt="" width="20" height="20">
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mini-cart" id="mini-cart" data-mini-cart>
+    <div class="mini-cart__overlay" data-mini-cart-close></div>
+    <section class="mini-cart__panel" role="dialog" aria-modal="true" aria-labelledby="mini-cart-title" tabindex="-1">
+      <header class="mini-cart__head">
+        <h2 class="mini-cart__title" id="mini-cart-title">Giỏ hàng (<span data-mini-cart-count>0</span>)</h2>
+        <button class="mini-cart__close" type="button" aria-label="Đóng giỏ hàng" data-mini-cart-close>
+          <img src="assets/icons/close-24.svg" alt="" width="24" height="24">
+        </button>
+      </header>
+
+      <div class="mini-cart__offer" data-mini-cart-offer>
+        <div class="mini-cart__offer-card">
+          <div class="mini-cart__notice">
+            <img class="mini-cart__notice-icon" src="assets/icons/truck-24.svg" alt="" width="24" height="24">
+            <p class="mini-cart__message" data-mini-cart-message aria-live="polite">Đơn hàng được miễn phí vận chuyển</p>
+            <p class="mini-cart__threshold">Đơn từ 299.000đ</p>
+          </div>
+          <div class="mini-cart__progress" role="progressbar" aria-label="Tiến độ miễn phí vận chuyển" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" data-mini-cart-progress>
+            <span class="mini-cart__progress-bar" data-mini-cart-bar></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mini-cart__body">
+        <ul class="mini-cart__list" role="list" data-mini-cart-list></ul>
+        <p class="mini-cart__empty" data-mini-cart-empty hidden>Giỏ hàng của bạn đang trống.</p>
+      </div>
+
+      <footer class="mini-cart__foot" data-mini-cart-foot>
+        <p class="mini-cart__subtotal">
+          <span class="mini-cart__subtotal-label">Tạm tính</span>
+          <span class="mini-cart__subtotal-value" data-mini-cart-subtotal>0đ</span>
+        </p>
+        <a class="btn btn--dark mini-cart__checkout" href="checkout.html">Thanh toán</a>
+        <a class="mini-cart__view" href="cart.html">Xem giỏ hàng</a>
+      </footer>
+    </section>
+
+    <template data-mini-cart-template>
+      <li class="cart-line">
+        <div class="cart-line__media">
+          <img class="cart-line__img" src="" alt="" width="88" height="110" loading="lazy">
+        </div>
+        <div class="cart-line__body">
+          <p class="cart-line__name"></p>
+          <p class="cart-line__variant"></p>
+          <div class="cart-line__row">
+            <div class="qty qty--sm">
+              <button class="qty__btn" type="button" data-qty-step="-1">
+                <img src="assets/icons/minus-14.svg" alt="" width="14" height="14">
+              </button>
+              <input class="qty__input" type="number" min="1" max="99" inputmode="numeric">
+              <button class="qty__btn" type="button" data-qty-step="1">
+                <img src="assets/icons/plus-14.svg" alt="" width="14" height="14">
+              </button>
+            </div>
+            <p class="cart-line__price"></p>
+          </div>
+        </div>
+      </li>
+    </template>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

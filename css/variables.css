@@ -1,6 +1,7 @@
 :root {
 
   --color-gold-100: #ede2cd;
+  --color-gold-400: #d1b57d;
   --color-gold-500: #c5a25d;
   --color-gold-600: #b39355;
   --color-gold-700: #8c7342;
@@ -29,6 +30,7 @@
   --color-error-600: #cc2626;
   --color-rating-star: #f2b543;
   --color-overlay: rgba(31, 28, 26, 0.45);
+  --color-gold-tint: rgba(197, 162, 93, 0.1);
 
   --color-primary: var(--color-gold-500);
   --color-bg: var(--color-white);
@@ -85,6 +87,8 @@
   --line-height-h2-mobile: 2rem;
   --font-size-h3-mobile: 1.25rem;
   --line-height-h3-mobile: 1.75rem;
+  --font-size-h4-mobile: 1.25rem;
+  --line-height-h4-mobile: 1.75rem;
   --font-size-h5-mobile: 1.125rem;
   --line-height-h5-mobile: 1.75rem;
 
@@ -122,6 +126,7 @@
   --gradient-overlay-top: linear-gradient(to bottom, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0) 55%);
   --gradient-overlay-top-soft: linear-gradient(to bottom, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 50%);
   --gradient-overlay-bottom: linear-gradient(to top, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0) 100%);
+  --gradient-gold: linear-gradient(to right, var(--color-gold-500), var(--color-gold-400));
   --gradient-shade-left: linear-gradient(to left, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 83.5%);
 
 

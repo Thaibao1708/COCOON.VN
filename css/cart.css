@@ -223,74 +223,6 @@
   color: var(--color-black);
 }
 
-.cart-coupon {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
-  padding-bottom: var(--space-16);
-  border-bottom: 1px solid var(--color-stone-200);
-}
-
-.cart-coupon__label {
-  font-size: var(--font-size-body-s);
-  line-height: var(--line-height-body-s);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-black);
-}
-
-.cart-coupon__field {
-  display: flex;
-}
-
-.cart-coupon__input {
-  flex: 1;
-  min-width: 0;
-  min-height: 2.4375rem;
-  padding-inline: var(--space-16);
-  border: 1px solid var(--color-gray-300);
-  border-radius: 0;
-  background-color: var(--color-white);
-  font-family: var(--font-family-base);
-  font-size: var(--font-size-body-s);
-  line-height: var(--line-height-body-s);
-  color: var(--color-black);
-}
-
-.cart-coupon__input::placeholder {
-  color: var(--color-gray-700);
-}
-
-.cart-coupon__input[aria-invalid="true"] {
-  border-color: var(--color-error-500);
-}
-
-.cart-coupon__submit {
-  flex-shrink: 0;
-  width: 7rem;
-  border: 0;
-  background-color: var(--color-black);
-  font-family: var(--font-family-base);
-  font-size: var(--font-size-body-s);
-  line-height: var(--line-height-body-s);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-white);
-  cursor: pointer;
-}
-
-.cart-coupon__status {
-  font-size: var(--font-size-body-s);
-  line-height: var(--line-height-body-s);
-  color: var(--color-gray-700);
-}
-
-.cart-coupon__status:empty {
-  display: none;
-}
-
-.cart-coupon__status--error {
-  color: var(--color-error-500);
-}
-
 .cart-summary__rows {
   display: flex;
   flex-direction: column;
@@ -479,14 +411,6 @@
     line-height: var(--line-height-h5-tablet);
   }
 
-  .cart-coupon {
-    padding-bottom: var(--space-24);
-  }
-
-  .cart-coupon__input {
-    min-height: 2.875rem;
-  }
-
   .cart-summary__rows {
     gap: var(--space-24);
     padding-bottom: var(--space-24);
@@ -583,14 +507,6 @@
   .cart-summary__title {
     font-size: var(--font-size-h5);
     line-height: var(--line-height-h5);
-  }
-
-  .cart-coupon__input {
-    min-height: 3.25rem;
-  }
-
-  .cart-coupon__submit {
-    width: clamp(5.5rem, 5.8333vw, 7rem);
   }
 
   .cart-summary__total-value {

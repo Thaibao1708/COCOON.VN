@@ -643,17 +643,17 @@ const initCartPage = () => {
 initCartPage();
 
 const initCoupon = () => {
-  const form = document.querySelector('[data-cart-coupon]');
+  const form = document.querySelector('[data-coupon]');
   if (!form) return;
 
-  const input = form.querySelector('.cart-coupon__input');
-  const status = form.querySelector('.cart-coupon__status');
+  const input = form.querySelector('.coupon__input');
+  const status = form.querySelector('.coupon__status');
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const code = input.value.trim();
     input.setAttribute('aria-invalid', 'true');
-    status.classList.add('cart-coupon__status--error');
+    status.classList.add('coupon__status--error');
     status.textContent = code ? `Mã "${code}" không hợp lệ hoặc đã hết hạn.` : 'Bạn hãy nhập mã giảm giá.';
     input.focus();
   });
@@ -665,3 +665,130 @@ const initCoupon = () => {
 };
 
 initCoupon();
+
+const initCheckout = () => {
+  const page = document.querySelector('[data-checkout]');
+  if (!page) return;
+
+  const SHIPPING_FEES = { standard: 20000, express: 30000 };
+  const LOCATIONS = {
+    'TP. Hồ Chí Minh': ['Phường Sài Gòn', 'Phường Bến Thành', 'Phường Tân Định', 'Phường Xuân Hòa', 'Phường Bàn Cờ', 'Phường Chợ Lớn', 'Phường Thủ Đức'],
+    'Hà Nội': ['Phường Hoàn Kiếm', 'Phường Cửa Nam', 'Phường Ba Đình', 'Phường Ngọc Hà', 'Phường Đống Đa', 'Phường Cầu Giấy', 'Phường Tây Hồ'],
+    'Đà Nẵng': ['Phường Hải Châu', 'Phường Hòa Cường', 'Phường Thanh Khê', 'Phường Sơn Trà', 'Phường Ngũ Hành Sơn'],
+    'Cần Thơ': ['Phường Ninh Kiều', 'Phường Cái Khế', 'Phường Tân An', 'Phường Bình Thủy', 'Phường Cái Răng'],
+    'Hải Phòng': ['Phường Hồng Bàng', 'Phường Lê Chân', 'Phường Ngô Quyền', 'Phường Hải An', 'Phường Kiến An'],
+    'Khánh Hòa': ['Phường Nha Trang', 'Phường Bắc Nha Trang', 'Phường Tây Nha Trang', 'Phường Cam Ranh'],
+    'Lâm Đồng': ['Phường Xuân Hương - Đà Lạt', 'Phường Cam Ly - Đà Lạt', 'Phường Lâm Viên - Đà Lạt', 'Phường Bảo Lộc 1'],
+  };
+
+  const form = page.querySelector('[data-checkout-form]');
+  const list = page.querySelector('[data-order-list]');
+  const template = page.querySelector('[data-order-template]');
+  const subtotal = page.querySelector('[data-order-subtotal]');
+  const shippingValue = page.querySelector('[data-order-shipping]');
+  const total = page.querySelector('[data-order-total]');
+  const province = page.querySelector('[data-checkout-province]');
+  const ward = page.querySelector('[data-checkout-ward]');
+  const standardFee = page.querySelector('[data-checkout-fee="standard"]');
+
+  const feeFor = (method, value) => (method === 'standard' && value >= FREE_SHIPPING ? 0 : SHIPPING_FEES[method]);
+  const feeLabel = (fee) => (fee === 0 ? 'Miễn phí' : formatPrice(fee));
+
+  const build = (item) => {
+    const line = template.content.firstElementChild.cloneNode(true);
+    line.dataset.id = item.id;
+    line.querySelector('.order-item__img').src = item.image;
+    line.querySelector('.order-item__name').textContent = item.name;
+    const variant = line.querySelector('.order-item__variant');
+    variant.textContent = item.variant;
+    variant.hidden = !item.variant;
+    return line;
+  };
+
+  const sync = (line, item) => {
+    line.querySelector('.order-item__qty').textContent = `Số lượng ${item.qty}`;
+    line.querySelector('.order-item__price').textContent = formatPrice(item.price * item.qty);
+  };
+
+  const render = (items) => {
+    if (items.length === 0) {
+      window.location.replace('cart.html');
+      return;
+    }
+
+    const { subtotal: value } = cart.totals();
+    const method = form.elements.shipping.value;
+    const fee = feeFor(method, value);
+    const standard = feeFor('standard', value);
+
+    syncList(list, items, build, sync);
+    subtotal.textContent = formatPrice(value);
+    shippingValue.textContent = feeLabel(fee);
+    shippingValue.classList.toggle('order-summary__value--free', fee === 0);
+    standardFee.textContent = feeLabel(standard);
+    standardFee.classList.toggle('checkout-option__fee--free', standard === 0);
+    total.textContent = formatPrice(value + fee);
+  };
+
+  const fillOptions = (select, values) => {
+    select.length = 1;
+    values.forEach((name) => select.add(new Option(name, name)));
+  };
+
+  fillOptions(province, Object.keys(LOCATIONS));
+
+  province.addEventListener('change', () => {
+    fillOptions(ward, LOCATIONS[province.value] || []);
+    ward.disabled = !province.value;
+  });
+
+  const rules = {
+    name: (value) => (value ? '' : 'Bạn hãy nhập họ và tên người nhận.'),
+    phone: (value) => {
+      if (!value) return 'Bạn hãy nhập số điện thoại.';
+      return /^(0|\+84)\d{9}$/.test(value.replace(/[\s.-]/g, '')) ? '' : 'Số điện thoại chưa đúng, ví dụ 0912345678.';
+    },
+    email: (value) => {
+      if (!value) return 'Bạn hãy nhập email để nhận xác nhận đơn hàng.';
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? '' : 'Email chưa đúng định dạng, ví dụ ten@email.com.';
+    },
+    province: (value) => (value ? '' : 'Bạn hãy chọn tỉnh / thành phố.'),
+    ward: (value) => (value ? '' : 'Bạn hãy chọn phường / xã.'),
+    street: (value) => (value ? '' : 'Bạn hãy nhập số nhà, tên đường.'),
+  };
+
+  const showError = (field, message) => {
+    const error = page.querySelector(`#${field.getAttribute('aria-describedby')}`);
+    error.textContent = message;
+    if (message) field.setAttribute('aria-invalid', 'true');
+    else field.removeAttribute('aria-invalid');
+  };
+
+  const check = (field) => {
+    const message = rules[field.name](field.value.trim());
+    showError(field, message);
+    return message === '';
+  };
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const invalid = Object.keys(rules).map((name) => form.elements[name]).filter((field) => !check(field));
+    if (invalid.length > 0) invalid[0].focus();
+  });
+
+  form.addEventListener('input', (event) => {
+    const field = event.target;
+    if (rules[field.name] && field.hasAttribute('aria-invalid')) check(field);
+  });
+
+  form.addEventListener('change', (event) => {
+    const field = event.target;
+    if (field.name === 'province' && ward.hasAttribute('aria-invalid')) showError(ward, '');
+    if (rules[field.name] && field.hasAttribute('aria-invalid')) check(field);
+    if (field.name === 'shipping') render(cart.items());
+  });
+
+  cart.subscribe(render);
+};
+
+initCheckout();
