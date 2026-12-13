@@ -109,6 +109,8 @@
   --shadow-large: 0 2rem 4rem rgba(0, 0, 0, 0.14);
 
   --gradient-overlay-top: linear-gradient(to bottom, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0) 55%);
+  --gradient-overlay-top-soft: linear-gradient(to bottom, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 50%);
+  --gradient-shade-left: linear-gradient(to left, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 83.5%);
 
 
   --container-max-width: 120rem;
