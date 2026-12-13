@@ -77,6 +77,75 @@
       </div>
     </section>
 
+    <section class="plp-toolbar" aria-label="Tìm kiếm và lọc sản phẩm">
+      <div class="container plp-toolbar__container">
+        <div class="plp-toolbar__top">
+          <nav class="category-tabs plp-toolbar__tabs" aria-label="Danh mục sản phẩm">
+            <ul class="category-tabs__list">
+              <li><a class="category-tabs__link category-tabs__link--active" href="#" aria-current="page">Tất cả (60)</a></li>
+              <li><a class="category-tabs__link" href="#">Chăm sóc mặt</a></li>
+              <li><a class="category-tabs__link" href="#">Chăm sóc tóc</a></li>
+              <li><a class="category-tabs__link" href="#">Chăm sóc cơ thể</a></li>
+              <li><a class="category-tabs__link" href="#">Chăm sóc môi</a></li>
+              <li><a class="category-tabs__link" href="#">Bộ quà tặng</a></li>
+            </ul>
+          </nav>
+          <form class="search-field plp-toolbar__search" role="search" action="#">
+            <label class="visually-hidden" for="plp-search">Tìm sản phẩm</label>
+            <img class="search-field__icon" src="assets/icons/search-20.svg" alt="" width="20" height="20">
+            <input class="search-field__input" id="plp-search" type="search" name="q" placeholder="Tìm sản phẩm, thành phần…">
+          </form>
+        </div>
+        <div class="plp-filters">
+          <div class="plp-filters__group">
+            <button class="filter-btn filter-btn--primary" type="button">
+              <img class="filter-btn__icon" src="assets/icons/funnel.svg" alt="" width="18" height="18">
+              Bộ lọc
+            </button>
+            <button class="filter-btn" type="button">
+              Nhu cầu
+              <img class="filter-btn__caret" src="assets/icons/caret-down.svg" alt="" width="12" height="12">
+            </button>
+            <button class="filter-btn" type="button">
+              Loại da
+              <img class="filter-btn__caret" src="assets/icons/caret-down.svg" alt="" width="12" height="12">
+            </button>
+            <button class="filter-btn" type="button">
+              Thành phần
+              <img class="filter-btn__caret" src="assets/icons/caret-down.svg" alt="" width="12" height="12">
+            </button>
+            <button class="filter-btn" type="button">
+              Khoảng giá
+              <img class="filter-btn__caret" src="assets/icons/caret-down.svg" alt="" width="12" height="12">
+            </button>
+            <span class="plp-filters__divider" aria-hidden="true"></span>
+            <ul class="plp-filters__chips" aria-label="Bộ lọc đang áp dụng">
+              <li>
+                <button class="filter-chip" type="button" aria-label="Bỏ lọc Loại da: Da dầu">
+                  Loại da: Da dầu
+                  <img class="filter-chip__icon" src="assets/icons/close-10.svg" alt="" width="10" height="10">
+                </button>
+              </li>
+              <li>
+                <button class="filter-chip" type="button" aria-label="Bỏ lọc Nhu cầu: Dịu mụn">
+                  Nhu cầu: Dịu mụn
+                  <img class="filter-chip__icon" src="assets/icons/close-10.svg" alt="" width="10" height="10">
+                </button>
+              </li>
+            </ul>
+            <button class="plp-filters__clear" type="button">Xóa tất cả</button>
+          </div>
+          <div class="plp-filters__sort">
+            <p class="plp-filters__count">Hiển thị 16 / 60 sản phẩm</p>
+            <button class="filter-btn" type="button">
+              Sắp xếp: Nổi bật
+              <img class="filter-btn__caret" src="assets/icons/caret-down.svg" alt="" width="12" height="12">
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="newsletter" aria-labelledby="newsletter-title">
       <div class="container">
         <div class="newsletter__content">

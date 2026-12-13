@@ -143,3 +143,33 @@ const initScrollProgress = () => {
 };
 
 initScrollProgress();
+
+const initFilterChips = () => {
+  const chips = document.querySelector('.plp-filters__chips');
+  const clear = document.querySelector('.plp-filters__clear');
+  const divider = document.querySelector('.plp-filters__divider');
+  if (!chips || !clear) return;
+
+  const sync = () => {
+    const empty = chips.children.length === 0;
+    chips.hidden = empty;
+    clear.hidden = empty;
+    if (divider) divider.hidden = empty;
+  };
+
+  chips.addEventListener('click', (event) => {
+    const chip = event.target.closest('.filter-chip');
+    if (!chip) return;
+    chip.closest('li').remove();
+    sync();
+  });
+
+  clear.addEventListener('click', () => {
+    chips.replaceChildren();
+    sync();
+  });
+
+  sync();
+};
+
+initFilterChips();
