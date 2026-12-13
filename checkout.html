@@ -47,7 +47,7 @@
             <a class="header__action" href="#" aria-label="Tìm kiếm">
               <img class="header__action-icon" src="assets/icons/search.svg" alt="" width="22" height="22">
             </a>
-            <a class="header__action header__action--account" href="#" aria-label="Tài khoản">
+            <a class="header__action header__action--account" href="login.html" aria-label="Tài khoản">
               <img class="header__action-icon" src="assets/icons/user.svg" alt="" width="22" height="22">
             </a>
             <button class="header__action" type="button" aria-label="Giỏ hàng" aria-haspopup="dialog" aria-controls="mini-cart" data-mini-cart-open>
@@ -68,26 +68,26 @@
           <section class="checkout__group" aria-labelledby="checkout-recipient">
             <div class="checkout__head">
               <h2 class="checkout__title" id="checkout-recipient">Thông tin người nhận</h2>
-              <p class="checkout__login">Đã có tài khoản? <a class="checkout__login-link" href="#">Đăng nhập</a></p>
+              <p class="checkout__login">Đã có tài khoản? <a class="checkout__login-link" href="login.html">Đăng nhập</a></p>
             </div>
 
             <div class="checkout__fields">
-              <div class="checkout-field">
-                <label class="checkout-field__label" for="checkout-name">Họ và tên <span class="checkout-field__required" aria-hidden="true">(*)</span></label>
-                <input class="checkout-field__input" id="checkout-name" type="text" name="name" placeholder="Nhập họ và tên" autocomplete="name" required aria-describedby="checkout-name-error">
-                <p class="checkout-field__error" id="checkout-name-error"></p>
+              <div class="checkout-field form-field">
+                <label class="form-field__label" for="checkout-name">Họ và tên <span class="form-field__required" aria-hidden="true">(*)</span></label>
+                <input class="form-field__input" id="checkout-name" type="text" name="name" placeholder="Nhập họ và tên" autocomplete="name" required aria-describedby="checkout-name-error">
+                <p class="form-field__error" id="checkout-name-error"></p>
               </div>
 
-              <div class="checkout-field">
-                <label class="checkout-field__label" for="checkout-phone">Số điện thoại <span class="checkout-field__required" aria-hidden="true">(*)</span></label>
-                <input class="checkout-field__input" id="checkout-phone" type="tel" name="phone" placeholder="Nhập số điện thoại" autocomplete="tel" inputmode="tel" required aria-describedby="checkout-phone-error">
-                <p class="checkout-field__error" id="checkout-phone-error"></p>
+              <div class="checkout-field form-field">
+                <label class="form-field__label" for="checkout-phone">Số điện thoại <span class="form-field__required" aria-hidden="true">(*)</span></label>
+                <input class="form-field__input" id="checkout-phone" type="tel" name="phone" placeholder="Nhập số điện thoại" autocomplete="tel" inputmode="tel" required aria-describedby="checkout-phone-error">
+                <p class="form-field__error" id="checkout-phone-error"></p>
               </div>
 
-              <div class="checkout-field checkout-field--wide">
-                <label class="checkout-field__label" for="checkout-email">Email xác nhận đơn hàng <span class="checkout-field__required" aria-hidden="true">(*)</span></label>
-                <input class="checkout-field__input" id="checkout-email" type="email" name="email" placeholder="Nhập email" autocomplete="email" required aria-describedby="checkout-email-error">
-                <p class="checkout-field__error" id="checkout-email-error"></p>
+              <div class="checkout-field checkout-field--wide form-field">
+                <label class="form-field__label" for="checkout-email">Email xác nhận đơn hàng <span class="form-field__required" aria-hidden="true">(*)</span></label>
+                <input class="form-field__input" id="checkout-email" type="email" name="email" placeholder="Nhập email" autocomplete="email" required aria-describedby="checkout-email-error">
+                <p class="form-field__error" id="checkout-email-error"></p>
               </div>
             </div>
           </section>
@@ -98,37 +98,37 @@
             </div>
 
             <div class="checkout__fields">
-              <div class="checkout-field">
-                <label class="checkout-field__label" for="checkout-province">Tỉnh / Thành phố <span class="checkout-field__required" aria-hidden="true">(*)</span></label>
-                <div class="checkout-field__control">
-                  <select class="checkout-field__input checkout-field__select" id="checkout-province" name="province" autocomplete="address-level1" required aria-describedby="checkout-province-error" data-checkout-province>
+              <div class="checkout-field form-field">
+                <label class="form-field__label" for="checkout-province">Tỉnh / Thành phố <span class="form-field__required" aria-hidden="true">(*)</span></label>
+                <div class="form-field__control">
+                  <select class="form-field__input form-field__select" id="checkout-province" name="province" autocomplete="address-level1" required aria-describedby="checkout-province-error" data-checkout-province>
                     <option value="">Chọn tỉnh / thành phố</option>
                   </select>
-                  <img class="checkout-field__caret" src="assets/icons/caret-down-20.svg" alt="" width="20" height="20">
+                  <img class="form-field__caret" src="assets/icons/caret-down-20.svg" alt="" width="20" height="20">
                 </div>
-                <p class="checkout-field__error" id="checkout-province-error"></p>
+                <p class="form-field__error" id="checkout-province-error"></p>
               </div>
 
-              <div class="checkout-field">
-                <label class="checkout-field__label" for="checkout-ward">Phường / Xã <span class="checkout-field__required" aria-hidden="true">(*)</span></label>
-                <div class="checkout-field__control">
-                  <select class="checkout-field__input checkout-field__select" id="checkout-ward" name="ward" autocomplete="address-level2" required disabled aria-describedby="checkout-ward-error" data-checkout-ward>
+              <div class="checkout-field form-field">
+                <label class="form-field__label" for="checkout-ward">Phường / Xã <span class="form-field__required" aria-hidden="true">(*)</span></label>
+                <div class="form-field__control">
+                  <select class="form-field__input form-field__select" id="checkout-ward" name="ward" autocomplete="address-level2" required disabled aria-describedby="checkout-ward-error" data-checkout-ward>
                     <option value="">Chọn phường / xã</option>
                   </select>
-                  <img class="checkout-field__caret" src="assets/icons/caret-down-20.svg" alt="" width="20" height="20">
+                  <img class="form-field__caret" src="assets/icons/caret-down-20.svg" alt="" width="20" height="20">
                 </div>
-                <p class="checkout-field__error" id="checkout-ward-error"></p>
+                <p class="form-field__error" id="checkout-ward-error"></p>
               </div>
 
-              <div class="checkout-field checkout-field--wide">
-                <label class="checkout-field__label" for="checkout-street">Địa chỉ <span class="checkout-field__required" aria-hidden="true">(*)</span></label>
-                <input class="checkout-field__input" id="checkout-street" type="text" name="street" placeholder="Số nhà, tên đường" autocomplete="street-address" required aria-describedby="checkout-street-error">
-                <p class="checkout-field__error" id="checkout-street-error"></p>
+              <div class="checkout-field checkout-field--wide form-field">
+                <label class="form-field__label" for="checkout-street">Địa chỉ <span class="form-field__required" aria-hidden="true">(*)</span></label>
+                <input class="form-field__input" id="checkout-street" type="text" name="street" placeholder="Số nhà, tên đường" autocomplete="street-address" required aria-describedby="checkout-street-error">
+                <p class="form-field__error" id="checkout-street-error"></p>
               </div>
 
-              <div class="checkout-field checkout-field--note">
-                <label class="checkout-field__label" for="checkout-note">Ghi chú cho đơn hàng</label>
-                <input class="checkout-field__input" id="checkout-note" type="text" name="note" placeholder="Ví dụ: giao giờ hành chính">
+              <div class="checkout-field checkout-field--note form-field">
+                <label class="form-field__label" for="checkout-note">Ghi chú cho đơn hàng</label>
+                <input class="form-field__input" id="checkout-note" type="text" name="note" placeholder="Ví dụ: giao giờ hành chính">
               </div>
             </div>
           </section>

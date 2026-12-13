@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="logo/facebook" clip-path="url(#clip0_0_12)">
+<path id="Vector" d="M11 22C17.0751 22 22 17.0751 22 11C22 4.92487 17.0751 0 11 0C4.92487 0 0 4.92487 0 11C0 17.0751 4.92487 22 11 22Z" fill="#1877F2"/>
+<path id="Vector_2" d="M15.2808 14.1625L15.7667 11H12.7325V8.94667C12.7325 8.08042 13.1588 7.23708 14.5154 7.23708H15.895V4.54667C15.895 4.54667 14.6438 4.33125 13.4475 4.33125C10.9496 4.33125 9.31792 5.84375 9.31792 8.58458V11H6.54042V14.1625H9.31792V21.8167C10.4507 21.9941 11.6043 21.9941 12.7371 21.8167V14.1625H15.2808Z" fill="white"/>
+</g>
+<defs>
+<clipPath id="clip0_0_12">
+<rect width="22" height="22" fill="white"/>
+</clipPath>
+</defs>
+</svg>

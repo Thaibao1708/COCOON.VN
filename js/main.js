@@ -1000,3 +1000,103 @@ const initTransfer = () => {
 
 initTransfer();
 initCopy();
+
+const initPasswordToggles = () => {
+  document.querySelectorAll('[data-password-toggle]').forEach((toggle) => {
+    const input = document.getElementById(toggle.getAttribute('aria-controls'));
+    toggle.addEventListener('click', () => {
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      toggle.setAttribute('aria-pressed', String(show));
+      toggle.setAttribute('aria-label', show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+    });
+  });
+};
+
+initPasswordToggles();
+
+const initAuth = () => {
+  const page = document.querySelector('[data-auth]');
+  if (!page) return;
+
+  const tabs = Array.from(page.querySelectorAll('[data-auth-tab]'));
+  const forms = Array.from(page.querySelectorAll('[data-auth-form]'));
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  const select = (name, focus) => {
+    tabs.forEach((tab) => {
+      const active = tab.dataset.authTab === name;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      if (active && focus) tab.focus();
+    });
+    forms.forEach((form) => {
+      form.hidden = form.dataset.authForm !== name;
+    });
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => {
+      select(tab.dataset.authTab, false);
+      const url = new URL(window.location.href);
+      url.hash = tab.dataset.authTab === 'register' ? 'register' : '';
+      window.history.replaceState(null, '', url);
+    });
+    tab.addEventListener('keydown', (event) => {
+      const keys = { ArrowRight: 1, ArrowLeft: -1, Home: -index, End: tabs.length - 1 - index };
+      if (!(event.key in keys)) return;
+      event.preventDefault();
+      const next = tabs[(index + keys[event.key] + tabs.length) % tabs.length];
+      select(next.dataset.authTab, true);
+    });
+  });
+
+  select(window.location.hash === '#register' ? 'register' : 'login', false);
+
+  const rules = {
+    name: (field) => (field.value.trim() ? '' : 'Bạn hãy nhập họ và tên.'),
+    email: (field) => {
+      const value = field.value.trim();
+      if (!value) return 'Bạn hãy nhập email.';
+      return EMAIL.test(value) ? '' : 'Email chưa đúng định dạng, ví dụ ten@email.com.';
+    },
+    password: (field) => {
+      if (!field.value) return 'Bạn hãy nhập mật khẩu.';
+      return field.value.length >= (Number(field.getAttribute('minlength')) || 1) ? '' : `Mật khẩu cần tối thiểu ${field.getAttribute('minlength')} ký tự.`;
+    },
+    terms: (field) => (field.checked ? '' : 'Bạn cần đồng ý với điều khoản để tạo tài khoản.'),
+  };
+
+  const check = (field) => {
+    const message = rules[field.name](field);
+    const error = document.getElementById(field.getAttribute('aria-describedby'));
+    error.textContent = message;
+    if (message) field.setAttribute('aria-invalid', 'true');
+    else field.removeAttribute('aria-invalid');
+    return message === '';
+  };
+
+  forms.forEach((form) => {
+    const fields = () => Array.from(form.elements).filter((field) => rules[field.name] && field.hasAttribute('aria-describedby'));
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const invalid = fields().filter((field) => !check(field));
+      if (invalid.length > 0) {
+        invalid[0].focus();
+        return;
+      }
+      window.location.href = form.getAttribute('action');
+    });
+
+    form.addEventListener('input', (event) => {
+      if (rules[event.target.name] && event.target.hasAttribute('aria-invalid')) check(event.target);
+    });
+
+    form.addEventListener('change', (event) => {
+      if (event.target.type === 'checkbox' && rules[event.target.name] && event.target.hasAttribute('aria-invalid')) check(event.target);
+    });
+  });
+};
+
+initAuth();
