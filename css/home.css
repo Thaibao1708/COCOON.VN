@@ -1519,3 +1519,110 @@
     line-height: 1.5556;
   }
 }
+
+.newsletter {
+  padding-block: var(--section-padding-block);
+  background-color: var(--color-stone-50);
+}
+
+.newsletter__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.newsletter__title {
+  font-size: var(--font-size-h2-mobile);
+  line-height: var(--line-height-h2-mobile);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-black);
+}
+
+.newsletter__desc {
+  font-size: var(--font-size-body-s);
+  line-height: var(--line-height-body-s);
+  color: var(--color-gray-700);
+}
+
+.newsletter__form {
+  display: flex;
+  margin-top: var(--space-16);
+}
+
+.newsletter__input {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.4375rem;
+  padding: 0 var(--space-16);
+  border: 1px solid var(--color-stone-200);
+  border-radius: 0;
+  background-color: var(--color-white);
+  font-size: var(--font-size-body-s);
+  line-height: var(--line-height-body-s);
+  color: var(--color-black);
+}
+
+.newsletter__input::placeholder {
+  color: var(--color-gray-600);
+  opacity: 1;
+}
+
+.newsletter__input:focus-visible {
+  border-color: var(--color-ink);
+  outline: none;
+}
+
+.newsletter__submit {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .newsletter {
+    padding-block: var(--section-padding-block-tablet);
+  }
+
+  .newsletter__content {
+    gap: var(--space-20);
+  }
+
+  .newsletter__title {
+    font-size: var(--font-size-h2-tablet);
+    line-height: var(--line-height-h2-tablet);
+  }
+
+  .newsletter__desc {
+    font-size: var(--font-size-body-l);
+    line-height: var(--line-height-body-l);
+  }
+
+  .newsletter__form {
+    margin-top: var(--space-24);
+  }
+
+  .newsletter__input {
+    min-height: 2.875rem;
+    padding-inline: var(--space-24);
+    font-size: var(--font-size-body-m);
+    line-height: var(--line-height-body-m);
+  }
+}
+
+@media (min-width: 1024px) {
+  .newsletter {
+    padding-block: var(--section-padding-block-desktop);
+  }
+
+  .newsletter__content {
+    padding-right: clamp(0rem, 2.0833vw, var(--space-40));
+  }
+
+  .newsletter__title {
+    font-size: clamp(var(--font-size-h2-tablet), 2.7083vw, var(--font-size-h2));
+    line-height: clamp(var(--line-height-h2-tablet), 3.125vw, var(--line-height-h2));
+  }
+
+  .newsletter__input {
+    min-height: 3.75rem;
+  }
+}
