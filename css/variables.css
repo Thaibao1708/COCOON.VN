@@ -31,6 +31,7 @@
   --color-rating-star: #f2b543;
   --color-overlay: rgba(31, 28, 26, 0.45);
   --color-gold-tint: rgba(197, 162, 93, 0.1);
+  --color-overlay-strong: rgba(0, 0, 0, 0.55);
 
   --color-primary: var(--color-gold-500);
   --color-bg: var(--color-white);

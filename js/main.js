@@ -352,6 +352,10 @@ const createCart = () => {
       items = items.filter((item) => item.id !== id);
       commit();
     },
+    clear: () => {
+      items = [];
+      commit();
+    },
     totals: () => ({
       quantity: items.reduce((sum, item) => sum + item.qty, 0),
       subtotal: items.reduce((sum, item) => sum + item.price * item.qty, 0),
@@ -666,6 +670,27 @@ const initCoupon = () => {
 
 initCoupon();
 
+const ORDER_KEY = 'cocoon-last-order';
+
+const saveOrder = (order) => {
+  try {
+    sessionStorage.setItem(ORDER_KEY, JSON.stringify(order));
+  } catch (error) {
+    return false;
+  }
+  return true;
+};
+
+const loadOrder = () => {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(ORDER_KEY));
+    if (saved && Array.isArray(saved.items)) return saved;
+  } catch (error) {
+    return null;
+  }
+  return null;
+};
+
 const initCheckout = () => {
   const page = document.querySelector('[data-checkout]');
   if (!page) return;
@@ -710,7 +735,10 @@ const initCheckout = () => {
     line.querySelector('.order-item__price').textContent = formatPrice(item.price * item.qty);
   };
 
+  let placing = false;
+
   const render = (items) => {
+    if (placing) return;
     if (items.length === 0) {
       window.location.replace('cart.html');
       return;
@@ -741,6 +769,33 @@ const initCheckout = () => {
     fillOptions(ward, LOCATIONS[province.value] || []);
     ward.disabled = !province.value;
   });
+
+  const PAYMENT_LABELS = {
+    cod: 'COD - Khi nhận hàng',
+    'bank-transfer': 'Chuyển khoản ngân hàng (QR)',
+    'e-wallet': 'Ví điện tử',
+    card: 'Thẻ ATM / Visa / Mastercard',
+  };
+
+  const placeOrder = () => {
+    const value = (name) => form.elements[name].value.trim();
+    const { subtotal: amount } = cart.totals();
+    const method = form.elements.shipping.value;
+    saveOrder({
+      name: value('name'),
+      phone: value('phone'),
+      email: value('email'),
+      address: `${value('street')}, ${value('ward')}, ${value('province')}`,
+      payment: PAYMENT_LABELS[form.elements.payment.value],
+      shipping: method,
+      items: cart.items(),
+      total: amount + feeFor(method, amount),
+      placedAt: Date.now(),
+    });
+    placing = true;
+    cart.clear();
+    window.location.href = form.dataset.successUrl;
+  };
 
   const rules = {
     name: (value) => (value ? '' : 'Bạn hãy nhập họ và tên người nhận.'),
@@ -773,7 +828,11 @@ const initCheckout = () => {
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const invalid = Object.keys(rules).map((name) => form.elements[name]).filter((field) => !check(field));
-    if (invalid.length > 0) invalid[0].focus();
+    if (invalid.length > 0) {
+      invalid[0].focus();
+      return;
+    }
+    placeOrder();
   });
 
   form.addEventListener('input', (event) => {
@@ -792,3 +851,84 @@ const initCheckout = () => {
 };
 
 initCheckout();
+
+const initOrderConfirmation = () => {
+  const page = document.querySelector('[data-order-done]');
+  if (!page) return;
+
+  const DAY = 24 * 60 * 60 * 1000;
+  const DEMO = {
+    name: 'Nguyễn Minh Anh',
+    phone: '0901234567',
+    email: 'minhanh@email.com',
+    address: '12 Nguyễn Huệ, Phường Sài Gòn, TP. Hồ Chí Minh',
+    payment: 'COD - Khi nhận hàng',
+    shipping: 'standard',
+    items: [
+      { id: 'n7', name: 'Tinh chất bí đao N7', variant: '140ml', price: 295000, qty: 1, image: 'assets/images/cart-winter-melon-serum-n7.jpg' },
+      { id: 'sunscreen', name: 'Sữa chống nắng vô cơ Sen Hậu Giang', variant: '140ml', price: 340000, qty: 2, image: 'assets/images/cart-lotus-sunscreen.jpg' },
+      { id: 'shampoo', name: 'Dầu gội bưởi không sulfate', variant: '5g', price: 59000, qty: 1, image: 'assets/images/cart-pomelo-shampoo.jpg' },
+    ],
+    total: 1034000,
+    placedAt: Date.now(),
+  };
+
+  const order = loadOrder() || DEMO;
+  const template = page.querySelector('[data-order-item-template]');
+  const list = page.querySelector('[data-order-items]');
+  const set = (selector, text) => {
+    page.querySelector(selector).textContent = text;
+  };
+
+  const pad = (number) => String(number).padStart(2, '0');
+  const day = (offset) => new Date(order.placedAt + offset * DAY);
+  const short = (date) => `${pad(date.getDate())}/${pad(date.getMonth() + 1)}`;
+  const range = (from, to) => (from.getMonth() === to.getMonth() ? `${from.getDate()}–${short(to)}` : `${short(from)}–${short(to)}`);
+  const express = order.shipping === 'express';
+
+  set('[data-order-title]', `Cảm ơn bạn, ${order.name}`);
+  set('[data-order-desc]', `Cocoon đang chuẩn bị gói hàng cho bạn. Email xác nhận đã được gửi tới ${order.email}.`);
+  set('[data-order-step="placed"]', short(day(0)));
+  set('[data-order-step="packed"]', short(day(express ? 0 : 1)));
+  set('[data-order-step="shipped"]', short(day(express ? 1 : 2)));
+  set('[data-order-step="delivered"]', express ? range(day(1), day(2)) : range(day(2), day(4)));
+  set('[data-order-recipient]', `${order.name}  –  ${order.phone}`);
+  set('[data-order-address]', order.address);
+  set('[data-order-payment]', order.payment);
+  set('[data-order-amount]', formatPrice(order.total));
+
+  order.items.forEach((item) => {
+    const line = template.content.firstElementChild.cloneNode(true);
+    line.querySelector('.order-line__img').src = item.image;
+    line.querySelector('.order-line__name').textContent = item.name;
+    const variant = line.querySelector('.order-line__variant');
+    variant.textContent = item.variant;
+    variant.hidden = !item.variant;
+    line.querySelector('.order-line__qty').textContent = `Số lượng ${item.qty}`;
+    line.querySelector('.order-line__price').textContent = formatPrice(item.price * item.qty);
+    list.append(line);
+  });
+
+  const copy = page.querySelector('[data-copy-code]');
+  const status = page.querySelector('[data-copy-status]');
+  if (!copy) return;
+  let timer = null;
+
+  copy.addEventListener('click', async () => {
+    const code = copy.dataset.copyCode;
+    try {
+      await navigator.clipboard.writeText(code);
+      copy.textContent = 'Đã sao chép';
+      status.textContent = `Đã sao chép mã ${code}`;
+    } catch (error) {
+      status.textContent = `Không sao chép được, mã của bạn là ${code}`;
+    }
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      copy.textContent = 'Sao chép mã';
+      status.textContent = '';
+    }, 2000);
+  });
+};
+
+initOrderConfirmation();
