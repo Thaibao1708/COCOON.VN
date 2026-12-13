@@ -487,3 +487,208 @@
     line-height: 1.2;
   }
 }
+
+.needs {
+  padding-block: var(--section-padding-block);
+  background-color: var(--color-stone-50);
+}
+
+.needs__container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+}
+
+.needs__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-12);
+}
+
+.needs__title {
+  font-size: var(--font-size-h2-mobile);
+  line-height: var(--line-height-h2-mobile);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-black);
+}
+
+.needs__desc {
+  font-size: var(--font-size-body-s);
+  line-height: var(--line-height-body-s);
+  color: var(--color-gray-700);
+}
+
+.needs__points {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding-top: var(--space-8);
+}
+
+.needs__point {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  font-size: var(--font-size-body-s);
+  line-height: var(--line-height-body-s);
+  color: var(--color-gray-700);
+}
+
+.needs__point-icon {
+  flex-shrink: 0;
+  width: var(--space-20);
+  height: var(--space-20);
+}
+
+.needs__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-12);
+}
+
+.needs__item {
+  display: flex;
+}
+
+.need-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-20) var(--space-16);
+  border: 1px solid var(--color-stone-200);
+  background-color: var(--color-white);
+  transition: border-color var(--transition-normal);
+}
+
+.need-card--active,
+.need-card:hover,
+.need-card:focus-visible {
+  border-color: var(--color-black);
+}
+
+.need-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.need-card__icon {
+  width: var(--space-40);
+  height: var(--space-40);
+}
+
+.need-card__arrow {
+  width: 1.75rem;
+  height: 1.75rem;
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.need-card--active .need-card__arrow,
+.need-card:hover .need-card__arrow,
+.need-card:focus-visible .need-card__arrow {
+  opacity: 1;
+}
+
+.need-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.need-card__name {
+  font-size: var(--font-size-body-s);
+  line-height: var(--line-height-body-s);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-black);
+}
+
+.need-card__desc {
+  font-size: var(--font-size-body-s);
+  line-height: var(--line-height-body-s);
+  color: var(--color-gray-700);
+}
+
+.need-card__count {
+  font-size: var(--font-size-body-s);
+  line-height: var(--line-height-body-s);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-gold-800);
+}
+
+@media (min-width: 768px) {
+  .needs {
+    padding-block: var(--section-padding-block-tablet);
+  }
+
+  .needs__container {
+    gap: var(--space-32);
+  }
+
+  .needs__intro {
+    gap: var(--space-20);
+  }
+
+  .needs__title {
+    font-size: var(--font-size-h2-tablet);
+    line-height: var(--line-height-h2-tablet);
+  }
+
+  .needs__desc {
+    font-size: var(--font-size-body-l);
+    line-height: var(--line-height-body-l);
+  }
+
+  .needs__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-16);
+  }
+
+  .need-card {
+    gap: var(--space-20);
+    padding: var(--space-32);
+  }
+
+  .need-card__name {
+    font-size: var(--font-size-body-l);
+    line-height: var(--line-height-body-l);
+  }
+}
+
+@media (min-width: 1024px) {
+  .needs {
+    padding-block: var(--section-padding-block-desktop);
+  }
+
+  .needs__container {
+    flex-direction: row;
+    align-items: center;
+    gap: clamp(var(--space-40), 4.1667vw, var(--space-80));
+  }
+
+  .needs__intro {
+    flex: 0 0 clamp(18rem, 26.0417vw, 31.25rem);
+  }
+
+  .needs__title {
+    font-size: clamp(var(--font-size-h2-tablet), 2.7083vw, var(--font-size-h2));
+    line-height: clamp(var(--line-height-h2-tablet), 3.125vw, var(--line-height-h2));
+  }
+
+  .needs__btn {
+    margin-top: var(--space-8);
+  }
+
+  .needs__grid {
+    flex: 1;
+  }
+
+  .need-card {
+    justify-content: space-between;
+    gap: clamp(0rem, calc(2.5rem - 2.0833vw), var(--space-20));
+    min-height: 12.5rem;
+    padding: clamp(var(--space-20), 1.6667vw, var(--space-32));
+  }
+}
