@@ -225,6 +225,11 @@
   color: var(--color-gray-700);
 }
 
+.product-card__count {
+  font-weight: var(--font-weight-regular);
+  color: var(--color-gray-700);
+}
+
 .product-card__notify {
   align-self: flex-start;
   font-size: var(--font-size-body-s);
