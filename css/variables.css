@@ -64,8 +64,16 @@
   --font-size-body-s: 1rem;
   --line-height-body-s: 1.5rem;
 
+  --font-size-h2-tablet: 2rem;
+  --line-height-h2-tablet: 2.5rem;
+  --font-size-h3-tablet: 1.75rem;
+  --line-height-h3-tablet: 2.25rem;
   --font-size-h5-tablet: 1.375rem;
   --line-height-h5-tablet: 1.875rem;
+  --font-size-h2-mobile: 1.5rem;
+  --line-height-h2-mobile: 2rem;
+  --font-size-h3-mobile: 1.25rem;
+  --line-height-h3-mobile: 1.75rem;
   --font-size-h5-mobile: 1.125rem;
   --line-height-h5-mobile: 1.75rem;
 
