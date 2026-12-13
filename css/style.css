@@ -39,3 +39,7 @@ body {
 .scroll-lock {
   overflow: hidden;
 }
+
+[hidden][hidden] {
+  display: none;
+}

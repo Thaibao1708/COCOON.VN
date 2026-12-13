@@ -288,25 +288,10 @@ const initRestockNotify = () => {
 };
 
 initRestockNotify();
+const FREE_SHIPPING = 299000;
 
-const initMiniCart = () => {
-  const root = document.querySelector('[data-mini-cart]');
-  if (!root) return;
-
-  const panel = root.querySelector('.mini-cart__panel');
-  const list = root.querySelector('[data-mini-cart-list]');
-  const template = root.querySelector('[data-mini-cart-template]');
-  const count = root.querySelector('[data-mini-cart-count]');
-  const subtotal = root.querySelector('[data-mini-cart-subtotal]');
-  const message = root.querySelector('[data-mini-cart-message]');
-  const progress = root.querySelector('[data-mini-cart-progress]');
-  const bar = root.querySelector('[data-mini-cart-bar]');
-  const offer = root.querySelector('[data-mini-cart-offer]');
-  const empty = root.querySelector('[data-mini-cart-empty]');
-  const foot = root.querySelector('[data-mini-cart-foot]');
-
+const createCart = () => {
   const STORAGE_KEY = 'cocoon-cart';
-  const FREE_SHIPPING = 299000;
   const MAX_QTY = 99;
   const SEED = [
     { id: 'Tinh chất bí đao N7|140ml', name: 'Tinh chất bí đao N7', variant: '140ml', price: 295000, qty: 1, image: 'assets/images/cart-winter-melon-serum-n7.jpg' },
@@ -325,76 +310,162 @@ const initMiniCart = () => {
   };
 
   let items = load();
-  let lastFocus = null;
+  const listeners = new Set();
 
-  const save = () => {
+  const commit = () => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
     } catch (error) {
+      listeners.forEach((listener) => listener(items));
       return;
     }
+    listeners.forEach((listener) => listener(items));
   };
 
-  const syncLine = (line, item) => {
-    const [minus, plus] = line.querySelectorAll('.qty__btn');
-    line.querySelector('.qty__input').value = item.qty;
-    line.querySelector('.cart-line__price').textContent = formatPrice(item.price * item.qty);
+  return {
+    MAX_QTY,
+    items: () => items,
+    find: (id) => items.find((item) => item.id === id),
+    subscribe: (listener) => {
+      listeners.add(listener);
+      listener(items);
+    },
+    add: (product) => {
+      const id = `${product.name}|${product.variant}`;
+      const existing = items.find((item) => item.id === id);
+      if (existing) {
+        existing.qty = Math.min(MAX_QTY, existing.qty + product.qty);
+      } else {
+        items = [{ id, ...product }, ...items];
+      }
+      commit();
+    },
+    setQty: (id, value) => {
+      if (value < 1) {
+        items = items.filter((item) => item.id !== id);
+      } else {
+        items = items.map((item) => (item.id === id ? { ...item, qty: Math.min(MAX_QTY, value) } : item));
+      }
+      commit();
+    },
+    remove: (id) => {
+      items = items.filter((item) => item.id !== id);
+      commit();
+    },
+    totals: () => ({
+      quantity: items.reduce((sum, item) => sum + item.qty, 0),
+      subtotal: items.reduce((sum, item) => sum + item.price * item.qty, 0),
+    }),
+  };
+};
+
+const cart = createCart();
+
+const shippingMessage = (subtotal) => {
+  const remaining = FREE_SHIPPING - subtotal;
+  return remaining > 0 ? `Mua thêm ${formatPrice(remaining)} để được miễn phí vận chuyển` : 'Đơn hàng được miễn phí vận chuyển';
+};
+
+const syncList = (list, items, build, sync) => {
+  const lines = new Map(Array.from(list.children).map((line) => [line.dataset.id, line]));
+
+  lines.forEach((line, id) => {
+    if (!items.some((item) => item.id === id)) line.remove();
+  });
+
+  items.forEach((item, index) => {
+    const line = lines.get(item.id) || build(item);
+    sync(line, item);
+    if (list.children[index] !== line) list.insertBefore(line, list.children[index] || null);
+  });
+};
+
+const bindQuantityList = (list, lineSelector, onFocusLost) => {
+  const update = (line, value) => {
+    const removing = value < 1;
+    const hadFocus = line.contains(document.activeElement);
+    cart.setQty(line.dataset.id, value);
+    if (removing && hadFocus) onFocusLost();
+  };
+
+  list.addEventListener('click', (event) => {
+    const step = event.target.closest('.qty__btn');
+    if (!step) return;
+    const line = step.closest(lineSelector);
+    const item = cart.find(line.dataset.id);
+    if (item) update(line, item.qty + Number(step.dataset.qtyStep));
+  });
+
+  list.addEventListener('change', (event) => {
+    const input = event.target.closest('.qty__input');
+    if (!input) return;
+    const value = parseInt(input.value, 10);
+    update(input.closest(lineSelector), Number.isNaN(value) ? 1 : Math.max(1, value));
+  });
+};
+
+const syncQuantity = (line, item, removeAtOne) => {
+  const [minus, plus] = line.querySelectorAll('.qty__btn');
+  const input = line.querySelector('.qty__input');
+  if (Number(input.value) !== item.qty) input.value = item.qty;
+  input.setAttribute('aria-label', `Số lượng ${item.name}`);
+  plus.setAttribute('aria-label', `Tăng số lượng ${item.name}`);
+  plus.disabled = item.qty >= cart.MAX_QTY;
+  if (removeAtOne) {
     minus.setAttribute('aria-label', item.qty > 1 ? `Giảm số lượng ${item.name}` : `Xóa ${item.name} khỏi giỏ hàng`);
-    plus.disabled = item.qty >= MAX_QTY;
-  };
+  } else {
+    minus.setAttribute('aria-label', `Giảm số lượng ${item.name}`);
+    minus.disabled = item.qty <= 1;
+  }
+};
 
-  const buildLine = (item) => {
+const initMiniCart = () => {
+  const root = document.querySelector('[data-mini-cart]');
+  if (!root) return;
+
+  const panel = root.querySelector('.mini-cart__panel');
+  const list = root.querySelector('[data-mini-cart-list]');
+  const template = root.querySelector('[data-mini-cart-template]');
+  const count = root.querySelector('[data-mini-cart-count]');
+  const subtotal = root.querySelector('[data-mini-cart-subtotal]');
+  const message = root.querySelector('[data-mini-cart-message]');
+  const progress = root.querySelector('[data-mini-cart-progress]');
+  const bar = root.querySelector('[data-mini-cart-bar]');
+  const offer = root.querySelector('[data-mini-cart-offer]');
+  const empty = root.querySelector('[data-mini-cart-empty]');
+  const foot = root.querySelector('[data-mini-cart-foot]');
+  let lastFocus = null;
+
+  const build = (item) => {
     const line = template.content.firstElementChild.cloneNode(true);
-    const [, plus] = line.querySelectorAll('.qty__btn');
     line.dataset.id = item.id;
     line.querySelector('.cart-line__img').src = item.image;
     line.querySelector('.cart-line__name').textContent = item.name;
     const variant = line.querySelector('.cart-line__variant');
     variant.textContent = item.variant;
     variant.hidden = !item.variant;
-    line.querySelector('.qty__input').setAttribute('aria-label', `Số lượng ${item.name}`);
-    plus.setAttribute('aria-label', `Tăng số lượng ${item.name}`);
-    syncLine(line, item);
     return line;
   };
 
-  const updateTotals = () => {
-    const quantity = items.reduce((sum, item) => sum + item.qty, 0);
-    const total = items.reduce((sum, item) => sum + item.price * item.qty, 0);
-    const remaining = FREE_SHIPPING - total;
+  const sync = (line, item) => {
+    syncQuantity(line, item, true);
+    line.querySelector('.cart-line__price').textContent = formatPrice(item.price * item.qty);
+  };
+
+  const render = (items) => {
+    const { quantity, subtotal: total } = cart.totals();
     const ratio = Math.min(1, total / FREE_SHIPPING);
     const isEmpty = items.length === 0;
 
+    syncList(list, items, build, sync);
     count.textContent = quantity;
     subtotal.textContent = formatPrice(total);
-    message.textContent = remaining > 0 ? `Mua thêm ${formatPrice(remaining)} để được miễn phí vận chuyển` : 'Đơn hàng được miễn phí vận chuyển';
+    message.textContent = shippingMessage(total);
     bar.style.transform = `scaleX(${ratio})`;
     progress.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
     empty.hidden = !isEmpty;
     offer.hidden = isEmpty;
     foot.hidden = isEmpty;
-  };
-
-  const render = () => {
-    list.replaceChildren(...items.map(buildLine));
-    updateTotals();
-  };
-
-  const setQty = (line, value) => {
-    const item = items.find((entry) => entry.id === line.dataset.id);
-    if (!item) return;
-
-    if (value < 1) {
-      items = items.filter((entry) => entry !== item);
-      line.remove();
-      panel.focus();
-    } else {
-      item.qty = Math.min(MAX_QTY, value);
-      syncLine(line, item);
-    }
-
-    save();
-    updateTotals();
   };
 
   const focusables = () => Array.from(panel.querySelectorAll('a[href], button:not([disabled]), input:not([disabled])'))
@@ -412,19 +483,6 @@ const initMiniCart = () => {
     root.classList.remove('mini-cart--open');
     document.body.classList.remove('scroll-lock');
     if (lastFocus) lastFocus.focus();
-  };
-
-  const add = (product, trigger) => {
-    const id = `${product.name}|${product.variant}`;
-    const existing = items.find((item) => item.id === id);
-    if (existing) {
-      existing.qty = Math.min(MAX_QTY, existing.qty + product.qty);
-    } else {
-      items.unshift({ id, ...product });
-    }
-    save();
-    render();
-    open(trigger);
   };
 
   const parsePrice = (text) => Number(text.replace(/\D/g, '')) || 0;
@@ -453,6 +511,11 @@ const initMiniCart = () => {
     };
   };
 
+  const add = (product, trigger) => {
+    cart.add(product);
+    open(trigger);
+  };
+
   document.addEventListener('click', (event) => {
     const opener = event.target.closest('[data-mini-cart-open]');
     if (opener) {
@@ -471,24 +534,10 @@ const initMiniCart = () => {
   });
 
   root.addEventListener('click', (event) => {
-    if (event.target.closest('[data-mini-cart-close]')) {
-      close();
-      return;
-    }
-
-    const step = event.target.closest('.qty__btn');
-    if (!step) return;
-    const line = step.closest('.cart-line');
-    const input = line.querySelector('.qty__input');
-    setQty(line, Number(input.value) + Number(step.dataset.qtyStep));
+    if (event.target.closest('[data-mini-cart-close]')) close();
   });
 
-  list.addEventListener('change', (event) => {
-    const input = event.target.closest('.qty__input');
-    if (!input) return;
-    const value = parseInt(input.value, 10);
-    setQty(input.closest('.cart-line'), Number.isNaN(value) ? 1 : value);
-  });
+  bindQuantityList(list, '.cart-line', () => panel.focus());
 
   root.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
@@ -513,7 +562,106 @@ const initMiniCart = () => {
     }
   });
 
-  render();
+  cart.subscribe(render);
 };
 
 initMiniCart();
+
+const initCartPage = () => {
+  const page = document.querySelector('[data-cart-page]');
+  if (!page) return;
+
+  const list = page.querySelector('[data-cart-list]');
+  const template = page.querySelector('[data-cart-template]');
+  const lines = page.querySelector('[data-cart-lines]');
+  const empty = page.querySelector('[data-cart-empty]');
+  const columns = page.querySelector('.cart__columns');
+  const summary = page.querySelector('[data-cart-summary]');
+  const subtotal = page.querySelector('[data-cart-subtotal]');
+  const fee = page.querySelector('[data-cart-shipping-fee]');
+  const total = page.querySelector('[data-cart-total]');
+  const shipping = document.querySelector('[data-cart-shipping]');
+  const message = document.querySelector('[data-cart-shipping-message]');
+  const heading = document.querySelector('#cart-summary-title');
+
+  const build = (item) => {
+    const line = template.content.firstElementChild.cloneNode(true);
+    line.dataset.id = item.id;
+    line.querySelector('.cart-item__img').src = item.image;
+    line.querySelector('.cart-item__name').textContent = item.name;
+    line.querySelector('.cart-item__price').textContent = formatPrice(item.price);
+    const variant = line.querySelector('.cart-item__variant');
+    variant.textContent = item.variant;
+    variant.hidden = !item.variant;
+    line.querySelector('.cart-item__remove').setAttribute('aria-label', `Xóa ${item.name} khỏi giỏ hàng`);
+    return line;
+  };
+
+  const sync = (line, item) => {
+    syncQuantity(line, item, false);
+    line.querySelector('.cart-item__total').textContent = formatPrice(item.price * item.qty);
+  };
+
+  const render = (items) => {
+    const { subtotal: value } = cart.totals();
+    const isEmpty = items.length === 0;
+    const free = value >= FREE_SHIPPING;
+
+    syncList(list, items, build, sync);
+    lines.textContent = items.length;
+    subtotal.textContent = formatPrice(value);
+    fee.textContent = free ? 'Miễn phí' : 'Tính khi thanh toán';
+    total.textContent = formatPrice(value);
+    if (message) message.textContent = shippingMessage(value);
+    empty.hidden = !isEmpty;
+    columns.hidden = isEmpty;
+    summary.hidden = isEmpty;
+    if (shipping) shipping.hidden = isEmpty;
+  };
+
+  heading.setAttribute('tabindex', '-1');
+
+  const focusAfterRemove = (line) => {
+    const next = line.nextElementSibling || line.previousElementSibling;
+    return next ? next.querySelector('.cart-item__remove') : page.querySelector('.cart__continue');
+  };
+
+  list.addEventListener('click', (event) => {
+    const button = event.target.closest('.cart-item__remove');
+    if (!button) return;
+    const line = button.closest('.cart-item');
+    const target = focusAfterRemove(line);
+    cart.remove(line.dataset.id);
+    target.focus();
+  });
+
+  bindQuantityList(list, '.cart-item', () => heading.focus());
+
+  cart.subscribe(render);
+};
+
+initCartPage();
+
+const initCoupon = () => {
+  const form = document.querySelector('[data-cart-coupon]');
+  if (!form) return;
+
+  const input = form.querySelector('.cart-coupon__input');
+  const status = form.querySelector('.cart-coupon__status');
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const code = input.value.trim();
+    input.setAttribute('aria-invalid', 'true');
+    status.classList.add('cart-coupon__status--error');
+    status.textContent = code ? `Mã "${code}" không hợp lệ hoặc đã hết hạn.` : 'Bạn hãy nhập mã giảm giá.';
+    input.focus();
+  });
+
+  input.addEventListener('input', () => {
+    input.removeAttribute('aria-invalid');
+    status.textContent = '';
+  });
+};
+
+initCoupon();
