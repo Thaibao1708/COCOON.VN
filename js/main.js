@@ -691,20 +691,26 @@ const loadOrder = () => {
   return null;
 };
 
+const LOCATIONS = {
+  'TP. Hồ Chí Minh': ['Phường Sài Gòn', 'Phường Bến Thành', 'Phường Tân Định', 'Phường Xuân Hòa', 'Phường Bàn Cờ', 'Phường Chợ Lớn', 'Phường Thủ Đức'],
+  'Hà Nội': ['Phường Hoàn Kiếm', 'Phường Cửa Nam', 'Phường Ba Đình', 'Phường Ngọc Hà', 'Phường Đống Đa', 'Phường Cầu Giấy', 'Phường Tây Hồ'],
+  'Đà Nẵng': ['Phường Hải Châu', 'Phường Hòa Cường', 'Phường Thanh Khê', 'Phường Sơn Trà', 'Phường Ngũ Hành Sơn'],
+  'Cần Thơ': ['Phường Ninh Kiều', 'Phường Cái Khế', 'Phường Tân An', 'Phường Bình Thủy', 'Phường Cái Răng'],
+  'Hải Phòng': ['Phường Hồng Bàng', 'Phường Lê Chân', 'Phường Ngô Quyền', 'Phường Hải An', 'Phường Kiến An'],
+  'Khánh Hòa': ['Phường Nha Trang', 'Phường Bắc Nha Trang', 'Phường Tây Nha Trang', 'Phường Cam Ranh'],
+  'Lâm Đồng': ['Phường Xuân Hương - Đà Lạt', 'Phường Cam Ly - Đà Lạt', 'Phường Lâm Viên - Đà Lạt', 'Phường Bảo Lộc 1'],
+};
+
+const fillOptions = (select, values) => {
+  select.length = 1;
+  values.forEach((name) => select.add(new Option(name, name)));
+};
+
 const initCheckout = () => {
   const page = document.querySelector('[data-checkout]');
   if (!page) return;
 
   const SHIPPING_FEES = { standard: 20000, express: 30000 };
-  const LOCATIONS = {
-    'TP. Hồ Chí Minh': ['Phường Sài Gòn', 'Phường Bến Thành', 'Phường Tân Định', 'Phường Xuân Hòa', 'Phường Bàn Cờ', 'Phường Chợ Lớn', 'Phường Thủ Đức'],
-    'Hà Nội': ['Phường Hoàn Kiếm', 'Phường Cửa Nam', 'Phường Ba Đình', 'Phường Ngọc Hà', 'Phường Đống Đa', 'Phường Cầu Giấy', 'Phường Tây Hồ'],
-    'Đà Nẵng': ['Phường Hải Châu', 'Phường Hòa Cường', 'Phường Thanh Khê', 'Phường Sơn Trà', 'Phường Ngũ Hành Sơn'],
-    'Cần Thơ': ['Phường Ninh Kiều', 'Phường Cái Khế', 'Phường Tân An', 'Phường Bình Thủy', 'Phường Cái Răng'],
-    'Hải Phòng': ['Phường Hồng Bàng', 'Phường Lê Chân', 'Phường Ngô Quyền', 'Phường Hải An', 'Phường Kiến An'],
-    'Khánh Hòa': ['Phường Nha Trang', 'Phường Bắc Nha Trang', 'Phường Tây Nha Trang', 'Phường Cam Ranh'],
-    'Lâm Đồng': ['Phường Xuân Hương - Đà Lạt', 'Phường Cam Ly - Đà Lạt', 'Phường Lâm Viên - Đà Lạt', 'Phường Bảo Lộc 1'],
-  };
 
   const form = page.querySelector('[data-checkout-form]');
   const list = page.querySelector('[data-order-list]');
@@ -756,11 +762,6 @@ const initCheckout = () => {
     standardFee.textContent = feeLabel(standard);
     standardFee.classList.toggle('checkout-option__fee--free', standard === 0);
     total.textContent = formatPrice(value + fee);
-  };
-
-  const fillOptions = (select, values) => {
-    select.length = 1;
-    values.forEach((name) => select.add(new Option(name, name)));
   };
 
   fillOptions(province, Object.keys(LOCATIONS));
@@ -1055,6 +1056,13 @@ const initAuthTabs = () => {
 
 const authHandlers = {};
 
+const PASSWORD_RULES = {
+  length: (value) => value.length >= 8,
+  case: (value) => /[a-z]/.test(value) && /[A-Z]/.test(value),
+  digit: (value) => /\d/.test(value),
+  special: (value) => /[^A-Za-z0-9\s]/.test(value),
+};
+
 const initAuth = () => {
   const forms = Array.from(document.querySelectorAll('[data-auth-form]'));
   if (forms.length === 0) return;
@@ -1073,6 +1081,15 @@ const initAuth = () => {
       return field.value.length >= (Number(field.getAttribute('minlength')) || 1) ? '' : `Mật khẩu cần tối thiểu ${field.getAttribute('minlength')} ký tự.`;
     },
     terms: (field) => (field.checked ? '' : 'Bạn cần đồng ý với điều khoản để tạo tài khoản.'),
+    'new-password': (field) => {
+      if (!field.value) return 'Bạn hãy nhập mật khẩu mới.';
+      const passed = Object.values(PASSWORD_RULES).every((rule) => rule(field.value));
+      return passed ? '' : 'Mật khẩu chưa đáp ứng đủ các điều kiện bên dưới.';
+    },
+    'confirm-password': (field) => {
+      if (!field.value) return 'Bạn hãy nhập lại mật khẩu mới.';
+      return field.value === field.form.elements['new-password'].value ? '' : 'Mật khẩu nhập lại chưa khớp.';
+    },
   };
 
   const check = (field) => {
@@ -1099,8 +1116,8 @@ const initAuth = () => {
       else window.location.href = form.getAttribute('action');
     });
 
-    form.addEventListener('input', (event) => {
-      if (rules[event.target.name] && event.target.hasAttribute('aria-invalid')) check(event.target);
+    form.addEventListener('input', () => {
+      fields().filter((field) => field.hasAttribute('aria-invalid')).forEach(check);
     });
 
     form.addEventListener('change', (event) => {
@@ -1158,6 +1175,278 @@ const initRecover = () => {
   });
 };
 
+const initReset = () => {
+  const page = document.querySelector('[data-reset]');
+  if (!page) return;
+
+  const password = page.querySelector('#new-password');
+  const items = Array.from(page.querySelectorAll('[data-password-rule]'));
+
+  const update = () => {
+    items.forEach((item) => {
+      const met = PASSWORD_RULES[item.dataset.passwordRule](password.value);
+      item.classList.toggle('password-rules__item--met', met);
+      item.querySelector('[data-password-rule-state]').textContent = met ? ': đã đạt' : ': chưa đạt';
+    });
+  };
+
+  password.addEventListener('input', update);
+  update();
+
+  authHandlers.reset = () => {
+    page.querySelector('[data-reset-step="form"]').hidden = true;
+    page.querySelector('[data-reset-step="done"]').hidden = false;
+    page.querySelector('[data-reset-heading]').focus();
+  };
+};
+
 initAuthTabs();
 initRecover();
+initReset();
 initAuth();
+
+const PROFILE_KEY = 'cocoon-profile';
+const ADDRESS_KEY = 'cocoon-addresses';
+const PHONE = /^(0|\+84)\d{9}$/;
+
+const readStore = (key, fallback) => {
+  try {
+    return JSON.parse(localStorage.getItem(key)) || fallback;
+  } catch {
+    return fallback;
+  }
+};
+
+const writeStore = (key, value) => {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    return;
+  }
+};
+
+const showFieldError = (field, message) => {
+  const error = document.getElementById(field.getAttribute('aria-describedby'));
+  if (error) error.textContent = message;
+  if (message) field.setAttribute('aria-invalid', 'true');
+  else field.removeAttribute('aria-invalid');
+  return message === '';
+};
+
+const validateFields = (fields, rules) => {
+  const invalid = fields.filter((field) => !showFieldError(field, rules[field.name](field.value.trim())));
+  if (invalid.length > 0) invalid[0].focus();
+  return invalid.length === 0;
+};
+
+const isValidBirthday = (value) => {
+  const match = value.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (!match) return false;
+  const [, day, month, year] = match.map(Number);
+  const date = new Date(year, month - 1, day);
+  return date.getDate() === day && date.getMonth() === month - 1 && date <= new Date() && year >= 1900;
+};
+
+const initAccount = () => {
+  const page = document.querySelector('[data-account]');
+  if (!page) return;
+
+  const form = page.querySelector('[data-profile-form]');
+  const status = page.querySelector('[data-profile-status]');
+  const nameLabel = page.querySelector('[data-account-name]');
+  const PROFILE_FIELDS = ['name', 'phone', 'birthday', 'gender', 'skin'];
+  let statusTimer;
+
+  const announce = (message) => {
+    status.textContent = message;
+    clearTimeout(statusTimer);
+    statusTimer = setTimeout(() => {
+      status.textContent = '';
+    }, 3000);
+  };
+
+  const fillProfile = (profile) => {
+    PROFILE_FIELDS.forEach((key) => {
+      if (profile[key] !== undefined) form.elements[key].value = profile[key];
+    });
+    nameLabel.textContent = form.elements.name.value;
+  };
+
+  const profileRules = {
+    name: (value) => (value ? '' : 'Bạn hãy nhập họ và tên.'),
+    phone: (value) => {
+      if (!value) return 'Bạn hãy nhập số điện thoại.';
+      return PHONE.test(value.replace(/[\s.]/g, '')) ? '' : 'Số điện thoại chưa đúng, ví dụ 0768 686 868.';
+    },
+    birthday: (value) => (!value || isValidBirthday(value) ? '' : 'Ngày sinh chưa đúng, ví dụ 12/08/1996.'),
+  };
+  const profileFields = Object.keys(profileRules).map((key) => form.elements[key]);
+
+  fillProfile(readStore(PROFILE_KEY, {}));
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!validateFields(profileFields, profileRules)) return;
+    const profile = Object.fromEntries(PROFILE_FIELDS.map((key) => [key, form.elements[key].value.trim()]));
+    writeStore(PROFILE_KEY, profile);
+    nameLabel.textContent = profile.name;
+    announce('Đã lưu thay đổi.');
+  });
+
+  form.addEventListener('reset', () => {
+    setTimeout(() => {
+      fillProfile(readStore(PROFILE_KEY, {}));
+      profileFields.forEach((field) => showFieldError(field, ''));
+      announce('Đã hủy các thay đổi chưa lưu.');
+    });
+  });
+
+  form.addEventListener('input', (event) => {
+    const field = event.target;
+    if (profileRules[field.name] && field.hasAttribute('aria-invalid')) {
+      showFieldError(field, profileRules[field.name](field.value.trim()));
+    }
+  });
+
+  const list = page.querySelector('[data-address-list]');
+  const template = page.querySelector('[data-address-template]');
+  const dialog = document.querySelector('[data-address-dialog]');
+  const dialogForm = dialog.querySelector('[data-address-form]');
+  const dialogTitle = dialog.querySelector('[data-address-dialog-title]');
+  const province = dialogForm.elements.province;
+  const ward = dialogForm.elements.ward;
+  let editingId = null;
+
+  let addresses = readStore(ADDRESS_KEY, [
+    { id: 'home', label: 'Nhà riêng', name: 'Trần Thái Bảo', phone: '0768 686 868', province: 'TP. Hồ Chí Minh', ward: 'Phường Sài Gòn', street: '12 Nguyễn Huệ', isDefault: true },
+    { id: 'office', label: 'Văn phòng', name: 'Trần Thái Bảo', phone: '0768 686 868', province: 'TP. Hồ Chí Minh', ward: 'Phường Bến Thành', street: '45 Lê Lợi', isDefault: false },
+  ]);
+
+  const save = () => writeStore(ADDRESS_KEY, addresses);
+
+  const render = () => {
+    list.replaceChildren(...addresses.map((address) => {
+      const card = template.content.firstElementChild.cloneNode(true);
+      card.dataset.id = address.id;
+      card.classList.toggle('address-card--default', address.isDefault);
+      card.querySelector('[data-address-label]').textContent = address.label;
+      card.querySelector('[data-address-badge]').hidden = !address.isDefault;
+      card.querySelector('[data-address-contact]').textContent = `${address.name}  –  ${address.phone}`;
+      card.querySelector('[data-address-text]').textContent = `${address.street}, ${address.ward}, ${address.province}, Việt Nam.`;
+      card.querySelector('[data-address-action="default"]').hidden = address.isDefault;
+      card.querySelectorAll('[data-address-action]').forEach((button) => {
+        button.setAttribute('aria-label', `${button.textContent} địa chỉ ${address.label}`);
+      });
+      return card;
+    }));
+  };
+
+  const setDefault = (id) => {
+    addresses = addresses.map((address) => ({ ...address, isDefault: address.id === id }));
+  };
+
+  fillOptions(province, Object.keys(LOCATIONS));
+
+  const syncWards = (value = '') => {
+    fillOptions(ward, LOCATIONS[province.value] || []);
+    ward.disabled = !province.value;
+    ward.value = value;
+  };
+
+  province.addEventListener('change', () => syncWards());
+
+  const addressRules = {
+    name: (value) => (value ? '' : 'Bạn hãy nhập họ và tên.'),
+    phone: (value) => {
+      if (!value) return 'Bạn hãy nhập số điện thoại.';
+      return PHONE.test(value.replace(/[\s.]/g, '')) ? '' : 'Số điện thoại chưa đúng, ví dụ 0768 686 868.';
+    },
+    province: (value) => (value ? '' : 'Bạn hãy chọn tỉnh / thành phố.'),
+    ward: (value) => (value ? '' : 'Bạn hãy chọn phường / xã.'),
+    street: (value) => (value ? '' : 'Bạn hãy nhập số nhà, tên đường.'),
+  };
+  const addressFields = Object.keys(addressRules).map((key) => dialogForm.elements[key]);
+
+  const openDialog = (address) => {
+    editingId = address ? address.id : null;
+    dialogTitle.textContent = address ? 'Sửa địa chỉ' : 'Thêm địa chỉ mới';
+    dialogForm.reset();
+    addressFields.forEach((field) => showFieldError(field, ''));
+    const data = address || { name: form.elements.name.value, phone: form.elements.phone.value };
+    ['name', 'phone', 'street'].forEach((key) => {
+      dialogForm.elements[key].value = data[key] || '';
+    });
+    province.value = data.province || '';
+    syncWards(data.ward || '');
+    dialogForm.elements.isDefault.checked = address ? address.isDefault : addresses.length === 0;
+    dialog.showModal();
+  };
+
+  page.querySelector('[data-address-add]').addEventListener('click', () => openDialog(null));
+
+  dialog.querySelectorAll('[data-address-close]').forEach((button) => {
+    button.addEventListener('click', () => dialog.close());
+  });
+
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  dialogForm.addEventListener('input', (event) => {
+    const field = event.target;
+    if (addressRules[field.name] && field.hasAttribute('aria-invalid')) {
+      showFieldError(field, addressRules[field.name](field.value.trim()));
+    }
+  });
+
+  dialogForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!validateFields(addressFields, addressRules)) return;
+    const values = Object.fromEntries(addressFields.map((field) => [field.name, field.value.trim()]));
+    const makeDefault = dialogForm.elements.isDefault.checked || addresses.length === 0;
+    let id = editingId;
+    if (id) {
+      addresses = addresses.map((address) => (address.id === id ? { ...address, ...values } : address));
+    } else {
+      id = `address-${Date.now()}`;
+      const label = addresses.length === 0 ? 'Nhà riêng' : `Địa chỉ ${addresses.length + 1}`;
+      addresses = [...addresses, { id, label, ...values, isDefault: false }];
+    }
+    if (makeDefault) setDefault(id);
+    save();
+    render();
+    dialog.close();
+    announce(editingId ? 'Đã cập nhật địa chỉ.' : 'Đã thêm địa chỉ mới.');
+  });
+
+  list.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-address-action]');
+    if (!button) return;
+    const id = button.closest('[data-id]').dataset.id;
+    const address = addresses.find((item) => item.id === id);
+    const action = button.dataset.addressAction;
+
+    if (action === 'edit') {
+      openDialog(address);
+      return;
+    }
+    if (action === 'default') {
+      setDefault(id);
+      announce(`Đã đặt ${address.label} làm địa chỉ mặc định.`);
+    }
+    if (action === 'delete') {
+      if (!window.confirm(`Xóa địa chỉ ${address.label}?`)) return;
+      addresses = addresses.filter((item) => item.id !== id);
+      if (address.isDefault && addresses.length > 0) setDefault(addresses[0].id);
+      announce(`Đã xóa địa chỉ ${address.label}.`);
+    }
+    save();
+    render();
+    const focusTarget = list.querySelector(`[data-id="${id}"] [data-address-action="edit"]`) || page.querySelector('[data-address-add]');
+    focusTarget.focus();
+  });
+
+  render();
+};
+
+initAccount();

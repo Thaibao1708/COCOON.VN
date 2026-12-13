@@ -1779,6 +1779,12 @@
   outline-offset: -2px;
 }
 
+.form-field__input--readonly {
+  background-color: var(--color-stone-50);
+  color: var(--color-gray-700);
+  cursor: default;
+}
+
 .form-field__input--password {
   padding-right: var(--space-48);
 }
@@ -1848,6 +1854,11 @@
   border: solid var(--color-white);
   border-width: 0 0.125rem 0.125rem 0;
   transform: rotate(45deg);
+}
+
+.check__input:checked + .check__box--gold {
+  border-color: var(--color-gold-500);
+  background-color: var(--color-gold-500);
 }
 
 .check__input:focus-visible + .check__box {
