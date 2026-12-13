@@ -1,18 +1,36 @@
-/* ==========================================================================
-   COMPONENTS DÙNG CHUNG
-   ========================================================================== */
+/* Button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6875rem var(--space-40);
+  border: 0;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-body-s);
+  line-height: var(--line-height-body-s);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+  cursor: pointer;
+}
 
-/* --------------------------------------------------------------------------
-   HEADER – Figma "1. Đầu trang"
-   Mobile 390 (1019:5332) · Tablet 768 (966:5957) · Desktop 1920 (597:846)
-   -------------------------------------------------------------------------- */
+.btn--primary {
+  background-color: var(--color-gold-500);
+  color: var(--color-ink);
+}
 
-/* Thanh thông báo: chỉ có trên desktop */
+@media (min-width: 1024px) {
+  .btn {
+    padding-block: var(--space-16);
+  }
+}
+
+/* Header */
+
 .header__announcement {
   display: none;
   align-items: center;
   justify-content: center;
-  height: 2.375rem; /* 38px */
+  height: 2.375rem;
   background-color: var(--color-black);
 }
 
@@ -28,13 +46,12 @@
   border-bottom: 1px solid var(--color-stone-200);
 }
 
-/* Mobile: icon có vùng chạm 44px, lề trực quan 12px (= lề container 20px − 8px) */
 .header__inner {
   display: flex;
   align-items: center;
   gap: var(--space-4);
   margin-inline: calc(var(--space-8) * -1);
-  padding-block: 0.625rem; /* 10px */
+  padding-block: 0.625rem;
 }
 
 .header__menu-toggle {
@@ -49,7 +66,7 @@
 }
 
 .header__menu-icon {
-  width: 2.75rem; /* 44px */
+  width: 2.75rem;
   height: 2.75rem;
 }
 
@@ -65,11 +82,10 @@
 }
 
 .header__logo-img {
-  width: 6.1875rem; /* 99px */
-  height: 2.4375rem; /* 39px */
+  width: 6.1875rem;
+  height: 2.4375rem;
 }
 
-/* Menu chính: chỉ hiện ở desktop */
 .header__nav {
   display: none;
 }
@@ -99,21 +115,19 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2.75rem; /* vùng chạm 44px trên mobile */
+  width: 2.75rem;
   height: 2.75rem;
 }
 
-/* Mobile không có icon tài khoản */
 .header__action--account {
   display: none;
 }
 
 .header__action-icon {
-  width: 1.375rem; /* 22px */
+  width: 1.375rem;
   height: 1.375rem;
 }
 
-/* ---------- Tablet ≥ 768 ---------- */
 @media (min-width: 768px) {
   .header__inner {
     gap: var(--space-16);
@@ -127,7 +141,7 @@
 
   .header__menu-icon--tablet {
     display: block;
-    width: 1.625rem; /* 26px */
+    width: 1.625rem;
     height: 1.625rem;
   }
 
@@ -136,8 +150,8 @@
   }
 
   .header__logo-img {
-    width: 12.375rem; /* 198px */
-    height: 4.875rem; /* 78px */
+    width: 12.375rem;
+    height: 4.875rem;
   }
 
   .header__actions {
@@ -154,7 +168,6 @@
   }
 }
 
-/* ---------- Desktop ≥ 1024 ---------- */
 @media (min-width: 1024px) {
   .header__announcement {
     display: flex;
@@ -162,7 +175,7 @@
 
   .header__inner {
     gap: 0;
-    height: 5.4375rem; /* 87px + viền 1px = 88px như Figma */
+    height: 5.4375rem;
   }
 
   .header__menu-toggle {
@@ -179,10 +192,7 @@
   }
 }
 
-/* --------------------------------------------------------------------------
-   FOOTER – Figma "9. Chân trang"
-   Mobile 390 (1019:5774) · Tablet 768 (966:6126) · Desktop 1920 (721:3674)
-   -------------------------------------------------------------------------- */
+/* Footer */
 .footer {
   padding-block: var(--space-32) var(--space-24);
   background-color: var(--color-ink);
@@ -206,18 +216,15 @@
   flex-basis: 100%;
 }
 
-/* Mobile không có cột "Thông tin" */
 .footer__col--info {
   display: none;
 }
 
-/* Mobile: logo giãn hết chiều ngang, cao 64px (đúng như Figma) */
 .footer__logo-img {
   width: 100%;
   height: 4rem;
 }
 
-/* Mobile không có đoạn mô tả */
 .footer__desc {
   display: none;
   font-size: var(--font-size-body-s);
@@ -270,18 +277,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2.5rem; /* 40px */
+  width: 2.5rem;
   height: 2.5rem;
   border: 1px solid var(--color-stone-200);
   border-radius: var(--radius-full);
 }
 
 .footer__social-icon {
-  width: 1.25rem; /* 20px */
+  width: 1.25rem;
   height: 1.25rem;
 }
 
-/* ---------- Tablet ≥ 768 ---------- */
 @media (min-width: 768px) {
   .footer {
     padding-block: var(--space-64) var(--space-40);
@@ -330,7 +336,6 @@
   }
 }
 
-/* ---------- Desktop ≥ 1024 ---------- */
 @media (min-width: 1024px) {
   .footer {
     padding-block: var(--space-96) var(--space-40);
@@ -338,7 +343,6 @@
 
   .footer__columns {
     flex-wrap: nowrap;
-    /* đúng 120px ở 1920, co lại ở màn nhỏ để 4 cột không tràn */
     gap: clamp(var(--space-48), 6.25vw, var(--space-120));
   }
 
@@ -347,8 +351,8 @@
   }
 
   .footer__logo-img {
-    width: 15.25rem; /* 244px */
-    height: 6rem;    /* 96px */
+    width: 15.25rem;
+    height: 6rem;
   }
 
   .footer__heading {

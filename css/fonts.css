@@ -1,8 +1,3 @@
-/* ==========================================================================
-   FONTS – tự host trong assets/fonts (bản Variable, giấy phép OFL)
-   ========================================================================== */
-
-/* Manrope – font chính toàn site (400 / 500 / 600) */
 @font-face {
   font-family: 'Manrope';
   src: url('../assets/fonts/Manrope-Variable.ttf') format('truetype');
@@ -11,7 +6,6 @@
   font-display: swap;
 }
 
-/* Playfair – font tiêu đề trang trí (VD: hero "Thuần chay thuần Việt") */
 @font-face {
   font-family: 'Playfair';
   src: url('../assets/fonts/Playfair-Variable.ttf') format('truetype');

@@ -1,24 +1,17 @@
-/* ==========================================================================
-   DESIGN TOKENS – trích từ Figma "Landing-page_2026_CD2" (UI DESKTOP 1920px)
-   Quy đổi: 1rem = 16px. Tên biến bám theo tên variable trong Figma.
-   ========================================================================== */
 :root {
-  /* ---------- Brand (Figma: brand/gold-*) ---------- */
+  /* Colors */
   --color-gold-100: #ede2cd;
-  --color-gold-500: #c5a25d; /* Brand/primary */
+  --color-gold-500: #c5a25d;
   --color-gold-600: #b39355;
   --color-gold-700: #8c7342;
   --color-gold-800: #6c5933;
 
-  /* ---------- Stone – nền be (Figma: stone/*) ---------- */
   --color-stone-50: #f5f1e8;
   --color-stone-100: #eeeae3;
   --color-stone-200: #ddd8cf;
 
-  /* ---------- Sage (Figma: sage/*) ---------- */
   --color-sage-50: #eff6f9;
 
-  /* ---------- Neutral (Figma: neutral/*) ---------- */
   --color-white: #ffffff;
   --color-black: #000000;
   --color-ink: #1f1d1a;
@@ -30,19 +23,17 @@
   --color-gray-700: #555555;
   --color-gray-900: #333333;
 
-  /* ---------- Status (Figma: status/*, rating/*) ---------- */
   --color-success-500: #17a381;
   --color-success-700: #0b7a5c;
   --color-error-500: #e30613;
   --color-error-600: #cc2626;
   --color-rating-star: #f2b543;
 
-  /* ---------- Semantic aliases ---------- */
   --color-primary: var(--color-gold-500);
   --color-bg: var(--color-white);
   --color-text-main: var(--color-ink);
 
-  /* ---------- Typography ---------- */
+  /* Typography */
   --font-family-base: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-family-display: 'Playfair', Georgia, 'Times New Roman', serif;
 
@@ -50,42 +41,39 @@
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
 
-  /* Font size / line height theo text style Figma */
-  --font-size-display-l: 6rem;     /* 96 */
-  --line-height-display-l: 6.5rem; /* 104 */
-  --font-size-display-m: 5rem;     /* 80 */
-  --line-height-display-m: 5.5rem; /* 88 */
+  --font-size-display-l: 6rem;
+  --line-height-display-l: 6.5rem;
+  --font-size-display-m: 5rem;
+  --line-height-display-m: 5.5rem;
 
-  --font-size-h1: 4rem;            /* 64 */
-  --line-height-h1: 4.5rem;        /* 72 */
-  --font-size-h2: 3.25rem;         /* 52 */
-  --line-height-h2: 3.75rem;       /* 60 */
-  --font-size-h3: 2.5rem;          /* 40 */
-  --line-height-h3: 3rem;          /* 48 */
-  --font-size-h4: 2rem;            /* 32 */
-  --line-height-h4: 2.5rem;        /* 40 */
-  --font-size-h5: 1.5rem;          /* 24 */
-  --line-height-h5: 2rem;          /* 32 */
+  --font-size-h1: 4rem;
+  --line-height-h1: 4.5rem;
+  --font-size-h2: 3.25rem;
+  --line-height-h2: 3.75rem;
+  --font-size-h3: 2.5rem;
+  --line-height-h3: 3rem;
+  --font-size-h4: 2rem;
+  --line-height-h4: 2.5rem;
+  --font-size-h5: 1.5rem;
+  --line-height-h5: 2rem;
 
-  --font-size-body-l: 1.25rem;     /* 20 */
-  --line-height-body-l: 2rem;      /* 32 */
-  --font-size-body-m: 1.125rem;    /* 18 */
-  --line-height-body-m: 1.75rem;   /* 28 */
-  --font-size-body-s: 1rem;        /* 16 */
-  --line-height-body-s: 1.5rem;    /* 24 */
+  --font-size-body-l: 1.25rem;
+  --line-height-body-l: 2rem;
+  --font-size-body-m: 1.125rem;
+  --line-height-body-m: 1.75rem;
+  --font-size-body-s: 1rem;
+  --line-height-body-s: 1.5rem;
 
-  /* Cỡ H5 theo thiết bị (Figma: Tablet/Heading/H5, Mobile/Heading/H5) */
-  --font-size-h5-tablet: 1.375rem;   /* 22 */
-  --line-height-h5-tablet: 1.875rem; /* 30 */
-  --font-size-h5-mobile: 1.125rem;   /* 18 */
-  --line-height-h5-mobile: 1.75rem;  /* 28 */
+  --font-size-h5-tablet: 1.375rem;
+  --line-height-h5-tablet: 1.875rem;
+  --font-size-h5-mobile: 1.125rem;
+  --line-height-h5-mobile: 1.75rem;
 
-  /* Letter spacing – Figma "· lsX upper" tính theo % cỡ chữ (ls4 = 4%) */
   --letter-spacing-4: 0.04em;
   --letter-spacing-6: 0.06em;
   --letter-spacing-8: 0.08em;
 
-  /* ---------- Spacing (Figma: space/*) ---------- */
+  /* Spacing */
   --space-0: 0;
   --space-2: 0.125rem;
   --space-4: 0.25rem;
@@ -103,27 +91,26 @@
   --space-96: 6rem;
   --space-120: 7.5rem;
 
-  /* ---------- Radius (Figma: radius/*) ---------- */
+  /* Radius */
   --radius-4: 0.25rem;
   --radius-8: 0.5rem;
   --radius-full: 999px;
 
-  /* ---------- Elevation (Figma: Elevation/*) ---------- */
-  --shadow-medium: 0 0 2rem rgba(0, 0, 0, 0.18);    /* #0000002E, blur 32 */
-  --shadow-large: 0 2rem 4rem rgba(0, 0, 0, 0.14);  /* #00000024, y 32, blur 64 */
+  /* Shadow */
+  --shadow-medium: 0 0 2rem rgba(0, 0, 0, 0.18);
+  --shadow-large: 0 2rem 4rem rgba(0, 0, 0, 0.14);
 
-  /* ---------- Layout (đo từ frame Trang chủ 390 / 768 / 1920) ---------- */
-  --container-max-width: 120rem;                  /* 1920 = 1680 nội dung + 2 × 120 lề */
-  --container-padding: var(--space-20);           /* mobile 390: lề 20px */
-  --container-padding-tablet: var(--space-48);    /* tablet 768: lề 48px */
-  /* desktop: đúng 120px ở 1920, co dần về 48px ở màn nhỏ để menu không bị chật ở 1024 */
+  /* Layout */
+  --container-max-width: 120rem;
+  --container-padding: var(--space-20);
+  --container-padding-tablet: var(--space-48);
   --container-padding-desktop: clamp(var(--space-48), 6.25vw, var(--space-120));
 
-  --section-padding-block: var(--space-40);         /* mobile: 40px trên/dưới */
-  --section-padding-block-tablet: var(--space-64);  /* tablet: 64px */
-  --section-padding-block-desktop: var(--space-96); /* desktop: 96px */
+  --section-padding-block: var(--space-40);
+  --section-padding-block-tablet: var(--space-64);
+  --section-padding-block-desktop: var(--space-96);
 
-  /* ---------- Transitions ---------- */
+  /* Transitions */
   --transition-fast: 0.15s ease;
   --transition-normal: 0.25s ease;
 }
