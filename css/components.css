@@ -848,6 +848,17 @@
   }
 }
 
+.page-breadcrumb {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .page-breadcrumb {
+    display: block;
+    padding-top: var(--space-32);
+  }
+}
+
 .breadcrumb {
   display: flex;
   flex-wrap: wrap;

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thanh toán chuyển khoản – Cocoon Việt Nam</title>
+  <link rel="preload" href="assets/fonts/Manrope-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/bank-transfer.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header__announcement">
+      <p class="header__announcement-text">Miễn phí vận chuyển cho đơn từ 299.000đ</p>
+    </div>
+
+    <div class="header__main">
+      <div class="container">
+        <div class="header__inner">
+          <button class="header__menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false">
+            <img class="header__menu-icon header__menu-icon--mobile" src="assets/icons/menu-mobile.svg" alt="" width="44" height="44">
+            <img class="header__menu-icon header__menu-icon--tablet" src="assets/icons/menu-tablet.svg" alt="" width="26" height="26">
+          </button>
+
+          <a class="header__logo" href="index.html" aria-label="Cocoon – Trang chủ">
+            <picture>
+              <source media="(min-width: 768px)" srcset="assets/images/logo-cocoon.svg">
+              <img class="header__logo-img" src="assets/images/logo-cocoon-mobile.svg" alt="Cocoon Original Vietnam" width="99" height="39">
+            </picture>
+          </a>
+
+          <nav class="header__nav" aria-label="Menu chính">
+            <ul class="header__nav-list">
+              <li><a class="header__nav-link" href="products.html">Sản phẩm</a></li>
+              <li><a class="header__nav-link" href="#">Thương hiệu</a></li>
+              <li><a class="header__nav-link" href="#">Nguyên liệu</a></li>
+              <li><a class="header__nav-link" href="#">Hỗ trợ</a></li>
+            </ul>
+          </nav>
+
+          <div class="header__actions">
+            <a class="header__action" href="#" aria-label="Tìm kiếm">
+              <img class="header__action-icon" src="assets/icons/search.svg" alt="" width="22" height="22">
+            </a>
+            <a class="header__action header__action--account" href="#" aria-label="Tài khoản">
+              <img class="header__action-icon" src="assets/icons/user.svg" alt="" width="22" height="22">
+            </a>
+            <button class="header__action" type="button" aria-label="Giỏ hàng" aria-haspopup="dialog" aria-controls="mini-cart" data-mini-cart-open>
+              <img class="header__action-icon" src="assets/icons/bag.svg" alt="" width="22" height="22">
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <nav class="page-breadcrumb" aria-label="Đường dẫn">
+      <div class="container">
+        <ol class="breadcrumb breadcrumb--dark">
+          <li class="breadcrumb__item"><a class="breadcrumb__link" href="index.html">Trang chủ</a></li>
+          <li class="breadcrumb__item"><span class="breadcrumb__current">Thanh toán chuyển khoản</span></li>
+        </ol>
+      </div>
+    </nav>
+
+    <section class="transfer" aria-labelledby="transfer-title" data-transfer>
+      <div class="container transfer__container">
+        <div class="transfer-qr">
+          <h2 class="transfer-qr__title">Quét mã để thanh toán</h2>
+          <div class="transfer-qr__code">
+            <img class="transfer-qr__img" src="assets/images/transfer-qr.png" alt="Mã QR chuyển khoản cho đơn hàng" width="640" height="640">
+            <img class="transfer-qr__mark" src="assets/images/cocoon-mark.png" alt="" width="136" height="136">
+          </div>
+          <p class="transfer-qr__timer" role="timer" data-transfer-timer>
+            <img class="transfer-qr__clock" src="assets/icons/clock-18.svg" alt="" width="18" height="18">
+            <span data-transfer-countdown>Còn 15:00 để hoàn tất</span>
+          </p>
+          <p class="transfer-qr__desc">Mở ứng dụng ngân hàng và quét mã QR. Số tiền và nội dung được điền sẵn.</p>
+        </div>
+
+        <div class="transfer__info">
+          <p class="transfer__order" data-transfer-order>Đơn hàng #CC-000000-0000</p>
+          <h1 class="transfer__title" id="transfer-title">Hoàn tất chuyển khoản</h1>
+
+          <dl class="transfer-details">
+            <div class="transfer-details__row">
+              <dt class="transfer-details__label">Ngân hàng</dt>
+              <dd class="transfer-details__value">Vietcombank – CN TP.HCM</dd>
+            </div>
+            <div class="transfer-details__row">
+              <dt class="transfer-details__label">Số tài khoản</dt>
+              <dd class="transfer-details__value">
+                <span class="transfer-details__text">0071 0012 3456 7</span>
+                <button class="transfer-copy" type="button" data-copy="0071001234567" data-copy-name="số tài khoản" aria-label="Sao chép số tài khoản">
+                  <img class="transfer-copy__icon" src="assets/icons/copy-22.svg" alt="" width="22" height="22" data-copy-icon data-copied-src="assets/icons/check-22.svg">
+                </button>
+              </dd>
+            </div>
+            <div class="transfer-details__row">
+              <dt class="transfer-details__label">Chủ tài khoản</dt>
+              <dd class="transfer-details__value">CÔNG TY TNHH COCOON VIỆT NAM</dd>
+            </div>
+            <div class="transfer-details__row">
+              <dt class="transfer-details__label">Số tiền</dt>
+              <dd class="transfer-details__value transfer-details__value--amount" data-transfer-amount>0đ</dd>
+            </div>
+            <div class="transfer-details__row">
+              <dt class="transfer-details__label">Nội dung</dt>
+              <dd class="transfer-details__value">
+                <span class="transfer-details__text" data-transfer-content>CC000000 0000</span>
+                <button class="transfer-copy" type="button" data-copy="" data-copy-name="nội dung chuyển khoản" aria-label="Sao chép nội dung chuyển khoản" data-transfer-copy-content>
+                  <img class="transfer-copy__icon" src="assets/icons/copy-22.svg" alt="" width="22" height="22" data-copy-icon data-copied-src="assets/icons/check-22.svg">
+                </button>
+              </dd>
+            </div>
+          </dl>
+
+          <div class="transfer-steps">
+            <h2 class="transfer-steps__title">Sau khi chuyển khoản</h2>
+            <ol class="transfer-steps__list">
+              <li class="transfer-steps__item"><span class="transfer-steps__text">Giữ nguyên nội dung chuyển khoản để chúng tôi đối soát nhanh.</span></li>
+              <li class="transfer-steps__item"><span class="transfer-steps__text">Đơn hàng được xác nhận trong vài phút, bạn nhận email xác nhận.</span></li>
+              <li class="transfer-steps__item"><span class="transfer-steps__text">Cần hỗ trợ? Liên hệ <a class="transfer-steps__link" href="tel:19000000">1900 0000</a> (8:00–21:00 mỗi ngày).</span></li>
+            </ol>
+          </div>
+
+          <a class="btn btn--outline transfer__change" href="checkout.html">Đổi phương thức</a>
+        </div>
+      </div>
+      <p class="visually-hidden" aria-live="polite" data-copy-status></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__columns">
+        <div class="footer__col footer__col--about">
+          <a class="footer__logo" href="index.html" aria-label="Cocoon – Trang chủ">
+            <picture>
+              <source media="(min-width: 768px)" srcset="assets/images/logo-cocoon-footer.svg" width="244" height="96">
+              <img class="footer__logo-img" src="assets/images/logo-cocoon-footer-mobile.svg" alt="Cocoon Original Vietnam" width="129" height="44">
+            </picture>
+          </a>
+          <p class="footer__desc">Mỗi sản phẩm của Cocoon là sự kết hợp giữa nguyên liệu bản địa Việt Nam và công thức thuần chay, an toàn cho làn da.</p>
+        </div>
+
+        <nav class="footer__col" aria-labelledby="footer-heading-products">
+          <h2 class="footer__heading" id="footer-heading-products">Sản phẩm</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="#">Chăm sóc da mặt</a></li>
+            <li><a class="footer__link" href="#">Chăm sóc tóc</a></li>
+            <li><a class="footer__link" href="#">Chăm sóc cơ thể</a></li>
+            <li><a class="footer__link" href="#">Chăm sóc môi</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col footer__col--info" aria-labelledby="footer-heading-info">
+          <h2 class="footer__heading" id="footer-heading-info">Thông tin</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="#">Câu chuyện thương hiệu</a></li>
+            <li><a class="footer__link" href="#">Chứng nhận</a></li>
+            <li><a class="footer__link" href="#">Thư viện nguyên liệu</a></li>
+            <li><a class="footer__link" href="#">Bài viết</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col" aria-labelledby="footer-heading-support">
+          <h2 class="footer__heading" id="footer-heading-support">Hỗ trợ</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="#">Câu hỏi thường gặp</a></li>
+            <li><a class="footer__link" href="#">Đổi trả hàng</a></li>
+            <li><a class="footer__link" href="#">Vận chuyển</a></li>
+            <li><a class="footer__link" href="#">Liên hệ</a></li>
+            <li><a class="footer__link" href="#">Chính sách</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copyright">© 2026 Cocoon Việt Nam</p>
+        <ul class="footer__social" aria-label="Mạng xã hội">
+          <li>
+            <a class="footer__social-link" href="#" aria-label="Facebook">
+              <img class="footer__social-icon" src="assets/icons/facebook.svg" alt="" width="20" height="20">
+            </a>
+          </li>
+          <li>
+            <a class="footer__social-link" href="#" aria-label="Instagram">
+              <img class="footer__social-icon" src="assets/icons/instagram.svg" alt="" width="20" height="20">
+            </a>
+          </li>
+          <li>
+            <a class="footer__social-link" href="#" aria-label="YouTube">
+              <img class="footer__social-icon" src="assets/icons/youtube.svg" alt="" width="20" height="20">
+            </a>
+          </li>
+          <li>
+            <a class="footer__social-link" href="#" aria-label="TikTok">
+              <img class="footer__social-icon" src="assets/icons/tiktok.svg" alt="" width="20" height="20">
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mini-cart" id="mini-cart" data-mini-cart>
+    <div class="mini-cart__overlay" data-mini-cart-close></div>
+    <section class="mini-cart__panel" role="dialog" aria-modal="true" aria-labelledby="mini-cart-title" tabindex="-1">
+      <header class="mini-cart__head">
+        <h2 class="mini-cart__title" id="mini-cart-title">Giỏ hàng (<span data-mini-cart-count>0</span>)</h2>
+        <button class="mini-cart__close" type="button" aria-label="Đóng giỏ hàng" data-mini-cart-close>
+          <img src="assets/icons/close-24.svg" alt="" width="24" height="24">
+        </button>
+      </header>
+
+      <div class="mini-cart__offer" data-mini-cart-offer>
+        <div class="mini-cart__offer-card">
+          <div class="mini-cart__notice">
+            <img class="mini-cart__notice-icon" src="assets/icons/truck-24.svg" alt="" width="24" height="24">
+            <p class="mini-cart__message" data-mini-cart-message aria-live="polite">Đơn hàng được miễn phí vận chuyển</p>
+            <p class="mini-cart__threshold">Đơn từ 299.000đ</p>
+          </div>
+          <div class="mini-cart__progress" role="progressbar" aria-label="Tiến độ miễn phí vận chuyển" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" data-mini-cart-progress>
+            <span class="mini-cart__progress-bar" data-mini-cart-bar></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mini-cart__body">
+        <ul class="mini-cart__list" role="list" data-mini-cart-list></ul>
+        <p class="mini-cart__empty" data-mini-cart-empty hidden>Giỏ hàng của bạn đang trống.</p>
+      </div>
+
+      <footer class="mini-cart__foot" data-mini-cart-foot>
+        <p class="mini-cart__subtotal">
+          <span class="mini-cart__subtotal-label">Tạm tính</span>
+          <span class="mini-cart__subtotal-value" data-mini-cart-subtotal>0đ</span>
+        </p>
+        <a class="btn btn--dark mini-cart__checkout" href="checkout.html">Thanh toán</a>
+        <a class="mini-cart__view" href="cart.html">Xem giỏ hàng</a>
+      </footer>
+    </section>
+
+    <template data-mini-cart-template>
+      <li class="cart-line">
+        <div class="cart-line__media">
+          <img class="cart-line__img" src="" alt="" width="88" height="110" loading="lazy">
+        </div>
+        <div class="cart-line__body">
+          <p class="cart-line__name"></p>
+          <p class="cart-line__variant"></p>
+          <div class="cart-line__row">
+            <div class="qty qty--sm">
+              <button class="qty__btn" type="button" data-qty-step="-1">
+                <img src="assets/icons/minus-14.svg" alt="" width="14" height="14">
+              </button>
+              <input class="qty__input" type="number" min="1" max="99" inputmode="numeric">
+              <button class="qty__btn" type="button" data-qty-step="1">
+                <img src="assets/icons/plus-14.svg" alt="" width="14" height="14">
+              </button>
+            </div>
+            <p class="cart-line__price"></p>
+          </div>
+        </div>
+      </li>
+    </template>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

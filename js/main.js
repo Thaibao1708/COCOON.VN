@@ -781,12 +781,18 @@ const initCheckout = () => {
     const value = (name) => form.elements[name].value.trim();
     const { subtotal: amount } = cart.totals();
     const method = form.elements.shipping.value;
+    const payment = form.elements.payment.value;
+    const now = new Date();
+    const stamp = [now.getFullYear() % 100, now.getMonth() + 1, now.getDate()].map((part) => String(part).padStart(2, '0')).join('');
+    const serial = String(Math.floor(Math.random() * 10000)).padStart(4, '0');
     saveOrder({
+      id: `CC-${stamp}-${serial}`,
       name: value('name'),
       phone: value('phone'),
       email: value('email'),
       address: `${value('street')}, ${value('ward')}, ${value('province')}`,
-      payment: PAYMENT_LABELS[form.elements.payment.value],
+      payment: PAYMENT_LABELS[payment],
+      method: payment,
       shipping: method,
       items: cart.items(),
       total: amount + feeFor(method, amount),
@@ -794,7 +800,7 @@ const initCheckout = () => {
     });
     placing = true;
     cart.clear();
-    window.location.href = form.dataset.successUrl;
+    window.location.href = payment === 'bank-transfer' ? form.dataset.transferUrl : form.dataset.successUrl;
   };
 
   const rules = {
@@ -908,27 +914,89 @@ const initOrderConfirmation = () => {
     line.querySelector('.order-line__price').textContent = formatPrice(item.price * item.qty);
     list.append(line);
   });
-
-  const copy = page.querySelector('[data-copy-code]');
-  const status = page.querySelector('[data-copy-status]');
-  if (!copy) return;
-  let timer = null;
-
-  copy.addEventListener('click', async () => {
-    const code = copy.dataset.copyCode;
-    try {
-      await navigator.clipboard.writeText(code);
-      copy.textContent = 'Đã sao chép';
-      status.textContent = `Đã sao chép mã ${code}`;
-    } catch (error) {
-      status.textContent = `Không sao chép được, mã của bạn là ${code}`;
-    }
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      copy.textContent = 'Sao chép mã';
-      status.textContent = '';
-    }, 2000);
-  });
 };
 
 initOrderConfirmation();
+
+const copyText = async (value) => {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(value);
+    return;
+  }
+  const field = document.createElement('textarea');
+  field.value = value;
+  field.setAttribute('readonly', '');
+  field.className = 'visually-hidden';
+  document.body.append(field);
+  field.select();
+  const copied = document.execCommand('copy');
+  field.remove();
+  if (!copied) throw new Error('copy failed');
+};
+
+const initCopy = () => {
+  const status = document.querySelector('[data-copy-status]');
+  const buttons = document.querySelectorAll('[data-copy]');
+  if (!status || buttons.length === 0) return;
+
+  buttons.forEach((button) => {
+    const label = button.querySelector('[data-copy-text]');
+    const original = label ? label.textContent : '';
+    const icon = button.querySelector('[data-copy-icon]');
+    const iconSrc = icon ? icon.getAttribute('src') : '';
+    let timer = null;
+
+    button.addEventListener('click', async () => {
+      const value = button.dataset.copy;
+      const name = button.dataset.copyName || value;
+      try {
+        await copyText(value);
+        status.textContent = `Đã sao chép ${name}`;
+        if (label) label.textContent = 'Đã sao chép';
+        if (icon) icon.src = icon.dataset.copiedSrc;
+      } catch (error) {
+        status.textContent = `Không sao chép được, ${name} là ${value}`;
+      }
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        status.textContent = '';
+        if (label) label.textContent = original;
+        if (icon) icon.src = iconSrc;
+      }, 2000);
+    });
+  });
+};
+
+const initTransfer = () => {
+  const page = document.querySelector('[data-transfer]');
+  if (!page) return;
+
+  const WINDOW = 15 * 60 * 1000;
+  const order = loadOrder() || { id: 'CC-241205-0131', total: 1034000, placedAt: Date.now() };
+  const content = order.id.replace(/-/g, '').replace(/^(\w{8})/, '$1 ');
+  const deadline = order.placedAt + WINDOW;
+  const timer = page.querySelector('[data-transfer-timer]');
+  const countdown = page.querySelector('[data-transfer-countdown]');
+
+  page.querySelector('[data-transfer-order]').textContent = `Đơn hàng #${order.id}`;
+  page.querySelector('[data-transfer-amount]').textContent = formatPrice(order.total);
+  page.querySelector('[data-transfer-content]').textContent = content;
+  page.querySelector('[data-transfer-copy-content]').dataset.copy = content.replace(' ', '');
+
+  const tick = () => {
+    const left = Math.max(0, deadline - Date.now());
+    if (left === 0) {
+      countdown.textContent = 'Mã QR đã hết hạn, vui lòng đặt lại đơn';
+      timer.classList.add('transfer-qr__timer--expired');
+      return;
+    }
+    const seconds = Math.ceil(left / 1000);
+    countdown.textContent = `Còn ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')} để hoàn tất`;
+    setTimeout(tick, 1000 - (left % 1000));
+  };
+
+  tick();
+};
+
+initTransfer();
+initCopy();
