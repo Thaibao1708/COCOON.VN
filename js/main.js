@@ -288,3 +288,232 @@ const initRestockNotify = () => {
 };
 
 initRestockNotify();
+
+const initMiniCart = () => {
+  const root = document.querySelector('[data-mini-cart]');
+  if (!root) return;
+
+  const panel = root.querySelector('.mini-cart__panel');
+  const list = root.querySelector('[data-mini-cart-list]');
+  const template = root.querySelector('[data-mini-cart-template]');
+  const count = root.querySelector('[data-mini-cart-count]');
+  const subtotal = root.querySelector('[data-mini-cart-subtotal]');
+  const message = root.querySelector('[data-mini-cart-message]');
+  const progress = root.querySelector('[data-mini-cart-progress]');
+  const bar = root.querySelector('[data-mini-cart-bar]');
+  const offer = root.querySelector('[data-mini-cart-offer]');
+  const empty = root.querySelector('[data-mini-cart-empty]');
+  const foot = root.querySelector('[data-mini-cart-foot]');
+
+  const STORAGE_KEY = 'cocoon-cart';
+  const FREE_SHIPPING = 299000;
+  const MAX_QTY = 99;
+  const SEED = [
+    { id: 'Tinh chất bí đao N7|140ml', name: 'Tinh chất bí đao N7', variant: '140ml', price: 295000, qty: 1, image: 'assets/images/cart-winter-melon-serum-n7.jpg' },
+    { id: 'Sữa chống nắng vô cơ Sen Hậu Giang|140ml', name: 'Sữa chống nắng vô cơ Sen Hậu Giang', variant: '140ml', price: 340000, qty: 2, image: 'assets/images/cart-lotus-sunscreen.jpg' },
+    { id: 'Dầu gội bưởi không sulfate|5g', name: 'Dầu gội bưởi không sulfate', variant: '5g', price: 59000, qty: 1, image: 'assets/images/cart-pomelo-shampoo.jpg' },
+  ];
+
+  const load = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (Array.isArray(saved)) return saved;
+    } catch (error) {
+      return SEED.map((item) => ({ ...item }));
+    }
+    return SEED.map((item) => ({ ...item }));
+  };
+
+  let items = load();
+  let lastFocus = null;
+
+  const save = () => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    } catch (error) {
+      return;
+    }
+  };
+
+  const syncLine = (line, item) => {
+    const [minus, plus] = line.querySelectorAll('.qty__btn');
+    line.querySelector('.qty__input').value = item.qty;
+    line.querySelector('.cart-line__price').textContent = formatPrice(item.price * item.qty);
+    minus.setAttribute('aria-label', item.qty > 1 ? `Giảm số lượng ${item.name}` : `Xóa ${item.name} khỏi giỏ hàng`);
+    plus.disabled = item.qty >= MAX_QTY;
+  };
+
+  const buildLine = (item) => {
+    const line = template.content.firstElementChild.cloneNode(true);
+    const [, plus] = line.querySelectorAll('.qty__btn');
+    line.dataset.id = item.id;
+    line.querySelector('.cart-line__img').src = item.image;
+    line.querySelector('.cart-line__name').textContent = item.name;
+    const variant = line.querySelector('.cart-line__variant');
+    variant.textContent = item.variant;
+    variant.hidden = !item.variant;
+    line.querySelector('.qty__input').setAttribute('aria-label', `Số lượng ${item.name}`);
+    plus.setAttribute('aria-label', `Tăng số lượng ${item.name}`);
+    syncLine(line, item);
+    return line;
+  };
+
+  const updateTotals = () => {
+    const quantity = items.reduce((sum, item) => sum + item.qty, 0);
+    const total = items.reduce((sum, item) => sum + item.price * item.qty, 0);
+    const remaining = FREE_SHIPPING - total;
+    const ratio = Math.min(1, total / FREE_SHIPPING);
+    const isEmpty = items.length === 0;
+
+    count.textContent = quantity;
+    subtotal.textContent = formatPrice(total);
+    message.textContent = remaining > 0 ? `Mua thêm ${formatPrice(remaining)} để được miễn phí vận chuyển` : 'Đơn hàng được miễn phí vận chuyển';
+    bar.style.transform = `scaleX(${ratio})`;
+    progress.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
+    empty.hidden = !isEmpty;
+    offer.hidden = isEmpty;
+    foot.hidden = isEmpty;
+  };
+
+  const render = () => {
+    list.replaceChildren(...items.map(buildLine));
+    updateTotals();
+  };
+
+  const setQty = (line, value) => {
+    const item = items.find((entry) => entry.id === line.dataset.id);
+    if (!item) return;
+
+    if (value < 1) {
+      items = items.filter((entry) => entry !== item);
+      line.remove();
+      panel.focus();
+    } else {
+      item.qty = Math.min(MAX_QTY, value);
+      syncLine(line, item);
+    }
+
+    save();
+    updateTotals();
+  };
+
+  const focusables = () => Array.from(panel.querySelectorAll('a[href], button:not([disabled]), input:not([disabled])'))
+    .filter((element) => !element.closest('[hidden]'));
+
+  const open = (trigger) => {
+    lastFocus = trigger || document.activeElement;
+    root.classList.add('mini-cart--open');
+    document.body.classList.add('scroll-lock');
+    panel.focus();
+  };
+
+  const close = () => {
+    if (!root.classList.contains('mini-cart--open')) return;
+    root.classList.remove('mini-cart--open');
+    document.body.classList.remove('scroll-lock');
+    if (lastFocus) lastFocus.focus();
+  };
+
+  const add = (product, trigger) => {
+    const id = `${product.name}|${product.variant}`;
+    const existing = items.find((item) => item.id === id);
+    if (existing) {
+      existing.qty = Math.min(MAX_QTY, existing.qty + product.qty);
+    } else {
+      items.unshift({ id, ...product });
+    }
+    save();
+    render();
+    open(trigger);
+  };
+
+  const parsePrice = (text) => Number(text.replace(/\D/g, '')) || 0;
+
+  const fromCard = (card) => {
+    const fullName = card.querySelector('.product-card__name').textContent.trim();
+    const match = fullName.match(/^(.*?)\s+(\d+(?:[.,]\d+)?\s?(?:ml|g|l))$/i);
+    return {
+      name: match ? match[1] : fullName,
+      variant: match ? match[2] : '',
+      price: parsePrice(card.querySelector('.product-card__price').textContent),
+      qty: 1,
+      image: card.querySelector('.product-card__img').getAttribute('src'),
+    };
+  };
+
+  const fromDetail = () => {
+    const selected = document.querySelector('.pdp-variant__input:checked');
+    const qtyInput = document.querySelector('.pdp-buy__qty .qty__input');
+    return {
+      name: document.querySelector('.pdp-info__title').textContent.trim(),
+      variant: selected ? selected.value : '',
+      price: selected ? Number(selected.dataset.price) : 0,
+      qty: qtyInput ? Number(qtyInput.value) || 1 : 1,
+      image: document.querySelector('.pdp-gallery__img').getAttribute('src'),
+    };
+  };
+
+  document.addEventListener('click', (event) => {
+    const opener = event.target.closest('[data-mini-cart-open]');
+    if (opener) {
+      open(opener);
+      return;
+    }
+
+    const cardButton = event.target.closest('.product-card__cart');
+    if (cardButton) {
+      add(fromCard(cardButton.closest('.product-card')), cardButton);
+      return;
+    }
+
+    const detailButton = event.target.closest('[data-cart-add]');
+    if (detailButton) add(fromDetail(), detailButton);
+  });
+
+  root.addEventListener('click', (event) => {
+    if (event.target.closest('[data-mini-cart-close]')) {
+      close();
+      return;
+    }
+
+    const step = event.target.closest('.qty__btn');
+    if (!step) return;
+    const line = step.closest('.cart-line');
+    const input = line.querySelector('.qty__input');
+    setQty(line, Number(input.value) + Number(step.dataset.qtyStep));
+  });
+
+  list.addEventListener('change', (event) => {
+    const input = event.target.closest('.qty__input');
+    if (!input) return;
+    const value = parseInt(input.value, 10);
+    setQty(input.closest('.cart-line'), Number.isNaN(value) ? 1 : value);
+  });
+
+  root.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      close();
+      return;
+    }
+
+    if (event.key !== 'Tab') return;
+    const elements = focusables();
+    if (elements.length === 0) {
+      event.preventDefault();
+      return;
+    }
+    const first = elements[0];
+    const last = elements[elements.length - 1];
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === panel)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  render();
+};
+
+initMiniCart();

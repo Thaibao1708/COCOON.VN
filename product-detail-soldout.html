@@ -50,9 +50,9 @@
             <a class="header__action header__action--account" href="#" aria-label="Tài khoản">
               <img class="header__action-icon" src="assets/icons/user.svg" alt="" width="22" height="22">
             </a>
-            <a class="header__action" href="#" aria-label="Giỏ hàng">
+            <button class="header__action" type="button" aria-label="Giỏ hàng" aria-haspopup="dialog" aria-controls="mini-cart" data-mini-cart-open>
               <img class="header__action-icon" src="assets/icons/bag.svg" alt="" width="22" height="22">
-            </a>
+            </button>
           </div>
         </div>
       </div>
@@ -443,6 +443,69 @@
       </div>
     </div>
   </footer>
+
+  <div class="mini-cart" id="mini-cart" data-mini-cart>
+    <div class="mini-cart__overlay" data-mini-cart-close></div>
+    <section class="mini-cart__panel" role="dialog" aria-modal="true" aria-labelledby="mini-cart-title" tabindex="-1">
+      <header class="mini-cart__head">
+        <h2 class="mini-cart__title" id="mini-cart-title">Giỏ hàng (<span data-mini-cart-count>0</span>)</h2>
+        <button class="mini-cart__close" type="button" aria-label="Đóng giỏ hàng" data-mini-cart-close>
+          <img src="assets/icons/close-24.svg" alt="" width="24" height="24">
+        </button>
+      </header>
+
+      <div class="mini-cart__offer" data-mini-cart-offer>
+        <div class="mini-cart__offer-card">
+          <div class="mini-cart__notice">
+            <img class="mini-cart__notice-icon" src="assets/icons/truck-24.svg" alt="" width="24" height="24">
+            <p class="mini-cart__message" data-mini-cart-message aria-live="polite">Đơn hàng được miễn phí vận chuyển</p>
+            <p class="mini-cart__threshold">Đơn từ 299.000đ</p>
+          </div>
+          <div class="mini-cart__progress" role="progressbar" aria-label="Tiến độ miễn phí vận chuyển" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" data-mini-cart-progress>
+            <span class="mini-cart__progress-bar" data-mini-cart-bar></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mini-cart__body">
+        <ul class="mini-cart__list" role="list" data-mini-cart-list></ul>
+        <p class="mini-cart__empty" data-mini-cart-empty hidden>Giỏ hàng của bạn đang trống.</p>
+      </div>
+
+      <footer class="mini-cart__foot" data-mini-cart-foot>
+        <p class="mini-cart__subtotal">
+          <span class="mini-cart__subtotal-label">Tạm tính</span>
+          <span class="mini-cart__subtotal-value" data-mini-cart-subtotal>0đ</span>
+        </p>
+        <a class="btn btn--dark mini-cart__checkout" href="#">Thanh toán</a>
+        <a class="mini-cart__view" href="#">Xem giỏ hàng</a>
+      </footer>
+    </section>
+
+    <template data-mini-cart-template>
+      <li class="cart-line">
+        <div class="cart-line__media">
+          <img class="cart-line__img" src="" alt="" width="88" height="110" loading="lazy">
+        </div>
+        <div class="cart-line__body">
+          <p class="cart-line__name"></p>
+          <p class="cart-line__variant"></p>
+          <div class="cart-line__row">
+            <div class="qty qty--sm">
+              <button class="qty__btn" type="button" data-qty-step="-1">
+                <img src="assets/icons/minus-14.svg" alt="" width="14" height="14">
+              </button>
+              <input class="qty__input" type="number" min="1" max="99" inputmode="numeric">
+              <button class="qty__btn" type="button" data-qty-step="1">
+                <img src="assets/icons/plus-14.svg" alt="" width="14" height="14">
+              </button>
+            </div>
+            <p class="cart-line__price"></p>
+          </div>
+        </div>
+      </li>
+    </template>
+  </div>
 
   <script src="js/main.js"></script>
 </body>

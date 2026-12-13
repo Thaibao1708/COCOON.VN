@@ -28,6 +28,7 @@
   --color-error-500: #e30613;
   --color-error-600: #cc2626;
   --color-rating-star: #f2b543;
+  --color-overlay: rgba(31, 28, 26, 0.45);
 
   --color-primary: var(--color-gold-500);
   --color-bg: var(--color-white);
@@ -136,4 +137,6 @@
 
   --transition-fast: 0.15s ease;
   --transition-normal: 0.25s ease;
+
+  --z-drawer: 100;
 }
