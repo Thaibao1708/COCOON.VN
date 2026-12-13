@@ -262,3 +262,29 @@ const initProductDetails = () => {
 };
 
 initProductDetails();
+
+const initRestockNotify = () => {
+  const form = document.querySelector('.pdp-notify');
+  if (!form) return;
+
+  const input = form.querySelector('.pdp-notify__input');
+  const status = form.querySelector('.pdp-notify__status');
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const valid = input.checkValidity();
+    input.setAttribute('aria-invalid', String(!valid));
+    status.classList.toggle('pdp-notify__status--error', !valid);
+
+    if (!valid) {
+      status.textContent = input.value ? 'Email chưa đúng định dạng, bạn kiểm tra lại giúp Cocoon nhé.' : 'Bạn hãy nhập email để nhận thông báo.';
+      input.focus();
+      return;
+    }
+
+    status.textContent = `Cocoon sẽ gửi thông báo tới ${input.value} khi sản phẩm có hàng trở lại.`;
+    form.reset();
+  });
+};
+
+initRestockNotify();
