@@ -185,3 +185,80 @@ const initLoadMore = () => {
 };
 
 initLoadMore();
+
+const formatPrice = (value) => `${value.toLocaleString('vi-VN')}đ`;
+
+const initQuantity = () => {
+  document.querySelectorAll('.qty').forEach((qty) => {
+    const input = qty.querySelector('.qty__input');
+    const buttons = qty.querySelectorAll('.qty__btn');
+    if (!input) return;
+
+    const min = Number(input.min) || 1;
+    const max = Number(input.max) || 99;
+
+    const set = (value) => {
+      const next = Math.min(max, Math.max(min, Number.isNaN(value) ? min : value));
+      input.value = next;
+      buttons.forEach((button) => {
+        const step = Number(button.dataset.qtyStep);
+        button.disabled = (step < 0 && next <= min) || (step > 0 && next >= max);
+      });
+      input.dispatchEvent(new Event('qtychange', { bubbles: true }));
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => set(Number(input.value) + Number(button.dataset.qtyStep)));
+    });
+
+    input.addEventListener('change', () => set(parseInt(input.value, 10)));
+    set(Number(input.value));
+  });
+};
+
+initQuantity();
+
+const initProductPurchase = () => {
+  const variants = document.querySelector('.pdp-variants');
+  if (!variants) return;
+
+  const price = document.querySelector('[data-pdp-price]');
+  const old = document.querySelector('[data-pdp-old-price]');
+  const oldValue = document.querySelector('[data-pdp-old-value]');
+  const total = document.querySelector('[data-pdp-total]');
+  const qtyInput = document.querySelector('.pdp-buy__qty .qty__input');
+
+  const update = () => {
+    const selected = variants.querySelector('.pdp-variant__input:checked');
+    if (!selected) return;
+    const unit = Number(selected.dataset.price);
+    const oldPrice = Number(selected.dataset.oldPrice);
+    const quantity = qtyInput ? Number(qtyInput.value) : 1;
+
+    price.textContent = formatPrice(unit);
+    old.hidden = !oldPrice;
+    if (oldPrice) oldValue.textContent = formatPrice(oldPrice);
+    if (total) total.textContent = formatPrice(unit * quantity);
+  };
+
+  variants.addEventListener('change', update);
+  if (qtyInput) qtyInput.addEventListener('qtychange', update);
+  update();
+};
+
+initProductPurchase();
+
+const initProductDetails = () => {
+  const desktop = window.matchMedia('(min-width: 768px)');
+
+  document.querySelectorAll('.pdp-details__trigger').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      if (desktop.matches) return;
+      const item = trigger.closest('.pdp-details__item');
+      const open = item.classList.toggle('pdp-details__item--open');
+      trigger.setAttribute('aria-expanded', String(open));
+    });
+  });
+};
+
+initProductDetails();
