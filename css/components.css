@@ -2298,7 +2298,7 @@
 @keyframes reveal-up {
   from {
     opacity: 0;
-    translate: 0 var(--space-32);
+    translate: 0 var(--space-24);
   }
 
   to {

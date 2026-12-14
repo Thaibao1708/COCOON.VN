@@ -145,8 +145,8 @@
 
   --transition-fast: 0.15s ease;
   --transition-normal: 0.25s ease;
-  --duration-reveal: 0.7s;
-  --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-reveal: 1.1s;
+  --ease-reveal: cubic-bezier(0.25, 0.8, 0.25, 1);
 
   --z-drawer: 100;
 }

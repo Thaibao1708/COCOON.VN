@@ -1532,10 +1532,10 @@
   }
 
   .hero__title {
-    animation-delay: 0.15s;
+    animation-delay: 0.2s;
   }
 
   .hero__btn {
-    animation-delay: 0.3s;
+    animation-delay: 0.4s;
   }
 }

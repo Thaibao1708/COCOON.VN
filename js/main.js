@@ -1948,7 +1948,7 @@ const initReveal = () => {
   if (targets.length === 0) return;
 
   const show = (element, order) => {
-    element.style.setProperty('--reveal-delay', `${Math.min(order, 5) * 100}ms`);
+    element.style.setProperty('--reveal-delay', `${Math.min(order, 5) * 120}ms`);
     element.classList.replace('reveal', 'reveal--visible');
 
     const finish = (event) => {
