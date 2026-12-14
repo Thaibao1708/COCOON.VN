@@ -547,6 +547,13 @@ const initMiniCart = () => {
       return;
     }
 
+    const addAllButton = event.target.closest('[data-cart-add-all]');
+    if (addAllButton) {
+      Array.from(document.querySelectorAll('[data-wishlist-list] .product-card'), fromCard).reverse().forEach((product) => cart.add(product));
+      open(addAllButton);
+      return;
+    }
+
     const reorderButton = event.target.closest('[data-reorder]');
     if (reorderButton) {
       fromOrder().reverse().forEach((product) => cart.add(product));
@@ -1630,3 +1637,33 @@ const initPasswordPageName = () => {
 };
 
 initPasswordPageName();
+
+const initWishlist = () => {
+  const page = document.querySelector('[data-wishlist]');
+  if (!page) return;
+
+  fillAccountName(page);
+
+  const list = page.querySelector('[data-wishlist-list]');
+  const count = page.querySelector('[data-wishlist-count]');
+  const empty = page.querySelector('[data-wishlist-empty]');
+  const addAll = page.querySelector('[data-cart-add-all]');
+
+  list.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-wishlist-remove]');
+    if (!button) return;
+
+    const item = button.closest('li');
+    const next = item.nextElementSibling || item.previousElementSibling;
+    item.remove();
+
+    const total = list.children.length;
+    count.textContent = `Bạn đã lưu ${total} sản phẩm`;
+    empty.hidden = total > 0;
+    addAll.hidden = total === 0;
+    if (next) next.querySelector('[data-wishlist-remove]').focus();
+    else empty.querySelector('a').focus();
+  });
+};
+
+initWishlist();

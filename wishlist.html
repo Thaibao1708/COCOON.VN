@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sản phẩm yêu thích – Cocoon Việt Nam</title>
+  <link rel="preload" href="assets/fonts/Manrope-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/account.css">
+  <link rel="stylesheet" href="css/wishlist.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header__announcement">
+      <p class="header__announcement-text">Miễn phí vận chuyển cho đơn từ 299.000đ</p>
+    </div>
+
+    <div class="header__main">
+      <div class="container">
+        <div class="header__inner">
+          <button class="header__menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false">
+            <img class="header__menu-icon header__menu-icon--mobile" src="assets/icons/menu-mobile.svg" alt="" width="44" height="44">
+            <img class="header__menu-icon header__menu-icon--tablet" src="assets/icons/menu-tablet.svg" alt="" width="26" height="26">
+          </button>
+
+          <a class="header__logo" href="index.html" aria-label="Cocoon – Trang chủ">
+            <picture>
+              <source media="(min-width: 768px)" srcset="assets/images/logo-cocoon.svg">
+              <img class="header__logo-img" src="assets/images/logo-cocoon-mobile.svg" alt="Cocoon Original Vietnam" width="99" height="39">
+            </picture>
+          </a>
+
+          <nav class="header__nav" aria-label="Menu chính">
+            <ul class="header__nav-list">
+              <li><a class="header__nav-link" href="products.html">Sản phẩm</a></li>
+              <li><a class="header__nav-link" href="#">Thương hiệu</a></li>
+              <li><a class="header__nav-link" href="#">Nguyên liệu</a></li>
+              <li><a class="header__nav-link" href="#">Hỗ trợ</a></li>
+            </ul>
+          </nav>
+
+          <div class="header__actions">
+            <a class="header__action" href="#" aria-label="Tìm kiếm">
+              <img class="header__action-icon" src="assets/icons/search.svg" alt="" width="22" height="22">
+            </a>
+            <a class="header__action header__action--account" href="login.html" aria-label="Tài khoản">
+              <img class="header__action-icon" src="assets/icons/user.svg" alt="" width="22" height="22">
+            </a>
+            <button class="header__action" type="button" aria-label="Giỏ hàng" aria-haspopup="dialog" aria-controls="mini-cart" data-mini-cart-open>
+              <img class="header__action-icon" src="assets/icons/bag.svg" alt="" width="22" height="22">
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <nav class="page-breadcrumb" aria-label="Đường dẫn">
+      <div class="container">
+        <ol class="breadcrumb breadcrumb--dark">
+          <li class="breadcrumb__item"><a class="breadcrumb__link" href="index.html">Trang chủ</a></li>
+          <li class="breadcrumb__item"><span class="breadcrumb__current">Tài khoản</span></li>
+        </ol>
+      </div>
+    </nav>
+
+    <section class="account" aria-labelledby="account-title" data-wishlist>
+      <div class="container account__container">
+        <h2 class="visually-hidden" id="account-title">Tài khoản</h2>
+
+        <div class="account-profile">
+          <img class="account-profile__avatar" src="assets/images/account-avatar.jpg" alt="" width="64" height="64">
+          <div class="account-profile__info">
+            <p class="account-profile__name" data-account-name>Trần Thái Bảo</p>
+            <p class="account-profile__email">tranthaibao@email.com</p>
+          </div>
+        </div>
+
+        <nav class="account-nav" aria-label="Tài khoản">
+          <ul class="account-nav__list" role="list">
+            <li class="account-nav__item">
+              <a class="account-nav__link" href="account.html">
+                <img class="account-nav__icon" src="assets/icons/user-22.svg" alt="" width="22" height="22">
+                <span class="account-nav__label">Hồ sơ và địa chỉ</span>
+                <img class="account-nav__caret" src="assets/icons/caret-right-16.svg" alt="" width="16" height="16">
+              </a>
+            </li>
+            <li class="account-nav__item">
+              <a class="account-nav__link" href="order-history.html">
+                <img class="account-nav__icon" src="assets/icons/package-ink-22.svg" alt="" width="22" height="22">
+                <span class="account-nav__label">Lịch sử đơn hàng</span>
+                <img class="account-nav__caret" src="assets/icons/caret-right-16.svg" alt="" width="16" height="16">
+              </a>
+            </li>
+            <li class="account-nav__item account-nav__item--current">
+              <a class="account-nav__link account-nav__link--current" href="wishlist.html" aria-current="page">
+                <img class="account-nav__icon" src="assets/icons/heart-22.svg" alt="" width="22" height="22">
+                <span class="account-nav__label">Sản phẩm yêu thích</span>
+                <img class="account-nav__caret account-nav__caret--down" src="assets/icons/caret-right-16.svg" alt="" width="16" height="16">
+              </a>
+            </li>
+            <li class="account-nav__item">
+              <a class="account-nav__link" href="change-password.html">
+                <img class="account-nav__icon" src="assets/icons/lock-22.svg" alt="" width="22" height="22">
+                <span class="account-nav__label">Đổi mật khẩu</span>
+                <img class="account-nav__caret" src="assets/icons/caret-right-16.svg" alt="" width="16" height="16">
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="account__content wishlist">
+          <div class="wishlist__head">
+            <div class="wishlist__heading">
+              <h1 class="wishlist__title">Sản phẩm yêu thích</h1>
+              <p class="wishlist__count" role="status" data-wishlist-count>Bạn đã lưu 6 sản phẩm</p>
+            </div>
+            <button class="btn btn--outline wishlist__all" type="button" data-cart-add-all>Thêm tất cả vào giỏ</button>
+          </div>
+
+          <ul class="wishlist__grid" role="list" data-wishlist-list>
+            <li class="wishlist__item">
+              <article class="product-card product-card--catalog">
+                <a class="product-card__media" href="product-detail.html" tabindex="-1" aria-hidden="true">
+                  <img class="product-card__img" src="assets/images/wishlist-sunscreen-gel.jpg" alt="" width="840" height="1024" loading="lazy">
+                </a>
+                <p class="product-card__badge">Bán chạy</p>
+                <button class="product-card__fav" type="button" aria-label="Bỏ Sữa chống nắng bí đao 50ml khỏi yêu thích" data-wishlist-remove>
+                  <img src="assets/icons/heart-filled-20.svg" alt="" width="20" height="20">
+                </button>
+                <button class="product-card__cart" type="button" aria-label="Thêm Sữa chống nắng bí đao 50ml vào giỏ hàng">
+                  <img class="wishlist__bag" src="assets/icons/handbag.svg" alt="" width="18" height="18">
+                  <img class="wishlist__plus" src="assets/icons/plus-20-white.svg" alt="" width="20" height="20">
+                </button>
+                <div class="product-card__info">
+                  <h3 class="product-card__name"><a href="product-detail.html">Sữa chống nắng bí đao 50ml</a></h3>
+                  <p class="product-card__desc">Cấp ẩm, dịu da dầu mụn</p>
+                  <div class="product-card__meta">
+                    <p class="product-card__prices">
+                      <span class="product-card__price">432.000đ</span>
+                    </p>
+                    <p class="product-card__rating">
+                      <img class="product-card__star" src="assets/icons/star.svg" alt="" width="14" height="14">
+                      <span class="visually-hidden">Đánh giá </span>4,8
+                      <span class="product-card__sold">Đã bán 28.414</span>
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </li>
+            <li class="wishlist__item">
+              <article class="product-card product-card--catalog">
+                <a class="product-card__media" href="product-detail.html" tabindex="-1" aria-hidden="true">
+                  <img class="product-card__img" src="assets/images/wishlist-lotus-sun.jpg" alt="" width="840" height="1024" loading="lazy">
+                </a>
+                <button class="product-card__fav" type="button" aria-label="Bỏ Sữa chống nắng vô cơ Sen Hậu Giang 50ml khỏi yêu thích" data-wishlist-remove>
+                  <img src="assets/icons/heart-filled-20.svg" alt="" width="20" height="20">
+                </button>
+                <button class="product-card__cart" type="button" aria-label="Thêm Sữa chống nắng vô cơ Sen Hậu Giang 50ml vào giỏ hàng">
+                  <img class="wishlist__bag" src="assets/icons/handbag.svg" alt="" width="18" height="18">
+                  <img class="wishlist__plus" src="assets/icons/plus-20-white.svg" alt="" width="20" height="20">
+                </button>
+                <div class="product-card__info">
+                  <h3 class="product-card__name"><a href="product-detail.html">Sữa chống nắng vô cơ Sen Hậu Giang 50ml</a></h3>
+                  <p class="product-card__desc">Làm sạch nhẹ, không căng rát</p>
+                  <div class="product-card__meta">
+                    <p class="product-card__prices">
+                      <span class="product-card__price">449.000đ</span>
+                    </p>
+                    <p class="product-card__rating">
+                      <img class="product-card__star" src="assets/icons/star.svg" alt="" width="14" height="14">
+                      <span class="visually-hidden">Đánh giá </span>4,9
+                      <span class="product-card__sold">Đã bán 6.803</span>
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </li>
+            <li class="wishlist__item">
+              <article class="product-card product-card--catalog">
+                <a class="product-card__media" href="product-detail.html" tabindex="-1" aria-hidden="true">
+                  <img class="product-card__img" src="assets/images/wishlist-hair-tonic.jpg" alt="" width="840" height="1024" loading="lazy">
+                </a>
+                <p class="product-card__badge">Mới</p>
+                <button class="product-card__fav" type="button" aria-label="Bỏ Nước dưỡng da đầu bồ kết 140ml khỏi yêu thích" data-wishlist-remove>
+                  <img src="assets/icons/heart-filled-20.svg" alt="" width="20" height="20">
+                </button>
+                <button class="product-card__cart" type="button" aria-label="Thêm Nước dưỡng da đầu bồ kết 140ml vào giỏ hàng">
+                  <img class="wishlist__bag" src="assets/icons/handbag.svg" alt="" width="18" height="18">
+                  <img class="wishlist__plus" src="assets/icons/plus-20-white.svg" alt="" width="20" height="20">
+                </button>
+                <div class="product-card__info">
+                  <h3 class="product-card__name"><a href="product-detail.html">Nước dưỡng da đầu bồ kết 140ml</a></h3>
+                  <p class="product-card__desc">Giảm gãy rụng, tóc bồng bềnh</p>
+                  <div class="product-card__meta">
+                    <p class="product-card__prices">
+                      <span class="product-card__price">182.000đ</span>
+                    </p>
+                    <p class="product-card__rating">
+                      <img class="product-card__star" src="assets/icons/star.svg" alt="" width="14" height="14">
+                      <span class="visually-hidden">Đánh giá </span>4,7
+                      <span class="product-card__sold">Đã bán 25.423</span>
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </li>
+            <li class="wishlist__item">
+              <article class="product-card product-card--catalog">
+                <a class="product-card__media" href="product-detail.html" tabindex="-1" aria-hidden="true">
+                  <img class="product-card__img" src="assets/images/wishlist-coffee.jpg" alt="" width="840" height="1024" loading="lazy">
+                </a>
+                <button class="product-card__fav" type="button" aria-label="Bỏ Cà phê Đắk Lắk làm sạch da chết mặt 150ml khỏi yêu thích" data-wishlist-remove>
+                  <img src="assets/icons/heart-filled-20.svg" alt="" width="20" height="20">
+                </button>
+                <button class="product-card__cart" type="button" aria-label="Thêm Cà phê Đắk Lắk làm sạch da chết mặt 150ml vào giỏ hàng">
+                  <img class="wishlist__bag" src="assets/icons/handbag.svg" alt="" width="18" height="18">
+                  <img class="wishlist__plus" src="assets/icons/plus-20-white.svg" alt="" width="20" height="20">
+                </button>
+                <div class="product-card__info">
+                  <h3 class="product-card__name"><a href="product-detail.html">Cà phê Đắk Lắk làm sạch da chết mặt 150ml</a></h3>
+                  <p class="product-card__desc">Phục hồi và làm dịu da</p>
+                  <div class="product-card__meta">
+                    <p class="product-card__prices">
+                      <span class="product-card__price">172.000đ</span>
+                    </p>
+                    <p class="product-card__rating">
+                      <img class="product-card__star" src="assets/icons/star.svg" alt="" width="14" height="14">
+                      <span class="visually-hidden">Đánh giá </span>4,9
+                      <span class="product-card__sold">Đã bán 244.450</span>
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </li>
+            <li class="wishlist__item">
+              <article class="product-card product-card--catalog">
+                <a class="product-card__media" href="product-detail.html" tabindex="-1" aria-hidden="true">
+                  <img class="product-card__img" src="assets/images/wishlist-mist.jpg" alt="" width="840" height="1024" loading="lazy">
+                </a>
+                <p class="product-card__badge">Ưu đãi</p>
+                <button class="product-card__fav" type="button" aria-label="Bỏ Xịt khoáng nghệ Hưng Yên 130ml khỏi yêu thích" data-wishlist-remove>
+                  <img src="assets/icons/heart-filled-20.svg" alt="" width="20" height="20">
+                </button>
+                <button class="product-card__cart" type="button" aria-label="Thêm Xịt khoáng nghệ Hưng Yên 130ml vào giỏ hàng">
+                  <img class="wishlist__bag" src="assets/icons/handbag.svg" alt="" width="18" height="18">
+                  <img class="wishlist__plus" src="assets/icons/plus-20-white.svg" alt="" width="20" height="20">
+                </button>
+                <div class="product-card__info">
+                  <h3 class="product-card__name"><a href="product-detail.html">Xịt khoáng nghệ Hưng Yên 130ml</a></h3>
+                  <p class="product-card__desc">Giữ ẩm 24 giờ, thấm nhanh</p>
+                  <div class="product-card__meta">
+                    <p class="product-card__prices">
+                      <span class="product-card__price">212.000đ</span>
+                      <span class="visually-hidden">Giá gốc </span><del class="product-card__old-price">256.000đ</del>
+                      <span class="product-card__discount">-20%</span>
+                    </p>
+                    <p class="product-card__rating">
+                      <img class="product-card__star" src="assets/icons/star.svg" alt="" width="14" height="14">
+                      <span class="visually-hidden">Đánh giá </span>4,7
+                      <span class="product-card__sold">Đã bán 204</span>
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </li>
+            <li class="wishlist__item">
+              <article class="product-card product-card--catalog">
+                <a class="product-card__media" href="product-detail.html" tabindex="-1" aria-hidden="true">
+                  <img class="product-card__img" src="assets/images/wishlist-refill.jpg" alt="" width="840" height="1024" loading="lazy">
+                </a>
+                <button class="product-card__fav" type="button" aria-label="Bỏ Túi Refill sữa rửa mặt sen Hậu Giang 500ml khỏi yêu thích" data-wishlist-remove>
+                  <img src="assets/icons/heart-filled-20.svg" alt="" width="20" height="20">
+                </button>
+                <button class="product-card__cart" type="button" aria-label="Thêm Túi Refill sữa rửa mặt sen Hậu Giang 500ml vào giỏ hàng">
+                  <img class="wishlist__bag" src="assets/icons/handbag.svg" alt="" width="18" height="18">
+                  <img class="wishlist__plus" src="assets/icons/plus-20-white.svg" alt="" width="20" height="20">
+                </button>
+                <div class="product-card__info">
+                  <h3 class="product-card__name"><a href="product-detail.html">Túi Refill sữa rửa mặt sen Hậu Giang 500ml</a></h3>
+                  <p class="product-card__desc">Mượt tóc, hương bưởi tươi</p>
+                  <div class="product-card__meta">
+                    <p class="product-card__prices">
+                      <span class="product-card__price">465.000đ</span>
+                    </p>
+                    <p class="product-card__rating">
+                      <img class="product-card__star" src="assets/icons/star.svg" alt="" width="14" height="14">
+                      <span class="visually-hidden">Đánh giá </span>4,8
+                      <span class="product-card__sold">Đã bán 20.328</span>
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </li>
+          </ul>
+
+          <p class="wishlist__empty" data-wishlist-empty hidden>Bạn chưa lưu sản phẩm nào. <a class="wishlist__link" href="products.html">Khám phá sản phẩm</a></p>
+        </div>
+
+        <a class="account-logout" href="login.html">
+          <img src="assets/icons/sign-out-22.svg" alt="" width="22" height="22">
+          Đăng xuất
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__columns">
+        <div class="footer__col footer__col--about">
+          <a class="footer__logo" href="index.html" aria-label="Cocoon – Trang chủ">
+            <picture>
+              <source media="(min-width: 768px)" srcset="assets/images/logo-cocoon-footer.svg" width="244" height="96">
+              <img class="footer__logo-img" src="assets/images/logo-cocoon-footer-mobile.svg" alt="Cocoon Original Vietnam" width="129" height="44">
+            </picture>
+          </a>
+          <p class="footer__desc">Mỗi sản phẩm của Cocoon là sự kết hợp giữa nguyên liệu bản địa Việt Nam và công thức thuần chay, an toàn cho làn da.</p>
+        </div>
+
+        <nav class="footer__col" aria-labelledby="footer-heading-products">
+          <h2 class="footer__heading" id="footer-heading-products">Sản phẩm</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="#">Chăm sóc da mặt</a></li>
+            <li><a class="footer__link" href="#">Chăm sóc tóc</a></li>
+            <li><a class="footer__link" href="#">Chăm sóc cơ thể</a></li>
+            <li><a class="footer__link" href="#">Chăm sóc môi</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col footer__col--info" aria-labelledby="footer-heading-info">
+          <h2 class="footer__heading" id="footer-heading-info">Thông tin</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="#">Câu chuyện thương hiệu</a></li>
+            <li><a class="footer__link" href="#">Chứng nhận</a></li>
+            <li><a class="footer__link" href="#">Thư viện nguyên liệu</a></li>
+            <li><a class="footer__link" href="#">Bài viết</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col" aria-labelledby="footer-heading-support">
+          <h2 class="footer__heading" id="footer-heading-support">Hỗ trợ</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="#">Câu hỏi thường gặp</a></li>
+            <li><a class="footer__link" href="#">Đổi trả hàng</a></li>
+            <li><a class="footer__link" href="#">Vận chuyển</a></li>
+            <li><a class="footer__link" href="#">Liên hệ</a></li>
+            <li><a class="footer__link" href="#">Chính sách</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copyright">© 2026 Cocoon Việt Nam</p>
+        <ul class="footer__social" aria-label="Mạng xã hội">
+          <li>
+            <a class="footer__social-link" href="#" aria-label="Facebook">
+              <img class="footer__social-icon" src="assets/icons/facebook.svg" alt="" width="20" height="20">
+            </a>
+          </li>
+          <li>
+            <a class="footer__social-link" href="#" aria-label="Instagram">
+              <img class="footer__social-icon" src="assets/icons/instagram.svg" alt="" width="20" height="20">
+            </a>
+          </li>
+          <li>
+            <a class="footer__social-link" href="#" aria-label="YouTube">
+              <img class="footer__social-icon" src="assets/icons/youtube.svg" alt="" width="20" height="20">
+            </a>
+          </li>
+          <li>
+            <a class="footer__social-link" href="#" aria-label="TikTok">
+              <img class="footer__social-icon" src="assets/icons/tiktok.svg" alt="" width="20" height="20">
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mini-cart" id="mini-cart" data-mini-cart>
+    <div class="mini-cart__overlay" data-mini-cart-close></div>
+    <section class="mini-cart__panel" role="dialog" aria-modal="true" aria-labelledby="mini-cart-title" tabindex="-1">
+      <header class="mini-cart__head">
+        <h2 class="mini-cart__title" id="mini-cart-title">Giỏ hàng (<span data-mini-cart-count>0</span>)</h2>
+        <button class="mini-cart__close" type="button" aria-label="Đóng giỏ hàng" data-mini-cart-close>
+          <img src="assets/icons/close-24.svg" alt="" width="24" height="24">
+        </button>
+      </header>
+
+      <div class="mini-cart__offer" data-mini-cart-offer>
+        <div class="mini-cart__offer-card">
+          <div class="mini-cart__notice">
+            <img class="mini-cart__notice-icon" src="assets/icons/truck-24.svg" alt="" width="24" height="24">
+            <p class="mini-cart__message" data-mini-cart-message aria-live="polite">Đơn hàng được miễn phí vận chuyển</p>
+            <p class="mini-cart__threshold">Đơn từ 299.000đ</p>
+          </div>
+          <div class="mini-cart__progress" role="progressbar" aria-label="Tiến độ miễn phí vận chuyển" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" data-mini-cart-progress>
+            <span class="mini-cart__progress-bar" data-mini-cart-bar></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mini-cart__body">
+        <ul class="mini-cart__list" role="list" data-mini-cart-list></ul>
+        <p class="mini-cart__empty" data-mini-cart-empty hidden>Giỏ hàng của bạn đang trống.</p>
+      </div>
+
+      <footer class="mini-cart__foot" data-mini-cart-foot>
+        <p class="mini-cart__subtotal">
+          <span class="mini-cart__subtotal-label">Tạm tính</span>
+          <span class="mini-cart__subtotal-value" data-mini-cart-subtotal>0đ</span>
+        </p>
+        <a class="btn btn--dark mini-cart__checkout" href="checkout.html">Thanh toán</a>
+        <a class="mini-cart__view" href="cart.html">Xem giỏ hàng</a>
+      </footer>
+    </section>
+
+    <template data-mini-cart-template>
+      <li class="cart-line">
+        <div class="cart-line__media">
+          <img class="cart-line__img" src="" alt="" width="88" height="110" loading="lazy">
+        </div>
+        <div class="cart-line__body">
+          <p class="cart-line__name"></p>
+          <p class="cart-line__variant"></p>
+          <div class="cart-line__row">
+            <div class="qty qty--sm">
+              <button class="qty__btn" type="button" data-qty-step="-1">
+                <img src="assets/icons/minus-14.svg" alt="" width="14" height="14">
+              </button>
+              <input class="qty__input" type="number" min="1" max="99" inputmode="numeric">
+              <button class="qty__btn" type="button" data-qty-step="1">
+                <img src="assets/icons/plus-14.svg" alt="" width="14" height="14">
+              </button>
+            </div>
+            <p class="cart-line__price"></p>
+          </div>
+        </div>
+      </li>
+    </template>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+.wishlist__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.wishlist__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.wishlist__title {
+  font-size: var(--font-size-h3-mobile);
+  line-height: var(--line-height-h3-mobile);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-black);
+}
+
+.wishlist__count,
+.wishlist__empty {
+  font-size: var(--font-size-body-s);
+  line-height: var(--line-height-body-s);
+  color: var(--color-gray-700);
+}
+
+.wishlist__all {
+  min-height: 2.75rem;
+}
+
+.wishlist__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-24) var(--space-20);
+}
+
+.wishlist__grid .product-card__name {
+  -webkit-line-clamp: 2;
+}
+
+.wishlist__grid .product-card__desc {
+  text-transform: none;
+}
+
+.wishlist__grid .product-card__discount,
+.wishlist__plus {
+  display: none;
+}
+
+.wishlist__link {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-black);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.wishlist__all:focus-visible,
+.wishlist__link:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .wishlist__head {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-20);
+  }
+
+  .wishlist__heading {
+    gap: var(--space-8);
+  }
+
+  .wishlist__title {
+    font-size: var(--font-size-h3-tablet);
+    line-height: var(--line-height-h3-tablet);
+  }
+
+  .wishlist__count,
+  .wishlist__empty {
+    font-size: var(--font-size-body-m);
+    line-height: var(--line-height-body-m);
+  }
+
+  .wishlist__all {
+    min-height: 2.875rem;
+    padding-inline: var(--space-32);
+  }
+
+  .wishlist__grid {
+    gap: var(--space-40) var(--space-32);
+  }
+}
+
+@media (min-width: 1024px) {
+  .wishlist__title {
+    font-size: clamp(var(--font-size-h3-tablet), 2.7083vw, var(--font-size-h3));
+    line-height: clamp(var(--line-height-h3-tablet), 3.125vw, var(--line-height-h3));
+  }
+
+  .wishlist__all {
+    min-height: 3rem;
+  }
+
+  .wishlist__grid {
+    grid-template-columns: repeat(auto-fill, minmax(max(15rem, (100% - 2 * var(--space-32)) / 3), 1fr));
+  }
+
+  .wishlist__grid .product-card {
+    --product-card-ratio-desktop: 420 / 500;
+  }
+
+  .wishlist__grid .product-card__name {
+    -webkit-line-clamp: 1;
+  }
+
+  .wishlist__grid .product-card__discount {
+    display: inline-block;
+    background-color: var(--color-gold-500);
+    color: var(--color-ink);
+  }
+
+  .wishlist__grid .product-card__cart {
+    background-color: var(--color-black);
+  }
+
+  .wishlist__bag {
+    display: none;
+  }
+
+  .wishlist__plus {
+    display: block;
+  }
+}
