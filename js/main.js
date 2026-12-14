@@ -61,9 +61,14 @@ const initOffersAutoplay = () => {
     start();
   };
 
-  track.addEventListener('mouseenter', pause);
-  track.addEventListener('mouseleave', resume);
-  track.addEventListener('focusin', pause);
+  cards.forEach((card) => {
+    const actions = card.querySelector('.offer-card__actions');
+    actions.addEventListener('mouseenter', pause);
+    actions.addEventListener('mouseleave', resume);
+  });
+  track.addEventListener('focusin', (event) => {
+    if (event.target.matches(':focus-visible')) pause();
+  });
   track.addEventListener('focusout', resume);
   track.addEventListener('touchstart', pause, { passive: true });
   track.addEventListener('touchend', resume);
