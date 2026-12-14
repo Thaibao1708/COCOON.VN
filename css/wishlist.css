@@ -38,12 +38,7 @@
   -webkit-line-clamp: 2;
 }
 
-.wishlist__grid .product-card__desc {
-  text-transform: none;
-}
-
-.wishlist__grid .product-card__discount,
-.wishlist__plus {
+.wishlist__grid .product-card__discount {
   display: none;
 }
 
@@ -119,17 +114,5 @@
     display: inline-block;
     background-color: var(--color-gold-500);
     color: var(--color-ink);
-  }
-
-  .wishlist__grid .product-card__cart {
-    background-color: var(--color-black);
-  }
-
-  .wishlist__bag {
-    display: none;
-  }
-
-  .wishlist__plus {
-    display: block;
   }
 }

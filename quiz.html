@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài kiểm tra da – Cocoon Việt Nam</title>
+  <link rel="preload" href="assets/fonts/Manrope-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/quiz.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header__announcement">
+      <p class="header__announcement-text">Miễn phí vận chuyển cho đơn từ 299.000đ</p>
+    </div>
+
+    <div class="header__main">
+      <div class="container">
+        <div class="header__inner">
+          <button class="header__menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false">
+            <img class="header__menu-icon header__menu-icon--mobile" src="assets/icons/menu-mobile.svg" alt="" width="44" height="44">
+            <img class="header__menu-icon header__menu-icon--tablet" src="assets/icons/menu-tablet.svg" alt="" width="26" height="26">
+          </button>
+
+          <a class="header__logo" href="index.html" aria-label="Cocoon – Trang chủ">
+            <picture>
+              <source media="(min-width: 768px)" srcset="assets/images/logo-cocoon.svg">
+              <img class="header__logo-img" src="assets/images/logo-cocoon-mobile.svg" alt="Cocoon Original Vietnam" width="99" height="39">
+            </picture>
+          </a>
+
+          <nav class="header__nav" aria-label="Menu chính">
+            <ul class="header__nav-list">
+              <li><a class="header__nav-link" href="products.html">Sản phẩm</a></li>
+              <li><a class="header__nav-link" href="#">Thương hiệu</a></li>
+              <li><a class="header__nav-link" href="#">Nguyên liệu</a></li>
+              <li><a class="header__nav-link" href="#">Hỗ trợ</a></li>
+            </ul>
+          </nav>
+
+          <div class="header__actions">
+            <a class="header__action" href="#" aria-label="Tìm kiếm">
+              <img class="header__action-icon" src="assets/icons/search.svg" alt="" width="22" height="22">
+            </a>
+            <a class="header__action header__action--account" href="login.html" aria-label="Tài khoản">
+              <img class="header__action-icon" src="assets/icons/user.svg" alt="" width="22" height="22">
+            </a>
+            <button class="header__action" type="button" aria-label="Giỏ hàng" aria-haspopup="dialog" aria-controls="mini-cart" data-mini-cart-open>
+              <img class="header__action-icon" src="assets/icons/bag.svg" alt="" width="22" height="22">
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main data-quiz>
+    <nav class="page-breadcrumb" aria-label="Đường dẫn" data-quiz-breadcrumb>
+      <div class="container">
+        <ol class="breadcrumb breadcrumb--dark">
+          <li class="breadcrumb__item"><a class="breadcrumb__link" href="index.html">Trang chủ</a></li>
+          <li class="breadcrumb__item"><span class="breadcrumb__current" aria-current="page">Bài kiểm tra da</span></li>
+        </ol>
+      </div>
+    </nav>
+
+    <section class="quiz-intro" aria-labelledby="quiz-title" data-quiz-view="intro">
+      <img class="quiz-intro__img" src="assets/images/quiz-skin.jpg" alt="Cận cảnh làn da đang được thấm dầu bằng giấy" width="1024" height="1024">
+      <div class="container">
+        <div class="quiz-intro__body">
+          <h1 class="quiz-intro__title" id="quiz-title" tabindex="-1">Hiểu làn da của bạn, chọn đúng sản phẩm</h1>
+          <ul class="quiz-intro__benefits" role="list">
+              <li class="quiz-intro__benefit"><img src="assets/icons/check-20-gold.svg" alt="" width="20" height="20">5 câu hỏi, chưa đến 3 phút</li>
+              <li class="quiz-intro__benefit"><img src="assets/icons/check-20-gold.svg" alt="" width="20" height="20">Gợi ý routine từ nguyên liệu bản địa</li>
+              <li class="quiz-intro__benefit"><img src="assets/icons/check-20-gold.svg" alt="" width="20" height="20">Không cần đăng ký tài khoản</li>
+          </ul>
+          <button class="btn btn--dark quiz-btn quiz-btn--accent quiz-intro__start" type="button" data-quiz-start>Bắt đầu ngay</button>
+        </div>
+      </div>
+    </section>
+
+    <form class="quiz-form" aria-labelledby="quiz-form-title" novalidate data-quiz-view="question" hidden>
+      <div class="container">
+        <div class="quiz-form__inner">
+          <h1 class="visually-hidden" id="quiz-form-title">Bài kiểm tra da</h1>
+          <div class="quiz-progress">
+            <p class="quiz-progress__label" data-quiz-progress>Câu 1/5</p>
+            <ol class="quiz-progress__bars" role="list" aria-hidden="true">
+                <li class="quiz-progress__bar" data-quiz-bar></li>
+                <li class="quiz-progress__bar" data-quiz-bar></li>
+                <li class="quiz-progress__bar" data-quiz-bar></li>
+                <li class="quiz-progress__bar" data-quiz-bar></li>
+                <li class="quiz-progress__bar" data-quiz-bar></li>
+            </ol>
+          </div>
+
+            <fieldset class="quiz-step" data-question="age" hidden>
+              <legend class="quiz-step__title" tabindex="-1">Bạn đang ở độ tuổi nào?</legend>
+              <div class="quiz-options">
+                <label class="quiz-card">
+                  <input class="quiz-card__input visually-hidden" type="radio" name="age" value="under18">
+                  <span class="quiz-card__body">
+                    <span class="quiz-card__head">
+                      <span class="quiz-card__icon">
+                        <img class="quiz-card__img" src="assets/icons/quiz-leaf.svg" alt="" width="26" height="26">
+                        <img class="quiz-card__img quiz-card__img--on" src="assets/icons/quiz-leaf-on.svg" alt="" width="26" height="26">
+                      </span>
+                      <span class="quiz-card__mark" aria-hidden="true"></span>
+                    </span>
+                    <span class="quiz-card__title">Dưới 18</span>
+                    <span class="quiz-card__desc">Da đang thay đổi, cần dịu nhẹ</span>
+                  </span>
+                </label>
+                <label class="quiz-card">
+                  <input class="quiz-card__input visually-hidden" type="radio" name="age" value="18-24">
+                  <span class="quiz-card__body">
+                    <span class="quiz-card__head">
+                      <span class="quiz-card__icon">
+                        <img class="quiz-card__img" src="assets/icons/quiz-sparkle.svg" alt="" width="26" height="26">
+                        <img class="quiz-card__img quiz-card__img--on" src="assets/icons/quiz-sparkle-on.svg" alt="" width="26" height="26">
+                      </span>
+                      <span class="quiz-card__mark" aria-hidden="true"></span>
+                    </span>
+                    <span class="quiz-card__title">18 – 24</span>
+                    <span class="quiz-card__desc">Ưu tiên làm sạch và ngừa mụn</span>
+                  </span>
+                </label>
+                <label class="quiz-card">
+                  <input class="quiz-card__input visually-hidden" type="radio" name="age" value="25-34">
+                  <span class="quiz-card__body">
+                    <span class="quiz-card__head">
+                      <span class="quiz-card__icon">
+                        <img class="quiz-card__img" src="assets/icons/quiz-sun.svg" alt="" width="26" height="26">
+                        <img class="quiz-card__img quiz-card__img--on" src="assets/icons/quiz-sun-on.svg" alt="" width="26" height="26">
+                      </span>
+                      <span class="quiz-card__mark" aria-hidden="true"></span>
+                    </span>
+                    <span class="quiz-card__title">25 – 34</span>
+                    <span class="quiz-card__desc">Bắt đầu chú ý thâm sạm</span>
+                  </span>
+                </label>
+                <label class="quiz-card">
+                  <input class="quiz-card__input visually-hidden" type="radio" name="age" value="35-44">
+                  <span class="quiz-card__body">
+                    <span class="quiz-card__head">
+                      <span class="quiz-card__icon">
+                        <img class="quiz-card__img" src="assets/icons/quiz-lotus.svg" alt="" width="26" height="26">
+                        <img class="quiz-card__img quiz-card__img--on" src="assets/icons/quiz-lotus-on.svg" alt="" width="26" height="26">
+                      </span>
+                      <span class="quiz-card__mark" aria-hidden="true"></span>
+                    </span>
+                    <span class="quiz-card__title">35 – 44</span>
+                    <span class="quiz-card__desc">Cần dưỡng ẩm và đàn hồi</span>
+                  </span>
+                </label>
+                <label class="quiz-card">
+                  <input class="quiz-card__input visually-hidden" type="radio" name="age" value="45plus">
+                  <span class="quiz-card__body">
+                    <span class="quiz-card__head">
+                      <span class="quiz-card__icon">
+                        <img class="quiz-card__img" src="assets/icons/quiz-shield.svg" alt="" width="26" height="26">
+                        <img class="quiz-card__img quiz-card__img--on" src="assets/icons/quiz-shield-on.svg" alt="" width="26" height="26">
+                      </span>
+                      <span class="quiz-card__mark" aria-hidden="true"></span>
+                    </span>
+                    <span class="quiz-card__title">Từ 45 trở lên</span>
+                    <span class="quiz-card__desc">Phục hồi và chống lão hóa</span>
+                  </span>
+                </label>
+                <label class="quiz-card">
+                  <input class="quiz-card__input visually-hidden" type="radio" name="age" value="skip">
+                  <span class="quiz-card__body">
+                    <span class="quiz-card__head">
+                      <span class="quiz-card__icon">
+                        <img class="quiz-card__img" src="assets/icons/quiz-question.svg" alt="" width="26" height="26">
+                        <img class="quiz-card__img quiz-card__img--on" src="assets/icons/quiz-question-on.svg" alt="" width="26" height="26">
+                      </span>
+                      <span class="quiz-card__mark" aria-hidden="true"></span>
+                    </span>
+                    <span class="quiz-card__title">Không muốn chia sẻ</span>
+                    <span class="quiz-card__desc">Vẫn nhận được gợi ý</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset class="quiz-step" data-question="skin" hidden>
+              <legend class="quiz-step__title" tabindex="-1">Da bạn thường như thế nào vào cuối ngày?</legend>
+              <div class="quiz-options">
+                <label class="quiz-card">
+                  <input class="quiz-card__input visually-hidden" type="radio" name="skin" value="oily">
+                  <span class="quiz-card__body">
+                    <span class="quiz-card__head">
+                      <span class="quiz-card__icon">
+                        <img class="quiz-card__img" src="assets/icons/quiz-drop.svg" alt="" width="26" height="26">
+                        <img class="quiz-card__img quiz-card__img--on" src="assets/icons/quiz-drop-on.svg" alt="" width="26" height="26">
+                      </span>
+                      <span class="quiz-card__mark" aria-hidden="true"></span>
+                    </span>
+                    <span class="quiz-card__title">Da dầu</span>
+                    <span class="quiz-card__desc">Bóng nhờn ở trán, mũi và cằm</span>
+                  </span>
+                </label>
+                <label class="quiz-card">
+                  <input class="quiz-card__input visually-hidden" type="radio" name="skin" value="dry">
+                  <span class="quiz-card__body">
+                    <span class="quiz-card__head">
+                      <span class="quiz-card__icon">
+                        <img class="quiz-card__img" src="assets/icons/quiz-sun.svg" alt="" width="26" height="26">
+                        <img class="quiz-card__img quiz-card__img--on" src="assets/icons/quiz-sun-on.svg" alt="" width="26" height="26">
+                      </span>
+                      <span class="quiz-card__mark" aria-hidden="true"></span>
+                    </span>
+                    <span class="quiz-card__title">Da khô</span>
+                    <span class="quiz-card__desc">Căng, bong tróc nhẹ, thiếu ẩm</span>
+                  </span>
+                </label>
+                <label class="quiz-card">
+                  <input class="quiz-card__input visually-hidden" type="radio" name="skin" value="combo">
+                  <span class="quiz-card__body">
+                    <span class="quiz-card__head">
+                      <span class="quiz-card__icon">
+                        <img class="quiz-card__img" src="assets/icons/quiz-waves.svg" alt="" width="26" height="26">
+                        <img class="quiz-card__img quiz-card__img--on" src="assets/icons/quiz-waves-on.svg" alt="" width="26" height="26">
+                      </span>
+                      <span class="quiz-card__mark" aria-hidden="true"></span>
+                    </span>
+                    <span class="quiz-card__title">Da hỗn hợp</span>
+                    <span class="quiz-card__desc">Vùng chữ T dầu, hai má khô</span>
+                  </span>
+                </label>
+                <label class="quiz-card">
+                  <input class="quiz-card__input visually-hidden" type="radio" name="skin" value="sensitive">
+                  <span class="quiz-card__body">
+                    <span class="quiz-card__head">
+                      <span class="quiz-card__icon">
+                        <img class="quiz-card__img" src="assets/icons/quiz-hand.svg" alt="" width="26" height="26">
+                        <img class="quiz-card__img quiz-card__img--on" src="assets/icons/quiz-hand-on.svg" alt="" width="26" height="26">
+                      </span>
+                      <span class="quiz-card__mark" aria-hidden="true"></span>
+                    </span>
+                    <span class="quiz-card__title">Da nhạy cảm</span>
+                    <span class="quiz-card__desc">Dễ đỏ, châm chích khi dùng sản phẩm mới</span>
+                  </span>
+                </label>
+                <label class="quiz-card">
+                  <input class="quiz-card__input visually-hidden" type="radio" name="skin" value="normal">
+                  <span class="quiz-card__body">
+                    <span class="quiz-card__head">
+                      <span class="quiz-card__icon">
+                        <img class="quiz-card__img" src="assets/icons/quiz-leaf.svg" alt="" width="26" height="26">
+                        <img class="quiz-card__img quiz-card__img--on" src="assets/icons/quiz-leaf-on.svg" alt="" width="26" height="26">
+                      </span>
+                      <span class="quiz-card__mark" aria-hidden="true"></span>
+                    </span>
+                    <span class="quiz-card__title">Da thường</span>
+                    <span class="quiz-card__desc">Cân bằng, ít gặp vấn đề</span>
+                  </span>
+                </label>
+                <label class="quiz-card">
+                  <input class="quiz-card__input visually-hidden" type="radio" name="skin" value="unsure">
+                  <span class="quiz-card__body">
+                    <span class="quiz-card__head">
+                      <span class="quiz-card__icon">
+                        <img class="quiz-card__img" src="assets/icons/quiz-question.svg" alt="" width="26" height="26">
+                        <img class="quiz-card__img quiz-card__img--on" src="assets/icons/quiz-question-on.svg" alt="" width="26" height="26">
+                      </span>
+                      <span class="quiz-card__mark" aria-hidden="true"></span>
+                    </span>
+                    <span class="quiz-card__title">Chưa chắc</span>
+                    <span class="quiz-card__desc">Cocoon sẽ hỏi thêm vài câu</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset class="quiz-step" data-question="sensitivity" hidden>
+              <legend class="quiz-step__title" tabindex="-1">Da bạn có dễ bị kích ứng không?</legend>
+              <div class="quiz-options quiz-options--three">
+                <label class="quiz-card">
+                  <input class="quiz-card__input visually-hidden" type="radio" name="sensitivity" value="low">
+                  <span class="quiz-card__body">
+                    <span class="quiz-card__head">
+                      <span class="quiz-card__icon">
+                        <img class="quiz-card__img" src="assets/icons/quiz-shield.svg" alt="" width="26" height="26">
+                        <img class="quiz-card__img quiz-card__img--on" src="assets/icons/quiz-shield-on.svg" alt="" width="26" height="26">
+                      </span>
+                      <span class="quiz-card__mark" aria-hidden="true"></span>
+                    </span>
+                    <span class="quiz-card__title">Hiếm khi</span>
+                    <span class="quiz-card__desc">Dùng sản phẩm mới vẫn ổn</span>
+                  </span>
+                </label>
+                <label class="quiz-card">
+                  <input class="quiz-card__input visually-hidden" type="radio" name="sensitivity" value="medium">
+                  <span class="quiz-card__body">
+                    <span class="quiz-card__head">
+                      <span class="quiz-card__icon">
+                        <img class="quiz-card__img" src="assets/icons/quiz-waves.svg" alt="" width="26" height="26">
+                        <img class="quiz-card__img quiz-card__img--on" src="assets/icons/quiz-waves-on.svg" alt="" width="26" height="26">
+                      </span>
+                      <span class="quiz-card__mark" aria-hidden="true"></span>
+                    </span>
+                    <span class="quiz-card__title">Thỉnh thoảng</span>
+                    <span class="quiz-card__desc">Đôi lúc ửng đỏ hoặc ngứa nhẹ</span>
+                  </span>
+                </label>
+                <label class="quiz-card">
+                  <input class="quiz-card__input visually-hidden" type="radio" name="sensitivity" value="high">
+                  <span class="quiz-card__body">
+                    <span class="quiz-card__head">
+                      <span class="quiz-card__icon">
+                        <img class="quiz-card__img" src="assets/icons/quiz-hand.svg" alt="" width="26" height="26">
+                        <img class="quiz-card__img quiz-card__img--on" src="assets/icons/quiz-hand-on.svg" alt="" width="26" height="26">
+                      </span>
+                      <span class="quiz-card__mark" aria-hidden="true"></span>
+                    </span>
+                    <span class="quiz-card__title">Thường xuyên</span>
+                    <span class="quiz-card__desc">Dễ đỏ rát, cần công thức dịu</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset class="quiz-step" data-question="concerns" hidden>
+              <legend class="quiz-step__title" tabindex="-1">Bạn muốn cải thiện điều gì nhất?</legend>
+              <div class="quiz-options">
+                <label class="quiz-card">
+                  <input class="quiz-card__input visually-hidden" type="checkbox" name="concerns" value="acne">
+                  <span class="quiz-card__body">
+                    <span class="quiz-card__head">
+                      <span class="quiz-card__icon">
+                        <img class="quiz-card__img" src="assets/icons/quiz-drop.svg" alt="" width="26" height="26">
+                        <img class="quiz-card__img quiz-card__img--on" src="assets/icons/quiz-drop-on.svg" alt="" width="26" height="26">
+                      </span>
+                      <span class="quiz-card__mark quiz-card__mark--check" aria-hidden="true"></span>
+                    </span>
+                    <span class="quiz-card__title">Mụn và dầu thừa</span>
+                    <span class="quiz-card__desc">Dịu mụn, kiểm soát dầu</span>
+                  </span>
+                </label>
+                <label class="quiz-card">
+                  <input class="quiz-card__input visually-hidden" type="checkbox" name="concerns" value="dull">
+                  <span class="quiz-card__body">
+                    <span class="quiz-card__head">
+                      <span class="quiz-card__icon">
+                        <img class="quiz-card__img" src="assets/icons/quiz-sparkle.svg" alt="" width="26" height="26">
+                        <img class="quiz-card__img quiz-card__img--on" src="assets/icons/quiz-sparkle-on.svg" alt="" width="26" height="26">
+                      </span>
+                      <span class="quiz-card__mark quiz-card__mark--check" aria-hidden="true"></span>
+                    </span>
+                    <span class="quiz-card__title">Thâm sạm, xỉn màu</span>
+                    <span class="quiz-card__desc">Đều màu, sáng da</span>
+                  </span>
+                </label>
+                <label class="quiz-card">
+                  <input class="quiz-card__input visually-hidden" type="checkbox" name="concerns" value="dryness">
+                  <span class="quiz-card__body">
+                    <span class="quiz-card__head">
+                      <span class="quiz-card__icon">
+                        <img class="quiz-card__img" src="assets/icons/quiz-sun.svg" alt="" width="26" height="26">
+                        <img class="quiz-card__img quiz-card__img--on" src="assets/icons/quiz-sun-on.svg" alt="" width="26" height="26">
+                      </span>
+                      <span class="quiz-card__mark quiz-card__mark--check" aria-hidden="true"></span>
+                    </span>
+                    <span class="quiz-card__title">Khô căng</span>
+                    <span class="quiz-card__desc">Cấp ẩm và phục hồi</span>
+                  </span>
+                </label>
+                <label class="quiz-card">
+                  <input class="quiz-card__input visually-hidden" type="checkbox" name="concerns" value="pores">
+                  <span class="quiz-card__body">
+                    <span class="quiz-card__head">
+                      <span class="quiz-card__icon">
+                        <img class="quiz-card__img" src="assets/icons/quiz-waves.svg" alt="" width="26" height="26">
+                        <img class="quiz-card__img quiz-card__img--on" src="assets/icons/quiz-waves-on.svg" alt="" width="26" height="26">
+                      </span>
+                      <span class="quiz-card__mark quiz-card__mark--check" aria-hidden="true"></span>
+                    </span>
+                    <span class="quiz-card__title">Lỗ chân lông</span>
+                    <span class="quiz-card__desc">Làm sạch sâu, se khít</span>
+                  </span>
+                </label>
+                <label class="quiz-card">
+                  <input class="quiz-card__input visually-hidden" type="checkbox" name="concerns" value="aging">
+                  <span class="quiz-card__body">
+                    <span class="quiz-card__head">
+                      <span class="quiz-card__icon">
+                        <img class="quiz-card__img" src="assets/icons/quiz-lotus.svg" alt="" width="26" height="26">
+                        <img class="quiz-card__img quiz-card__img--on" src="assets/icons/quiz-lotus-on.svg" alt="" width="26" height="26">
+                      </span>
+                      <span class="quiz-card__mark quiz-card__mark--check" aria-hidden="true"></span>
+                    </span>
+                    <span class="quiz-card__title">Dấu hiệu lão hóa</span>
+                    <span class="quiz-card__desc">Nâng đỡ, giữ độ đàn hồi</span>
+                  </span>
+                </label>
+                <label class="quiz-card">
+                  <input class="quiz-card__input visually-hidden" type="checkbox" name="concerns" value="uv">
+                  <span class="quiz-card__body">
+                    <span class="quiz-card__head">
+                      <span class="quiz-card__icon">
+                        <img class="quiz-card__img" src="assets/icons/quiz-shield.svg" alt="" width="26" height="26">
+                        <img class="quiz-card__img quiz-card__img--on" src="assets/icons/quiz-shield-on.svg" alt="" width="26" height="26">
+                      </span>
+                      <span class="quiz-card__mark quiz-card__mark--check" aria-hidden="true"></span>
+                    </span>
+                    <span class="quiz-card__title">Bảo vệ khỏi nắng</span>
+                    <span class="quiz-card__desc">Chống nắng hằng ngày</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset class="quiz-step" data-question="sunscreen" hidden>
+              <legend class="quiz-step__title" tabindex="-1">Bạn dùng kem chống nắng thế nào?</legend>
+              <div class="quiz-options quiz-options--three">
+                <label class="quiz-card">
+                  <input class="quiz-card__input visually-hidden" type="radio" name="sunscreen" value="daily">
+                  <span class="quiz-card__body">
+                    <span class="quiz-card__head">
+                      <span class="quiz-card__icon">
+                        <img class="quiz-card__img" src="assets/icons/quiz-sun.svg" alt="" width="26" height="26">
+                        <img class="quiz-card__img quiz-card__img--on" src="assets/icons/quiz-sun-on.svg" alt="" width="26" height="26">
+                      </span>
+                      <span class="quiz-card__mark" aria-hidden="true"></span>
+                    </span>
+                    <span class="quiz-card__title">Mỗi ngày</span>
+                    <span class="quiz-card__desc">Kể cả khi ở trong nhà</span>
+                  </span>
+                </label>
+                <label class="quiz-card">
+                  <input class="quiz-card__input visually-hidden" type="radio" name="sunscreen" value="outdoor">
+                  <span class="quiz-card__body">
+                    <span class="quiz-card__head">
+                      <span class="quiz-card__icon">
+                        <img class="quiz-card__img" src="assets/icons/quiz-leaf.svg" alt="" width="26" height="26">
+                        <img class="quiz-card__img quiz-card__img--on" src="assets/icons/quiz-leaf-on.svg" alt="" width="26" height="26">
+                      </span>
+                      <span class="quiz-card__mark" aria-hidden="true"></span>
+                    </span>
+                    <span class="quiz-card__title">Khi ra ngoài</span>
+                    <span class="quiz-card__desc">Chỉ khi trời nắng</span>
+                  </span>
+                </label>
+                <label class="quiz-card">
+                  <input class="quiz-card__input visually-hidden" type="radio" name="sunscreen" value="rarely">
+                  <span class="quiz-card__body">
+                    <span class="quiz-card__head">
+                      <span class="quiz-card__icon">
+                        <img class="quiz-card__img" src="assets/icons/quiz-question.svg" alt="" width="26" height="26">
+                        <img class="quiz-card__img quiz-card__img--on" src="assets/icons/quiz-question-on.svg" alt="" width="26" height="26">
+                      </span>
+                      <span class="quiz-card__mark" aria-hidden="true"></span>
+                    </span>
+                    <span class="quiz-card__title">Hiếm khi</span>
+                    <span class="quiz-card__desc">Chưa thành thói quen</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+          <p class="quiz-form__error" role="alert" data-quiz-error></p>
+          <div class="quiz-actions">
+            <button class="btn btn--outline quiz-btn" type="button" data-quiz-back>Quay lại</button>
+            <button class="btn btn--dark quiz-btn quiz-btn--accent" type="submit" data-quiz-next>Tiếp tục</button>
+            <p class="quiz-actions__count" role="status" data-quiz-count></p>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div data-quiz-view="result" hidden>
+      <section class="quiz-result" aria-labelledby="quiz-result-title">
+        <div class="container">
+          <div class="quiz-result__inner">
+            <div class="quiz-result__summary">
+              <h1 class="quiz-result__title" id="quiz-result-title" tabindex="-1" data-quiz-fact="title">Da hỗn hợp thiên dầu</h1>
+              <p class="quiz-result__desc" data-quiz-fact="summary"></p>
+              <ul class="quiz-result__needs" role="list" data-quiz-needs></ul>
+            </div>
+            <dl class="quiz-facts">
+                <div class="quiz-facts__row">
+                  <dt class="quiz-facts__label">Vùng chữ T</dt>
+                  <dd class="quiz-facts__value" data-quiz-fact="zone">Tiết dầu nhiều</dd>
+                </div>
+                <div class="quiz-facts__row">
+                  <dt class="quiz-facts__label">Hai bên má</dt>
+                  <dd class="quiz-facts__value" data-quiz-fact="cheek">Hơi khô, thiếu ẩm</dd>
+                </div>
+                <div class="quiz-facts__row">
+                  <dt class="quiz-facts__label">Độ nhạy cảm</dt>
+                  <dd class="quiz-facts__value" data-quiz-fact="sensitivity">Thấp</dd>
+                </div>
+                <div class="quiz-facts__row">
+                  <dt class="quiz-facts__label">Ưu tiên</dt>
+                  <dd class="quiz-facts__value" data-quiz-fact="priority">Làm sạch dịu, cấp ẩm nhẹ</dd>
+                </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="quiz-picks" aria-labelledby="quiz-picks-title">
+        <div class="container">
+          <div class="section-head quiz-picks__head">
+            <h2 class="section-head__title" id="quiz-picks-title">Gợi ý từ Cocoon</h2>
+            <a class="text-link quiz-picks__all" href="products.html">Xem tất cả sản phẩm</a>
+          </div>
+          <ul class="quiz-picks__grid" role="list">
+              <li>
+                <article class="product-card product-card--catalog product-card--quick">
+                  <a class="product-card__media" href="product-detail.html" tabindex="-1" aria-hidden="true">
+                    <img class="product-card__img" src="assets/images/related-lotus-toner.jpg" alt="" loading="lazy">
+                  </a>
+                  <button class="product-card__fav" type="button" aria-label="Yêu thích Nước sen Hậu Giang" aria-pressed="false" data-quiz-fav>
+                    <img src="assets/icons/heart.svg" alt="" width="20" height="20">
+                  </button>
+                  <button class="product-card__cart" type="button" aria-label="Thêm Nước sen Hậu Giang vào giỏ hàng">
+                    <img class="product-card__bag" src="assets/icons/handbag.svg" alt="" width="18" height="18">
+                    <img class="product-card__plus" src="assets/icons/plus-20-white.svg" alt="" width="20" height="20">
+                  </button>
+                  <div class="product-card__info">
+                    <h3 class="product-card__name"><a href="product-detail.html">Nước sen Hậu Giang</a></h3>
+                    <p class="product-card__desc">Làm sạch dịu nhẹ da đầu</p>
+                    <div class="product-card__meta">
+                      <p class="product-card__prices"><span class="product-card__price">192.000đ</span></p>
+                      <p class="product-card__rating">
+                        <img class="product-card__star" src="assets/icons/star.svg" alt="" width="14" height="14">
+                        <span class="visually-hidden">Đánh giá </span>4,9
+                        <span class="product-card__count">(88)</span>
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              </li>
+              <li>
+                <article class="product-card product-card--catalog product-card--quick">
+                  <a class="product-card__media" href="product-detail.html" tabindex="-1" aria-hidden="true">
+                    <img class="product-card__img" src="assets/images/related-turmeric-toner.jpg" alt="" loading="lazy">
+                  </a>
+                  <button class="product-card__fav" type="button" aria-label="Yêu thích Nước nghệ Hưng Yên" aria-pressed="false" data-quiz-fav>
+                    <img src="assets/icons/heart.svg" alt="" width="20" height="20">
+                  </button>
+                  <button class="product-card__cart" type="button" aria-label="Thêm Nước nghệ Hưng Yên vào giỏ hàng">
+                    <img class="product-card__bag" src="assets/icons/handbag.svg" alt="" width="18" height="18">
+                    <img class="product-card__plus" src="assets/icons/plus-20-white.svg" alt="" width="20" height="20">
+                  </button>
+                  <div class="product-card__info">
+                    <h3 class="product-card__name"><a href="product-detail.html">Nước nghệ Hưng Yên</a></h3>
+                    <p class="product-card__desc">Làm sạch nhẹ, không căng rát</p>
+                    <div class="product-card__meta">
+                      <p class="product-card__prices"><span class="product-card__price">192.000đ</span></p>
+                      <p class="product-card__rating">
+                        <img class="product-card__star" src="assets/icons/star.svg" alt="" width="14" height="14">
+                        <span class="visually-hidden">Đánh giá </span>4,9
+                        <span class="product-card__count">(96)</span>
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              </li>
+              <li>
+                <article class="product-card product-card--catalog product-card--quick">
+                  <a class="product-card__media" href="product-detail.html" tabindex="-1" aria-hidden="true">
+                    <img class="product-card__img" src="assets/images/related-winter-melon-serum-n15.jpg" alt="" loading="lazy">
+                  </a>
+                  <p class="product-card__badge">Mới</p>
+                  <button class="product-card__fav" type="button" aria-label="Yêu thích Tinh chất bí đao N15" aria-pressed="false" data-quiz-fav>
+                    <img src="assets/icons/heart.svg" alt="" width="20" height="20">
+                  </button>
+                  <button class="product-card__cart" type="button" aria-label="Thêm Tinh chất bí đao N15 vào giỏ hàng">
+                    <img class="product-card__bag" src="assets/icons/handbag.svg" alt="" width="18" height="18">
+                    <img class="product-card__plus" src="assets/icons/plus-20-white.svg" alt="" width="20" height="20">
+                  </button>
+                  <div class="product-card__info">
+                    <h3 class="product-card__name"><a href="product-detail.html">Tinh chất bí đao N15</a></h3>
+                    <p class="product-card__desc">Giảm gãy rụng, tóc bồng bềnh</p>
+                    <div class="product-card__meta">
+                      <p class="product-card__prices"><span class="product-card__price">486.000đ</span></p>
+                      <p class="product-card__rating">
+                        <img class="product-card__star" src="assets/icons/star.svg" alt="" width="14" height="14">
+                        <span class="visually-hidden">Đánh giá </span>4,7
+                        <span class="product-card__count">(214)</span>
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              </li>
+              <li>
+                <article class="product-card product-card--catalog product-card--quick">
+                  <a class="product-card__media" href="product-detail.html" tabindex="-1" aria-hidden="true">
+                    <img class="product-card__img" src="assets/images/related-winter-melon-serum-n7.jpg" alt="" loading="lazy">
+                  </a>
+                  <button class="product-card__fav" type="button" aria-label="Yêu thích Tinh chất bí đao N7" aria-pressed="false" data-quiz-fav>
+                    <img src="assets/icons/heart.svg" alt="" width="20" height="20">
+                  </button>
+                  <button class="product-card__cart" type="button" aria-label="Thêm Tinh chất bí đao N7 vào giỏ hàng">
+                    <img class="product-card__bag" src="assets/icons/handbag.svg" alt="" width="18" height="18">
+                    <img class="product-card__plus" src="assets/icons/plus-20-white.svg" alt="" width="20" height="20">
+                  </button>
+                  <div class="product-card__info">
+                    <h3 class="product-card__name"><a href="product-detail.html">Tinh chất bí đao N7</a></h3>
+                    <p class="product-card__desc">Mềm môi, mùi dừa nhẹ</p>
+                    <div class="product-card__meta">
+                      <p class="product-card__prices"><span class="product-card__price">195.000đ</span></p>
+                      <p class="product-card__rating">
+                        <img class="product-card__star" src="assets/icons/star.svg" alt="" width="14" height="14">
+                        <span class="visually-hidden">Đánh giá </span>4,8
+                        <span class="product-card__count">(342)</span>
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              </li>
+          </ul>
+          <div class="quiz-actions quiz-actions--result">
+            <button class="btn btn--outline quiz-btn" type="button" data-quiz-restart>Làm lại bài kiểm tra</button>
+            <button class="btn btn--dark quiz-btn quiz-btn--accent" type="button" data-quiz-save>Lưu vào hồ sơ</button>
+            <p class="quiz-actions__count" role="status" data-quiz-saved></p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__columns">
+        <div class="footer__col footer__col--about">
+          <a class="footer__logo" href="index.html" aria-label="Cocoon – Trang chủ">
+            <picture>
+              <source media="(min-width: 768px)" srcset="assets/images/logo-cocoon-footer.svg" width="244" height="96">
+              <img class="footer__logo-img" src="assets/images/logo-cocoon-footer-mobile.svg" alt="Cocoon Original Vietnam" width="129" height="44">
+            </picture>
+          </a>
+          <p class="footer__desc">Mỗi sản phẩm của Cocoon là sự kết hợp giữa nguyên liệu bản địa Việt Nam và công thức thuần chay, an toàn cho làn da.</p>
+        </div>
+
+        <nav class="footer__col" aria-labelledby="footer-heading-products">
+          <h2 class="footer__heading" id="footer-heading-products">Sản phẩm</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="#">Chăm sóc da mặt</a></li>
+            <li><a class="footer__link" href="#">Chăm sóc tóc</a></li>
+            <li><a class="footer__link" href="#">Chăm sóc cơ thể</a></li>
+            <li><a class="footer__link" href="#">Chăm sóc môi</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col footer__col--info" aria-labelledby="footer-heading-info">
+          <h2 class="footer__heading" id="footer-heading-info">Thông tin</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="#">Câu chuyện thương hiệu</a></li>
+            <li><a class="footer__link" href="#">Chứng nhận</a></li>
+            <li><a class="footer__link" href="#">Thư viện nguyên liệu</a></li>
+            <li><a class="footer__link" href="#">Bài viết</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col" aria-labelledby="footer-heading-support">
+          <h2 class="footer__heading" id="footer-heading-support">Hỗ trợ</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="#">Câu hỏi thường gặp</a></li>
+            <li><a class="footer__link" href="#">Đổi trả hàng</a></li>
+            <li><a class="footer__link" href="#">Vận chuyển</a></li>
+            <li><a class="footer__link" href="#">Liên hệ</a></li>
+            <li><a class="footer__link" href="#">Chính sách</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copyright">© 2026 Cocoon Việt Nam</p>
+        <ul class="footer__social" aria-label="Mạng xã hội">
+          <li>
+            <a class="footer__social-link" href="#" aria-label="Facebook">
+              <img class="footer__social-icon" src="assets/icons/facebook.svg" alt="" width="20" height="20">
+            </a>
+          </li>
+          <li>
+            <a class="footer__social-link" href="#" aria-label="Instagram">
+              <img class="footer__social-icon" src="assets/icons/instagram.svg" alt="" width="20" height="20">
+            </a>
+          </li>
+          <li>
+            <a class="footer__social-link" href="#" aria-label="YouTube">
+              <img class="footer__social-icon" src="assets/icons/youtube.svg" alt="" width="20" height="20">
+            </a>
+          </li>
+          <li>
+            <a class="footer__social-link" href="#" aria-label="TikTok">
+              <img class="footer__social-icon" src="assets/icons/tiktok.svg" alt="" width="20" height="20">
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mini-cart" id="mini-cart" data-mini-cart>
+    <div class="mini-cart__overlay" data-mini-cart-close></div>
+    <section class="mini-cart__panel" role="dialog" aria-modal="true" aria-labelledby="mini-cart-title" tabindex="-1">
+      <header class="mini-cart__head">
+        <h2 class="mini-cart__title" id="mini-cart-title">Giỏ hàng (<span data-mini-cart-count>0</span>)</h2>
+        <button class="mini-cart__close" type="button" aria-label="Đóng giỏ hàng" data-mini-cart-close>
+          <img src="assets/icons/close-24.svg" alt="" width="24" height="24">
+        </button>
+      </header>
+
+      <div class="mini-cart__offer" data-mini-cart-offer>
+        <div class="mini-cart__offer-card">
+          <div class="mini-cart__notice">
+            <img class="mini-cart__notice-icon" src="assets/icons/truck-24.svg" alt="" width="24" height="24">
+            <p class="mini-cart__message" data-mini-cart-message aria-live="polite">Đơn hàng được miễn phí vận chuyển</p>
+            <p class="mini-cart__threshold">Đơn từ 299.000đ</p>
+          </div>
+          <div class="mini-cart__progress" role="progressbar" aria-label="Tiến độ miễn phí vận chuyển" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" data-mini-cart-progress>
+            <span class="mini-cart__progress-bar" data-mini-cart-bar></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mini-cart__body">
+        <ul class="mini-cart__list" role="list" data-mini-cart-list></ul>
+        <p class="mini-cart__empty" data-mini-cart-empty hidden>Giỏ hàng của bạn đang trống.</p>
+      </div>
+
+      <footer class="mini-cart__foot" data-mini-cart-foot>
+        <p class="mini-cart__subtotal">
+          <span class="mini-cart__subtotal-label">Tạm tính</span>
+          <span class="mini-cart__subtotal-value" data-mini-cart-subtotal>0đ</span>
+        </p>
+        <a class="btn btn--dark mini-cart__checkout" href="checkout.html">Thanh toán</a>
+        <a class="mini-cart__view" href="cart.html">Xem giỏ hàng</a>
+      </footer>
+    </section>
+
+    <template data-mini-cart-template>
+      <li class="cart-line">
+        <div class="cart-line__media">
+          <img class="cart-line__img" src="" alt="" width="88" height="110" loading="lazy">
+        </div>
+        <div class="cart-line__body">
+          <p class="cart-line__name"></p>
+          <p class="cart-line__variant"></p>
+          <div class="cart-line__row">
+            <div class="qty qty--sm">
+              <button class="qty__btn" type="button" data-qty-step="-1">
+                <img src="assets/icons/minus-14.svg" alt="" width="14" height="14">
+              </button>
+              <input class="qty__input" type="number" min="1" max="99" inputmode="numeric">
+              <button class="qty__btn" type="button" data-qty-step="1">
+                <img src="assets/icons/plus-14.svg" alt="" width="14" height="14">
+              </button>
+            </div>
+            <p class="cart-line__price"></p>
+          </div>
+        </div>
+      </li>
+    </template>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

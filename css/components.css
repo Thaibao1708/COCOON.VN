@@ -2073,3 +2073,25 @@
     gap: var(--space-16);
   }
 }
+
+.product-card--quick .product-card__desc {
+  text-transform: none;
+}
+
+.product-card__plus {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .product-card--quick .product-card__cart {
+    background-color: var(--color-black);
+  }
+
+  .product-card--quick .product-card__bag {
+    display: none;
+  }
+
+  .product-card--quick .product-card__plus {
+    display: block;
+  }
+}

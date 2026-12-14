@@ -1667,3 +1667,186 @@ const initWishlist = () => {
 };
 
 initWishlist();
+
+const QUIZ_KEY = 'cocoon-quiz';
+const SKIN_KEY = 'cocoon-skin';
+
+const SKIN_PROFILES = {
+  combo: ['Da hỗn hợp thiên dầu', 'Vùng chữ T tiết dầu nhiều trong khi hai bên má dễ khô. Routine nên cân bằng dầu mà vẫn giữ ẩm, ưu tiên kết cấu nhẹ.', 'Tiết dầu nhiều', 'Hơi khô, thiếu ẩm', 'Làm sạch dịu, cấp ẩm nhẹ'],
+  oily: ['Da dầu', 'Da tiết nhiều dầu ở cả trán, mũi và hai má. Routine nên làm sạch kỹ nhưng không làm khô da, ưu tiên kết cấu mỏng nhẹ.', 'Tiết dầu nhiều', 'Bóng dầu', 'Kiểm soát dầu, làm sạch sâu'],
+  dry: ['Da khô thiếu ẩm', 'Da dễ căng và bong tróc nhẹ. Routine nên làm sạch dịu, cấp ẩm nhiều lớp và khóa ẩm sau cùng.', 'Ít dầu', 'Khô, bong tróc nhẹ', 'Cấp ẩm, phục hồi'],
+  sensitive: ['Da nhạy cảm', 'Da dễ đỏ và châm chích. Routine nên tối giản, chọn công thức dịu nhẹ và thử trên một vùng nhỏ trước.', 'Dễ ửng đỏ', 'Dễ châm chích', 'Làm dịu, củng cố hàng rào da'],
+  normal: ['Da thường', 'Da khá cân bằng và ít gặp vấn đề. Routine chỉ cần làm sạch, cấp ẩm và chống nắng đều đặn.', 'Cân bằng', 'Mềm, ít khô', 'Duy trì độ ẩm, chống nắng'],
+};
+
+const SENSITIVITY_LABELS = { low: 'Thấp', medium: 'Trung bình', high: 'Cao' };
+
+const CONCERN_NEEDS = {
+  acne: 'Dịu mụn & kiểm soát dầu',
+  dull: 'Làm sáng & đều màu',
+  dryness: 'Cấp ẩm & phục hồi',
+  pores: 'Làm sạch lỗ chân lông',
+  aging: 'Chống lão hóa',
+  uv: 'Chống nắng hằng ngày',
+};
+
+const initQuiz = () => {
+  const page = document.querySelector('[data-quiz]');
+  if (!page) return;
+
+  const form = page.querySelector('.quiz-form');
+  const views = Array.from(page.querySelectorAll('[data-quiz-view]'));
+  const steps = Array.from(form.querySelectorAll('[data-question]'));
+  const bars = form.querySelectorAll('[data-quiz-bar]');
+  const breadcrumb = page.querySelector('[data-quiz-breadcrumb]');
+  const error = form.querySelector('[data-quiz-error]');
+  const count = form.querySelector('[data-quiz-count]');
+  const saved = page.querySelector('[data-quiz-saved]');
+  const resultStep = steps.length + 1;
+
+  let answers = {};
+  try {
+    answers = JSON.parse(sessionStorage.getItem(QUIZ_KEY)) || {};
+  } catch (e) {
+    answers = {};
+  }
+
+  const picked = (step) => answers[step.dataset.question] || [];
+
+  const readStep = () => {
+    if (location.hash === '#ket-qua') return resultStep;
+    const match = location.hash.match(/^#cau-(\d)$/);
+    return match ? Number(match[1]) : 0;
+  };
+
+  const hashFor = (step) => {
+    if (step === 0) return '';
+    return step === resultStep ? '#ket-qua' : `#cau-${step}`;
+  };
+
+  const goTo = (step) => {
+    location.hash = hashFor(step);
+  };
+
+  const syncChoices = (step) => {
+    const boxes = Array.from(step.querySelectorAll('input[type="checkbox"]'));
+    const total = boxes.filter((box) => box.checked).length;
+    boxes.forEach((box) => {
+      box.disabled = !box.checked && total >= 3;
+    });
+    count.textContent = boxes.length ? `Đã chọn ${total}/3` : '';
+  };
+
+  const fillResult = () => {
+    const first = (key) => (answers[key] || [])[0];
+    const [title, summary, zone, cheek, priority] = SKIN_PROFILES[first('skin')] || SKIN_PROFILES.combo;
+    const facts = { title, summary, zone, cheek, priority, sensitivity: SENSITIVITY_LABELS[first('sensitivity')] || 'Thấp' };
+
+    page.querySelectorAll('[data-quiz-fact]').forEach((node) => {
+      node.textContent = facts[node.dataset.quizFact];
+    });
+
+    const needs = new Set((answers.concerns || []).map((key) => CONCERN_NEEDS[key]).filter(Boolean));
+    needs.add(CONCERN_NEEDS.uv);
+    page.querySelector('[data-quiz-needs]').replaceChildren(...Array.from(needs, (need) => {
+      const item = document.createElement('li');
+      item.className = 'quiz-result__need';
+      item.textContent = need;
+      return item;
+    }));
+  };
+
+  const render = (moveFocus) => {
+    let step = readStep();
+    const missing = steps.findIndex((item) => picked(item).length === 0);
+    const limit = missing === -1 ? resultStep : missing + 1;
+    if (step > limit) {
+      step = limit;
+      history.replaceState(null, '', location.pathname + hashFor(step));
+    }
+
+    const view = step === 0 ? 'intro' : step === resultStep ? 'result' : 'question';
+    views.forEach((node) => {
+      node.hidden = node.dataset.quizView !== view;
+    });
+    breadcrumb.classList.toggle('quiz-breadcrumb--question', view === 'question');
+    breadcrumb.classList.toggle('quiz-breadcrumb--result', view === 'result');
+
+    error.textContent = '';
+    saved.textContent = '';
+    let target = page.querySelector('#quiz-title');
+
+    if (view === 'question') {
+      steps.forEach((item, index) => {
+        item.hidden = index !== step - 1;
+      });
+      bars.forEach((bar, index) => bar.classList.toggle('quiz-progress__bar--done', index < step));
+      form.querySelector('[data-quiz-progress]').textContent = `Câu ${step}/${steps.length}`;
+      form.querySelector('[data-quiz-next]').textContent = step === steps.length ? 'Xem kết quả' : 'Tiếp tục';
+      syncChoices(steps[step - 1]);
+      target = steps[step - 1].querySelector('legend');
+    }
+
+    if (view === 'result') {
+      fillResult();
+      target = page.querySelector('#quiz-result-title');
+    }
+
+    if (moveFocus) {
+      window.scrollTo(0, 0);
+      target.focus({ preventScroll: true });
+    }
+  };
+
+  steps.forEach((step) => {
+    step.querySelectorAll('input').forEach((input) => {
+      input.checked = picked(step).includes(input.value);
+    });
+  });
+
+  form.addEventListener('change', (event) => {
+    const step = event.target.closest('[data-question]');
+    answers[step.dataset.question] = Array.from(step.querySelectorAll('input:checked'), (input) => input.value);
+    sessionStorage.setItem(QUIZ_KEY, JSON.stringify(answers));
+    error.textContent = '';
+    syncChoices(step);
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const step = readStep();
+    if (picked(steps[step - 1]).length === 0) {
+      error.textContent = 'Vui lòng chọn một đáp án để tiếp tục.';
+      return;
+    }
+    goTo(step + 1);
+  });
+
+  form.querySelector('[data-quiz-back]').addEventListener('click', () => goTo(readStep() - 1));
+  page.querySelector('[data-quiz-start]').addEventListener('click', () => goTo(1));
+
+  page.querySelector('[data-quiz-restart]').addEventListener('click', () => {
+    answers = {};
+    sessionStorage.removeItem(QUIZ_KEY);
+    form.reset();
+    goTo(1);
+  });
+
+  page.querySelector('[data-quiz-save]').addEventListener('click', () => {
+    writeStore(SKIN_KEY, answers);
+    saved.textContent = 'Đã lưu kết quả trên trình duyệt này.';
+  });
+
+  page.querySelectorAll('[data-quiz-fav]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const pressed = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', String(pressed));
+      button.querySelector('img').src = `assets/icons/${pressed ? 'heart-filled-20' : 'heart'}.svg`;
+    });
+  });
+
+  window.addEventListener('hashchange', () => render(true));
+  render(false);
+};
+
+initQuiz();
