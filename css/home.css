@@ -1524,3 +1524,18 @@
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .hero__eyebrow,
+  .hero__title,
+  .hero__btn {
+    animation: reveal-up var(--duration-reveal) var(--ease-reveal) backwards;
+  }
+
+  .hero__title {
+    animation-delay: 0.15s;
+  }
+
+  .hero__btn {
+    animation-delay: 0.3s;
+  }
+}

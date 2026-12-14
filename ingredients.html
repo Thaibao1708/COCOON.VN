@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thư viện nguyên liệu – Cocoon Việt Nam</title>
+  <link rel="preload" href="assets/fonts/Manrope-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/ingredients.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header__announcement">
+      <p class="header__announcement-text">Miễn phí vận chuyển cho đơn từ 299.000đ</p>
+    </div>
+
+    <div class="header__main">
+      <div class="container">
+        <div class="header__inner">
+          <button class="header__menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false">
+            <img class="header__menu-icon header__menu-icon--mobile" src="assets/icons/menu-mobile.svg" alt="" width="44" height="44">
+            <img class="header__menu-icon header__menu-icon--tablet" src="assets/icons/menu-tablet.svg" alt="" width="26" height="26">
+          </button>
+
+          <a class="header__logo" href="index.html" aria-label="Cocoon – Trang chủ">
+            <picture>
+              <source media="(min-width: 768px)" srcset="assets/images/logo-cocoon.svg">
+              <img class="header__logo-img" src="assets/images/logo-cocoon-mobile.svg" alt="Cocoon Original Vietnam" width="99" height="39">
+            </picture>
+          </a>
+
+          <nav class="header__nav" aria-label="Menu chính">
+            <ul class="header__nav-list">
+              <li><a class="header__nav-link" href="products.html">Sản phẩm</a></li>
+              <li><a class="header__nav-link" href="brand.html">Thương hiệu</a></li>
+              <li><a class="header__nav-link header__nav-link--current" aria-current="page" href="ingredients.html">Nguyên liệu</a></li>
+              <li><a class="header__nav-link" href="faq.html">Hỗ trợ</a></li>
+            </ul>
+          </nav>
+
+          <div class="header__actions">
+            <a class="header__action" href="#" aria-label="Tìm kiếm">
+              <img class="header__action-icon" src="assets/icons/search.svg" alt="" width="22" height="22">
+            </a>
+            <a class="header__action header__action--account" href="login.html" aria-label="Tài khoản">
+              <img class="header__action-icon" src="assets/icons/user.svg" alt="" width="22" height="22">
+            </a>
+            <button class="header__action" type="button" aria-label="Giỏ hàng" aria-haspopup="dialog" aria-controls="mini-cart" data-mini-cart-open>
+              <img class="header__action-icon" src="assets/icons/bag.svg" alt="" width="22" height="22">
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner page-banner--library" aria-labelledby="library-title">
+      <img class="page-banner__img" src="assets/images/ingredient-banner.jpg" alt="" width="1024" height="1280" fetchpriority="high">
+      <nav class="page-banner__breadcrumb" aria-label="Đường dẫn">
+        <div class="container">
+          <ol class="breadcrumb">
+            <li class="breadcrumb__item"><a class="breadcrumb__link" href="index.html">Trang chủ</a></li>
+            <li class="breadcrumb__item"><a class="breadcrumb__link" href="brand.html">Thương hiệu</a></li>
+            <li class="breadcrumb__item"><span class="breadcrumb__current" aria-current="page">Thư viện nguyên liệu</span></li>
+          </ol>
+        </div>
+      </nav>
+      <div class="container page-banner__body">
+        <h1 class="page-banner__title" id="library-title">Mỗi nguyên liệu đều có một câu chuyện</h1>
+        <p class="page-banner__desc">Khám phá nguồn gốc, công dụng và những sản phẩm Cocoon sử dụng từng nguyên liệu thiên nhiên Việt Nam.</p>
+      </div>
+    </section>
+
+    <section class="ingredients-library" aria-label="Thư viện nguyên liệu" data-ingredients>
+      <div class="container">
+        <div class="ingredients-toolbar">
+          <div class="ingredient-tabs" role="group" aria-label="Nhóm nguyên liệu">
+            <button class="ingredient-tabs__tab" type="button" data-ingredient-filter="all" aria-pressed="true">Tất cả (6)</button>
+            <button class="ingredient-tabs__tab" type="button" data-ingredient-filter="flower" aria-pressed="false">Hoa &amp; lá</button>
+            <button class="ingredient-tabs__tab" type="button" data-ingredient-filter="seed" aria-pressed="false">Hạt &amp; quả</button>
+            <button class="ingredient-tabs__tab" type="button" data-ingredient-filter="oil" aria-pressed="false">Dầu &amp; bơ</button>
+            <button class="ingredient-tabs__tab" type="button" data-ingredient-filter="active" aria-pressed="false">Hoạt chất</button>
+          </div>
+          <div class="ingredient-search">
+            <label class="visually-hidden" for="ingredient-query">Tìm nguyên liệu</label>
+            <img src="assets/icons/search-20.svg" alt="" width="20" height="20">
+            <input class="ingredient-search__input" id="ingredient-query" type="search" placeholder="Tìm nguyên liệu…" autocomplete="off" data-ingredient-search>
+          </div>
+        </div>
+        <ul class="ingredients__grid" role="list" data-reveal-group>
+          <li class="ingredients__item" data-ingredient="seed">
+            <a class="ingredient-card" href="ingredient-detail.html">
+              <img class="ingredient-card__img" src="assets/images/ingredient-winter-melon.jpg" alt="" width="1200" height="800" loading="lazy">
+              <span class="ingredient-card__body">
+                <span class="ingredient-card__title">Bí đao</span>
+                <span class="ingredient-card__origin">Nguồn gốc: Đồng bằng sông Cửu Long</span>
+                <span class="ingredient-card__benefit">Dịu mụn và kiểm soát dầu</span>
+                <span class="ingredient-card__more">Dùng trong 5 sản phẩm<img src="assets/icons/arrow-right-20.svg" alt="" width="20" height="20"></span>
+              </span>
+            </a>
+          </li>
+          <li class="ingredients__item" data-ingredient="flower">
+            <a class="ingredient-card" href="#">
+              <img class="ingredient-card__img ingredient-card__img--lower" src="assets/images/ingredient-lotus.jpg" alt="" width="1080" height="720" loading="lazy">
+              <span class="ingredient-card__body">
+                <span class="ingredient-card__title">Hoa sen</span>
+                <span class="ingredient-card__origin">Nguồn gốc: Đồng Tháp</span>
+                <span class="ingredient-card__benefit">Cấp ẩm và làm dịu</span>
+                <span class="ingredient-card__more">Dùng trong 4 sản phẩm<img src="assets/icons/arrow-right-20.svg" alt="" width="20" height="20"></span>
+              </span>
+            </a>
+          </li>
+          <li class="ingredients__item" data-ingredient="oil">
+            <a class="ingredient-card" href="#">
+              <img class="ingredient-card__img ingredient-card__img--bottom" src="assets/images/ingredient-coconut.jpg" alt="" width="480" height="330" loading="lazy">
+              <span class="ingredient-card__body">
+                <span class="ingredient-card__title">Dầu dừa Bến Tre</span>
+                <span class="ingredient-card__origin">Nguồn gốc: Bến Tre</span>
+                <span class="ingredient-card__benefit">Dưỡng môi và dưỡng tóc</span>
+                <span class="ingredient-card__more">Dùng trong 6 sản phẩm<img src="assets/icons/arrow-right-20.svg" alt="" width="20" height="20"></span>
+              </span>
+            </a>
+          </li>
+          <li class="ingredients__item" data-ingredient="seed">
+            <a class="ingredient-card" href="#">
+              <img class="ingredient-card__img ingredient-card__img--top" src="assets/images/ingredient-coffee.jpg" alt="" width="1080" height="720" loading="lazy">
+              <span class="ingredient-card__body">
+                <span class="ingredient-card__title">Cà phê Đắk Lắk</span>
+                <span class="ingredient-card__origin">Nguồn gốc: Tây Nguyên</span>
+                <span class="ingredient-card__benefit">Làm sạch và tẩy da chết</span>
+                <span class="ingredient-card__more">Dùng trong 3 sản phẩm<img src="assets/icons/arrow-right-20.svg" alt="" width="20" height="20"></span>
+              </span>
+            </a>
+          </li>
+          <li class="ingredients__item" data-ingredient="seed">
+            <a class="ingredient-card" href="#">
+              <img class="ingredient-card__img ingredient-card__img--bottom" src="assets/images/ingredient-pomelo.jpg" alt="" width="1080" height="720" loading="lazy">
+              <span class="ingredient-card__body">
+                <span class="ingredient-card__title">Bưởi Việt Nam</span>
+                <span class="ingredient-card__origin">Nguồn gốc: Bắc Giang</span>
+                <span class="ingredient-card__benefit">Chắc khỏe tóc và làm sạch</span>
+                <span class="ingredient-card__more">Dùng trong 4 sản phẩm<img src="assets/icons/arrow-right-20.svg" alt="" width="20" height="20"></span>
+              </span>
+            </a>
+          </li>
+          <li class="ingredients__item" data-ingredient="active">
+            <a class="ingredient-card" href="#">
+              <img class="ingredient-card__img ingredient-card__img--bottom" src="assets/images/ingredient-vitamin-b5.jpg" alt="" width="1080" height="720" loading="lazy">
+              <span class="ingredient-card__body">
+                <span class="ingredient-card__title">Vitamin B5</span>
+                <span class="ingredient-card__origin">Nguồn gốc: Tinh chất phục hồi</span>
+                <span class="ingredient-card__benefit">Phục hồi và cấp ẩm</span>
+                <span class="ingredient-card__more">Dùng trong 7 sản phẩm<img src="assets/icons/arrow-right-20.svg" alt="" width="20" height="20"></span>
+              </span>
+            </a>
+          </li>
+        </ul>
+        <p class="ingredients__empty" role="status" data-ingredient-empty></p>
+        <div class="ingredients__progress" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="ingredient-story" aria-labelledby="story-title">
+      <div class="container ingredient-story__container">
+        <img class="ingredient-story__img" src="assets/images/ingredient-story.jpg" alt="Bí đao cắt lát bên dụng cụ thủy tinh trong phòng thí nghiệm" width="1520" height="1014" loading="lazy" data-reveal>
+        <div class="ingredient-story__content" data-reveal>
+          <h2 class="ingredient-story__title" id="story-title"><a href="ingredient-detail.html">Bí đao: làn da cân bằng từ thức quả quen thuộc</a></h2>
+          <p class="ingredient-story__desc">Bí đao được người Việt dùng từ lâu để thanh nhiệt. Trong mỹ phẩm, chiết xuất bí đao giúp làm dịu da, kiểm soát dầu và hỗ trợ da dễ nổi mụn.</p>
+          <dl class="ingredient-story__facts">
+            <div class="ingredient-story__fact">
+              <dt class="ingredient-story__term">Nguồn gốc</dt>
+              <dd class="ingredient-story__value">Đồng bằng sông Cửu Long</dd>
+            </div>
+            <div class="ingredient-story__fact">
+              <dt class="ingredient-story__term">Công dụng</dt>
+              <dd class="ingredient-story__value">Dịu mụn, cân bằng dầu</dd>
+            </div>
+            <div class="ingredient-story__fact">
+              <dt class="ingredient-story__term">Phù hợp</dt>
+              <dd class="ingredient-story__value">Da dầu, da hỗn hợp</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="related-products related-products--ingredient" aria-labelledby="ingredient-products-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 class="section-head__title" id="ingredient-products-title">Sản phẩm chứa bí đao</h2>
+          <a class="text-link" href="products.html">Xem tất cả sản phẩm</a>
+        </div>
+        <ul class="related-products__list" role="list" data-reveal-group>
+          <li class="related-products__item">
+              <article class="product-card product-card--catalog">
+                <a class="product-card__media" href="product-detail.html" tabindex="-1" aria-hidden="true">
+                  <img class="product-card__img" src="assets/images/plp-winter-melon-cleanser-gel.jpg" alt="" width="804" height="1000" loading="lazy">
+                </a>
+                <button class="product-card__fav" type="button" aria-label="Thêm Gel bí đao rửa mặt 500ml vào yêu thích">
+                  <img src="assets/icons/heart.svg" alt="" width="20" height="20">
+                </button>
+                <button class="product-card__cart" type="button" aria-label="Thêm Gel bí đao rửa mặt 500ml vào giỏ hàng">
+                  <img src="assets/icons/handbag.svg" alt="" width="18" height="18">
+                </button>
+                <div class="product-card__info">
+                  <h3 class="product-card__name"><a href="product-detail.html">Gel bí đao rửa mặt 500ml</a></h3>
+                  <p class="product-card__desc">Giảm dầu và mụn</p>
+                  <div class="product-card__meta">
+                    <p class="product-card__prices"><span class="product-card__price">441.000đ</span></p>
+                    <p class="product-card__rating">
+                      <img class="product-card__star" src="assets/icons/star.svg" alt="" width="14" height="14">
+                      <span class="visually-hidden">Đánh giá </span>4,9
+                      <span class="product-card__sold">Đã bán 2.147</span>
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </li>
+          <li class="related-products__item">
+              <article class="product-card product-card--catalog">
+                <a class="product-card__media" href="product-detail.html" tabindex="-1" aria-hidden="true">
+                  <img class="product-card__img" src="assets/images/plp-winter-melon-toner-140.jpg" alt="" width="804" height="1000" loading="lazy">
+                </a>
+                <p class="product-card__badge">Bán chạy</p>
+                <button class="product-card__fav" type="button" aria-label="Thêm Nước bí đao cân bằng da 140ml vào yêu thích">
+                  <img src="assets/icons/heart.svg" alt="" width="20" height="20">
+                </button>
+                <button class="product-card__cart" type="button" aria-label="Thêm Nước bí đao cân bằng da 140ml vào giỏ hàng">
+                  <img src="assets/icons/handbag.svg" alt="" width="18" height="18">
+                </button>
+                <div class="product-card__info">
+                  <h3 class="product-card__name"><a href="product-detail.html">Nước bí đao cân bằng da 140ml</a></h3>
+                  <p class="product-card__desc">Giảm dầu và mụn</p>
+                  <div class="product-card__meta">
+                    <p class="product-card__prices"><span class="product-card__price">192.000đ</span></p>
+                    <p class="product-card__rating">
+                      <img class="product-card__star" src="assets/icons/star.svg" alt="" width="14" height="14">
+                      <span class="visually-hidden">Đánh giá </span>4,8
+                      <span class="product-card__sold">Đã bán 4.412</span>
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </li>
+          <li class="related-products__item">
+              <article class="product-card product-card--catalog">
+                <a class="product-card__media" href="product-detail.html" tabindex="-1" aria-hidden="true">
+                  <img class="product-card__img" src="assets/images/plp-winter-melon-sunscreen-milk.jpg" alt="" width="804" height="1000" loading="lazy">
+                </a>
+                <button class="product-card__fav" type="button" aria-label="Thêm Sữa chống nắng bí đao vào yêu thích">
+                  <img src="assets/icons/heart.svg" alt="" width="20" height="20">
+                </button>
+                <button class="product-card__cart" type="button" aria-label="Thêm Sữa chống nắng bí đao vào giỏ hàng">
+                  <img src="assets/icons/handbag.svg" alt="" width="18" height="18">
+                </button>
+                <div class="product-card__info">
+                  <h3 class="product-card__name"><a href="product-detail.html">Sữa chống nắng bí đao</a></h3>
+                  <p class="product-card__desc">Chống nắng, bảo vệ da trước các tia UV</p>
+                  <div class="product-card__meta">
+                    <p class="product-card__prices"><span class="product-card__price">432.000đ</span></p>
+                    <p class="product-card__rating">
+                      <img class="product-card__star" src="assets/icons/star.svg" alt="" width="14" height="14">
+                      <span class="visually-hidden">Đánh giá </span>4,7
+                      <span class="product-card__sold">Đã bán 28.141</span>
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </li>
+          <li class="related-products__item">
+              <article class="product-card product-card--catalog">
+                <a class="product-card__media" href="product-detail.html" tabindex="-1" aria-hidden="true">
+                  <img class="product-card__img" src="assets/images/plp-palm-sugar-shower-gel.jpg" alt="" width="804" height="1000" loading="lazy">
+                </a>
+                <button class="product-card__fav" type="button" aria-label="Thêm Gel tắm đường thốt nốt An Giang vào yêu thích">
+                  <img src="assets/icons/heart.svg" alt="" width="20" height="20">
+                </button>
+                <button class="product-card__cart" type="button" aria-label="Thêm Gel tắm đường thốt nốt An Giang vào giỏ hàng">
+                  <img src="assets/icons/handbag.svg" alt="" width="18" height="18">
+                </button>
+                <div class="product-card__info">
+                  <h3 class="product-card__name"><a href="product-detail.html">Gel tắm đường thốt nốt An Giang</a></h3>
+                  <p class="product-card__desc">Làm sạch, cấp ẩm</p>
+                  <div class="product-card__meta">
+                    <p class="product-card__prices"><span class="product-card__price">241.000đ</span></p>
+                    <p class="product-card__rating">
+                      <img class="product-card__star" src="assets/icons/star.svg" alt="" width="14" height="14">
+                      <span class="visually-hidden">Đánh giá </span>4,8
+                      <span class="product-card__sold">Đã bán 144.293</span>
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__columns">
+        <div class="footer__col footer__col--about">
+          <a class="footer__logo" href="index.html" aria-label="Cocoon – Trang chủ">
+            <picture>
+              <source media="(min-width: 768px)" srcset="assets/images/logo-cocoon-footer.svg" width="244" height="96">
+              <img class="footer__logo-img" src="assets/images/logo-cocoon-footer-mobile.svg" alt="Cocoon Original Vietnam" width="129" height="44">
+            </picture>
+          </a>
+          <p class="footer__desc">Mỗi sản phẩm của Cocoon là sự kết hợp giữa nguyên liệu bản địa Việt Nam và công thức thuần chay, an toàn cho làn da.</p>
+        </div>
+
+        <nav class="footer__col" aria-labelledby="footer-heading-products">
+          <h2 class="footer__heading" id="footer-heading-products">Sản phẩm</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="#">Chăm sóc da mặt</a></li>
+            <li><a class="footer__link" href="#">Chăm sóc tóc</a></li>
+            <li><a class="footer__link" href="#">Chăm sóc cơ thể</a></li>
+            <li><a class="footer__link" href="#">Chăm sóc môi</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col footer__col--info" aria-labelledby="footer-heading-info">
+          <h2 class="footer__heading" id="footer-heading-info">Thông tin</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="brand.html">Câu chuyện thương hiệu</a></li>
+            <li><a class="footer__link" href="#">Chứng nhận</a></li>
+            <li><a class="footer__link" href="ingredients.html">Thư viện nguyên liệu</a></li>
+            <li><a class="footer__link" href="#">Bài viết</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col" aria-labelledby="footer-heading-support">
+          <h2 class="footer__heading" id="footer-heading-support">Hỗ trợ</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="faq.html">Câu hỏi thường gặp</a></li>
+            <li><a class="footer__link" href="returns.html">Đổi trả hàng</a></li>
+            <li><a class="footer__link" href="shipping.html">Vận chuyển</a></li>
+            <li><a class="footer__link" href="contact.html">Liên hệ</a></li>
+            <li><a class="footer__link" href="policy.html">Chính sách</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copyright">© 2026 Cocoon Việt Nam</p>
+        <ul class="footer__social" aria-label="Mạng xã hội">
+          <li>
+            <a class="footer__social-link" href="#" aria-label="Facebook">
+              <img class="footer__social-icon" src="assets/icons/facebook.svg" alt="" width="20" height="20">
+            </a>
+          </li>
+          <li>
+            <a class="footer__social-link" href="#" aria-label="Instagram">
+              <img class="footer__social-icon" src="assets/icons/instagram.svg" alt="" width="20" height="20">
+            </a>
+          </li>
+          <li>
+            <a class="footer__social-link" href="#" aria-label="YouTube">
+              <img class="footer__social-icon" src="assets/icons/youtube.svg" alt="" width="20" height="20">
+            </a>
+          </li>
+          <li>
+            <a class="footer__social-link" href="#" aria-label="TikTok">
+              <img class="footer__social-icon" src="assets/icons/tiktok.svg" alt="" width="20" height="20">
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mini-cart" id="mini-cart" data-mini-cart>
+    <div class="mini-cart__overlay" data-mini-cart-close></div>
+    <section class="mini-cart__panel" role="dialog" aria-modal="true" aria-labelledby="mini-cart-title" tabindex="-1">
+      <header class="mini-cart__head">
+        <h2 class="mini-cart__title" id="mini-cart-title">Giỏ hàng (<span data-mini-cart-count>0</span>)</h2>
+        <button class="mini-cart__close" type="button" aria-label="Đóng giỏ hàng" data-mini-cart-close>
+          <img src="assets/icons/close-24.svg" alt="" width="24" height="24">
+        </button>
+      </header>
+
+      <div class="mini-cart__offer" data-mini-cart-offer>
+        <div class="mini-cart__offer-card">
+          <div class="mini-cart__notice">
+            <img class="mini-cart__notice-icon" src="assets/icons/truck-24.svg" alt="" width="24" height="24">
+            <p class="mini-cart__message" data-mini-cart-message aria-live="polite">Đơn hàng được miễn phí vận chuyển</p>
+            <p class="mini-cart__threshold">Đơn từ 299.000đ</p>
+          </div>
+          <div class="mini-cart__progress" role="progressbar" aria-label="Tiến độ miễn phí vận chuyển" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" data-mini-cart-progress>
+            <span class="mini-cart__progress-bar" data-mini-cart-bar></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mini-cart__body">
+        <ul class="mini-cart__list" role="list" data-mini-cart-list></ul>
+        <p class="mini-cart__empty" data-mini-cart-empty hidden>Giỏ hàng của bạn đang trống.</p>
+      </div>
+
+      <footer class="mini-cart__foot" data-mini-cart-foot>
+        <p class="mini-cart__subtotal">
+          <span class="mini-cart__subtotal-label">Tạm tính</span>
+          <span class="mini-cart__subtotal-value" data-mini-cart-subtotal>0đ</span>
+        </p>
+        <a class="btn btn--dark mini-cart__checkout" href="checkout.html">Thanh toán</a>
+        <a class="mini-cart__view" href="cart.html">Xem giỏ hàng</a>
+      </footer>
+    </section>
+
+    <template data-mini-cart-template>
+      <li class="cart-line">
+        <div class="cart-line__media">
+          <img class="cart-line__img" src="" alt="" width="88" height="110" loading="lazy">
+        </div>
+        <div class="cart-line__body">
+          <p class="cart-line__name"></p>
+          <p class="cart-line__variant"></p>
+          <div class="cart-line__row">
+            <div class="qty qty--sm">
+              <button class="qty__btn" type="button" data-qty-step="-1">
+                <img src="assets/icons/minus-14.svg" alt="" width="14" height="14">
+              </button>
+              <input class="qty__input" type="number" min="1" max="99" inputmode="numeric">
+              <button class="qty__btn" type="button" data-qty-step="1">
+                <img src="assets/icons/plus-14.svg" alt="" width="14" height="14">
+              </button>
+            </div>
+            <p class="cart-line__price"></p>
+          </div>
+        </div>
+      </li>
+    </template>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1939,3 +1939,67 @@ const initContact = () => {
 initFaq();
 initPolicyTabs();
 initContact();
+
+const initReveal = () => {
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const targets = [...document.querySelectorAll('[data-reveal]')];
+  document.querySelectorAll('[data-reveal-group]').forEach((group) => targets.push(...group.children));
+  if (targets.length === 0) return;
+
+  const show = (element, order) => {
+    element.style.setProperty('--reveal-delay', `${Math.min(order, 5) * 100}ms`);
+    element.classList.replace('reveal', 'reveal--visible');
+
+    const finish = (event) => {
+      if (event.target !== element) return;
+      element.classList.remove('reveal--visible');
+      element.style.removeProperty('--reveal-delay');
+      element.removeEventListener('animationend', finish);
+    };
+    element.addEventListener('animationend', finish);
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.filter((entry) => entry.isIntersecting).forEach((entry, order) => {
+      observer.unobserve(entry.target);
+      show(entry.target, order);
+    });
+  }, { rootMargin: '0px 0px -10% 0px' });
+
+  targets.forEach((element) => {
+    element.classList.add('reveal');
+    observer.observe(element);
+  });
+};
+
+initReveal();
+
+const initIngredients = () => {
+  const page = document.querySelector('[data-ingredients]');
+  if (!page) return;
+
+  const search = page.querySelector('[data-ingredient-search]');
+  const tabs = Array.from(page.querySelectorAll('[data-ingredient-filter]'));
+  const items = Array.from(page.querySelectorAll('[data-ingredient]'));
+  const empty = page.querySelector('[data-ingredient-empty]');
+  let group = 'all';
+
+  const apply = () => {
+    const query = plainText(search.value.trim());
+    items.forEach((item) => {
+      const inGroup = group === 'all' || item.dataset.ingredient === group;
+      item.hidden = !inGroup || !plainText(item.textContent).includes(query);
+    });
+    empty.textContent = items.every((item) => item.hidden) ? 'Không tìm thấy nguyên liệu phù hợp.' : '';
+  };
+
+  tabs.forEach((tab) => tab.addEventListener('click', () => {
+    group = tab.dataset.ingredientFilter;
+    tabs.forEach((item) => item.setAttribute('aria-pressed', String(item === tab)));
+    apply();
+  }));
+  search.addEventListener('input', apply);
+};
+
+initIngredients();
