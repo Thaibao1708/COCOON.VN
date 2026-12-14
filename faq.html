@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Câu hỏi thường gặp – Cocoon Việt Nam</title>
+  <link rel="preload" href="assets/fonts/Manrope-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/account.css">
+  <link rel="stylesheet" href="css/support.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header__announcement">
+      <p class="header__announcement-text">Miễn phí vận chuyển cho đơn từ 299.000đ</p>
+    </div>
+
+    <div class="header__main">
+      <div class="container">
+        <div class="header__inner">
+          <button class="header__menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false">
+            <img class="header__menu-icon header__menu-icon--mobile" src="assets/icons/menu-mobile.svg" alt="" width="44" height="44">
+            <img class="header__menu-icon header__menu-icon--tablet" src="assets/icons/menu-tablet.svg" alt="" width="26" height="26">
+          </button>
+
+          <a class="header__logo" href="index.html" aria-label="Cocoon – Trang chủ">
+            <picture>
+              <source media="(min-width: 768px)" srcset="assets/images/logo-cocoon.svg">
+              <img class="header__logo-img" src="assets/images/logo-cocoon-mobile.svg" alt="Cocoon Original Vietnam" width="99" height="39">
+            </picture>
+          </a>
+
+          <nav class="header__nav" aria-label="Menu chính">
+            <ul class="header__nav-list">
+              <li><a class="header__nav-link" href="products.html">Sản phẩm</a></li>
+              <li><a class="header__nav-link" href="#">Thương hiệu</a></li>
+              <li><a class="header__nav-link" href="#">Nguyên liệu</a></li>
+              <li><a class="header__nav-link header__nav-link--current" aria-current="true" href="faq.html">Hỗ trợ</a></li>
+            </ul>
+          </nav>
+
+          <div class="header__actions">
+            <a class="header__action" href="#" aria-label="Tìm kiếm">
+              <img class="header__action-icon" src="assets/icons/search.svg" alt="" width="22" height="22">
+            </a>
+            <a class="header__action header__action--account" href="login.html" aria-label="Tài khoản">
+              <img class="header__action-icon" src="assets/icons/user.svg" alt="" width="22" height="22">
+            </a>
+            <button class="header__action" type="button" aria-label="Giỏ hàng" aria-haspopup="dialog" aria-controls="mini-cart" data-mini-cart-open>
+              <img class="header__action-icon" src="assets/icons/bag.svg" alt="" width="22" height="22">
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main data-support>
+    <section class="support-banner" aria-labelledby="support-title">
+      <img class="support-banner__img" src="assets/images/support-banner.jpg" alt="" width="1030" height="1527">
+      <nav class="support-banner__breadcrumb" aria-label="Đường dẫn">
+        <div class="container">
+          <ol class="breadcrumb">
+            <li class="breadcrumb__item"><a class="breadcrumb__link" href="index.html">Trang chủ</a></li>
+            <li class="breadcrumb__item"><span class="breadcrumb__current">Hỗ trợ</span></li>
+          </ol>
+        </div>
+      </nav>
+      <div class="container support-banner__body">
+        <h1 class="support-banner__title" id="support-title">Chúng tôi có thể giúp gì cho bạn?</h1>
+        <p class="support-banner__desc">Tìm nhanh câu trả lời cho những thắc mắc phổ biến khi mua sắm cùng Cocoon.</p>
+      </div>
+    </section>
+
+    <div class="account account--support">
+      <div class="container account__container">
+        <nav class="account-nav" aria-label="Hỗ trợ khách hàng">
+          <ul class="account-nav__list" role="list">
+            <li class="account-nav__item account-nav__item--current">
+              <a class="account-nav__link account-nav__link--current" href="faq.html" aria-current="page">
+                <span class="account-nav__label">Câu hỏi thường gặp</span>
+                <img class="account-nav__caret account-nav__caret--down" src="assets/icons/caret-right-16.svg" alt="" width="16" height="16">
+              </a>
+            </li>
+            <li class="account-nav__item">
+              <a class="account-nav__link" href="returns.html">
+                <span class="account-nav__label">Đổi trả hàng</span>
+                <img class="account-nav__caret" src="assets/icons/caret-right-16.svg" alt="" width="16" height="16">
+              </a>
+            </li>
+            <li class="account-nav__item">
+              <a class="account-nav__link" href="shipping.html">
+                <span class="account-nav__label">Vận chuyển</span>
+                <img class="account-nav__caret" src="assets/icons/caret-right-16.svg" alt="" width="16" height="16">
+              </a>
+            </li>
+            <li class="account-nav__item">
+              <a class="account-nav__link" href="policy.html">
+                <span class="account-nav__label">Chính sách</span>
+                <img class="account-nav__caret" src="assets/icons/caret-right-16.svg" alt="" width="16" height="16">
+              </a>
+            </li>
+            <li class="account-nav__item">
+              <a class="account-nav__link" href="contact.html">
+                <span class="account-nav__label">Liên hệ</span>
+                <img class="account-nav__caret" src="assets/icons/caret-right-16.svg" alt="" width="16" height="16">
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="account__content support support--faq">
+          <h2 class="visually-hidden">Câu hỏi thường gặp</h2>
+          <div class="faq-search">
+            <label class="visually-hidden" for="faq-query">Tìm câu hỏi</label>
+            <img class="faq-search__icon" src="assets/icons/support-search.svg" alt="" width="22" height="22">
+            <input class="faq-search__input" id="faq-query" type="search" placeholder="Nhập câu hỏi hoặc từ khóa…" autocomplete="off" data-faq-search>
+          </div>
+
+          <div class="filter-chips support-chips" role="group" aria-label="Chủ đề câu hỏi">
+            <button class="filter-chip support-chip" type="button" data-faq-filter="order" aria-pressed="true">Đặt hàng</button>
+            <button class="filter-chip support-chip" type="button" data-faq-filter="payment" aria-pressed="false">Thanh toán</button>
+            <button class="filter-chip support-chip" type="button" data-faq-filter="shipping" aria-pressed="false">Vận chuyển</button>
+            <button class="filter-chip support-chip" type="button" data-faq-filter="returns" aria-pressed="false">Đổi trả</button>
+            <button class="filter-chip support-chip" type="button" data-faq-filter="product" aria-pressed="false">Sản phẩm</button>
+            <button class="filter-chip support-chip" type="button" data-faq-filter="account" aria-pressed="false">Tài khoản</button>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" data-faq-item="order" open>
+              <summary class="faq-item__question">
+                <span class="faq-item__text">Làm sao để đặt hàng trên website Cocoon?</span>
+                <img class="faq-item__icon faq-item__icon--plus" src="assets/icons/support-plus.svg" alt="" width="24" height="24">
+                <img class="faq-item__icon faq-item__icon--minus" src="assets/icons/support-minus.svg" alt="" width="24" height="24">
+              </summary>
+              <p class="faq-item__answer">Chọn sản phẩm, bấm “Thêm vào giỏ”, kiểm tra giỏ hàng rồi tiến hành thanh toán. Bạn không cần tạo tài khoản để đặt hàng, nhưng đăng nhập sẽ giúp theo dõi đơn dễ hơn.</p>
+            </details>
+            <details class="faq-item" data-faq-item="order account">
+              <summary class="faq-item__question">
+                <span class="faq-item__text">Tôi có thể đặt hàng mà không cần tài khoản không?</span>
+                <img class="faq-item__icon faq-item__icon--plus" src="assets/icons/support-plus.svg" alt="" width="24" height="24">
+                <img class="faq-item__icon faq-item__icon--minus" src="assets/icons/support-minus.svg" alt="" width="24" height="24">
+              </summary>
+              <p class="faq-item__answer">Được. Bạn chỉ cần điền thông tin nhận hàng ở bước thanh toán. Tạo tài khoản giúp bạn lưu địa chỉ và xem lại lịch sử đơn hàng.</p>
+            </details>
+            <details class="faq-item" data-faq-item="order returns">
+              <summary class="faq-item__question">
+                <span class="faq-item__text">Tôi có thể sửa hoặc hủy đơn sau khi đặt không?</span>
+                <img class="faq-item__icon faq-item__icon--plus" src="assets/icons/support-plus.svg" alt="" width="24" height="24">
+                <img class="faq-item__icon faq-item__icon--minus" src="assets/icons/support-minus.svg" alt="" width="24" height="24">
+              </summary>
+              <p class="faq-item__answer">Bạn có thể hủy đơn đang xử lý trong mục Lịch sử đơn hàng. Nếu cần sửa thông tin, hãy gọi hotline 1900 9300 trước khi đơn được giao cho đơn vị vận chuyển.</p>
+            </details>
+            <details class="faq-item" data-faq-item="order payment">
+              <summary class="faq-item__question">
+                <span class="faq-item__text">Mã giảm giá được áp dụng như thế nào?</span>
+                <img class="faq-item__icon faq-item__icon--plus" src="assets/icons/support-plus.svg" alt="" width="24" height="24">
+                <img class="faq-item__icon faq-item__icon--minus" src="assets/icons/support-minus.svg" alt="" width="24" height="24">
+              </summary>
+              <p class="faq-item__answer">Nhập mã vào ô mã giảm giá ở giỏ hàng rồi bấm áp dụng. Mức giảm được trừ vào tổng đơn trước khi bạn thanh toán.</p>
+            </details>
+            <details class="faq-item" data-faq-item="order payment">
+              <summary class="faq-item__question">
+                <span class="faq-item__text">Cocoon hỗ trợ những hình thức thanh toán nào?</span>
+                <img class="faq-item__icon faq-item__icon--plus" src="assets/icons/support-plus.svg" alt="" width="24" height="24">
+                <img class="faq-item__icon faq-item__icon--minus" src="assets/icons/support-minus.svg" alt="" width="24" height="24">
+              </summary>
+              <p class="faq-item__answer">Cocoon hỗ trợ thanh toán khi nhận hàng, chuyển khoản ngân hàng, ví điện tử và thẻ.</p>
+            </details>
+            <details class="faq-item" data-faq-item="order shipping">
+              <summary class="faq-item__question">
+                <span class="faq-item__text">Bao lâu thì tôi nhận được hàng?</span>
+                <img class="faq-item__icon faq-item__icon--plus" src="assets/icons/support-plus.svg" alt="" width="24" height="24">
+                <img class="faq-item__icon faq-item__icon--minus" src="assets/icons/support-minus.svg" alt="" width="24" height="24">
+              </summary>
+              <p class="faq-item__answer">Giao hàng tiêu chuẩn mất 2–5 ngày làm việc, giao hàng nhanh mất 1–2 ngày làm việc.</p>
+            </details>
+            <details class="faq-item" data-faq-item="order product">
+              <summary class="faq-item__question">
+                <span class="faq-item__text">Sản phẩm của Cocoon có thực sự thuần chay không?</span>
+                <img class="faq-item__icon faq-item__icon--plus" src="assets/icons/support-plus.svg" alt="" width="24" height="24">
+                <img class="faq-item__icon faq-item__icon--minus" src="assets/icons/support-minus.svg" alt="" width="24" height="24">
+              </summary>
+              <p class="faq-item__answer">Có. Sản phẩm của Cocoon không dùng thành phần từ động vật và không thử nghiệm trên động vật, được The Vegan Society và PETA chứng nhận.</p>
+            </details>
+            <details class="faq-item" data-faq-item="returns" hidden>
+              <summary class="faq-item__question">
+                <span class="faq-item__text">Tôi có thể đổi trả sản phẩm trong bao lâu?</span>
+                <img class="faq-item__icon faq-item__icon--plus" src="assets/icons/support-plus.svg" alt="" width="24" height="24">
+                <img class="faq-item__icon faq-item__icon--minus" src="assets/icons/support-minus.svg" alt="" width="24" height="24">
+              </summary>
+              <p class="faq-item__answer">Bạn gửi yêu cầu trong vòng 7 ngày kể từ khi nhận hàng, sản phẩm còn nguyên tem, nhãn và chưa qua sử dụng.</p>
+            </details>
+          </div>
+          <p class="support__empty" role="status" data-faq-empty></p>
+
+          <div class="support-cta">
+            <div class="support-cta__body">
+              <h2 class="support-cta__title">Chưa tìm thấy câu trả lời?</h2>
+              <p class="support-cta__text">Đội ngũ Cocoon luôn sẵn sàng hỗ trợ bạn mỗi ngày.</p>
+            </div>
+            <a class="btn btn--light support-cta__btn" href="contact.html">Liên hệ chúng tôi</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__columns">
+        <div class="footer__col footer__col--about">
+          <a class="footer__logo" href="index.html" aria-label="Cocoon – Trang chủ">
+            <picture>
+              <source media="(min-width: 768px)" srcset="assets/images/logo-cocoon-footer.svg" width="244" height="96">
+              <img class="footer__logo-img" src="assets/images/logo-cocoon-footer-mobile.svg" alt="Cocoon Original Vietnam" width="129" height="44">
+            </picture>
+          </a>
+          <p class="footer__desc">Mỗi sản phẩm của Cocoon là sự kết hợp giữa nguyên liệu bản địa Việt Nam và công thức thuần chay, an toàn cho làn da.</p>
+        </div>
+
+        <nav class="footer__col" aria-labelledby="footer-heading-products">
+          <h2 class="footer__heading" id="footer-heading-products">Sản phẩm</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="#">Chăm sóc da mặt</a></li>
+            <li><a class="footer__link" href="#">Chăm sóc tóc</a></li>
+            <li><a class="footer__link" href="#">Chăm sóc cơ thể</a></li>
+            <li><a class="footer__link" href="#">Chăm sóc môi</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col footer__col--info" aria-labelledby="footer-heading-info">
+          <h2 class="footer__heading" id="footer-heading-info">Thông tin</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="#">Câu chuyện thương hiệu</a></li>
+            <li><a class="footer__link" href="#">Chứng nhận</a></li>
+            <li><a class="footer__link" href="#">Thư viện nguyên liệu</a></li>
+            <li><a class="footer__link" href="#">Bài viết</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col" aria-labelledby="footer-heading-support">
+          <h2 class="footer__heading" id="footer-heading-support">Hỗ trợ</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="faq.html">Câu hỏi thường gặp</a></li>
+            <li><a class="footer__link" href="returns.html">Đổi trả hàng</a></li>
+            <li><a class="footer__link" href="shipping.html">Vận chuyển</a></li>
+            <li><a class="footer__link" href="contact.html">Liên hệ</a></li>
+            <li><a class="footer__link" href="policy.html">Chính sách</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copyright">© 2026 Cocoon Việt Nam</p>
+        <ul class="footer__social" aria-label="Mạng xã hội">
+          <li>
+            <a class="footer__social-link" href="#" aria-label="Facebook">
+              <img class="footer__social-icon" src="assets/icons/facebook.svg" alt="" width="20" height="20">
+            </a>
+          </li>
+          <li>
+            <a class="footer__social-link" href="#" aria-label="Instagram">
+              <img class="footer__social-icon" src="assets/icons/instagram.svg" alt="" width="20" height="20">
+            </a>
+          </li>
+          <li>
+            <a class="footer__social-link" href="#" aria-label="YouTube">
+              <img class="footer__social-icon" src="assets/icons/youtube.svg" alt="" width="20" height="20">
+            </a>
+          </li>
+          <li>
+            <a class="footer__social-link" href="#" aria-label="TikTok">
+              <img class="footer__social-icon" src="assets/icons/tiktok.svg" alt="" width="20" height="20">
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mini-cart" id="mini-cart" data-mini-cart>
+    <div class="mini-cart__overlay" data-mini-cart-close></div>
+    <section class="mini-cart__panel" role="dialog" aria-modal="true" aria-labelledby="mini-cart-title" tabindex="-1">
+      <header class="mini-cart__head">
+        <h2 class="mini-cart__title" id="mini-cart-title">Giỏ hàng (<span data-mini-cart-count>0</span>)</h2>
+        <button class="mini-cart__close" type="button" aria-label="Đóng giỏ hàng" data-mini-cart-close>
+          <img src="assets/icons/close-24.svg" alt="" width="24" height="24">
+        </button>
+      </header>
+
+      <div class="mini-cart__offer" data-mini-cart-offer>
+        <div class="mini-cart__offer-card">
+          <div class="mini-cart__notice">
+            <img class="mini-cart__notice-icon" src="assets/icons/truck-24.svg" alt="" width="24" height="24">
+            <p class="mini-cart__message" data-mini-cart-message aria-live="polite">Đơn hàng được miễn phí vận chuyển</p>
+            <p class="mini-cart__threshold">Đơn từ 299.000đ</p>
+          </div>
+          <div class="mini-cart__progress" role="progressbar" aria-label="Tiến độ miễn phí vận chuyển" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" data-mini-cart-progress>
+            <span class="mini-cart__progress-bar" data-mini-cart-bar></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mini-cart__body">
+        <ul class="mini-cart__list" role="list" data-mini-cart-list></ul>
+        <p class="mini-cart__empty" data-mini-cart-empty hidden>Giỏ hàng của bạn đang trống.</p>
+      </div>
+
+      <footer class="mini-cart__foot" data-mini-cart-foot>
+        <p class="mini-cart__subtotal">
+          <span class="mini-cart__subtotal-label">Tạm tính</span>
+          <span class="mini-cart__subtotal-value" data-mini-cart-subtotal>0đ</span>
+        </p>
+        <a class="btn btn--dark mini-cart__checkout" href="checkout.html">Thanh toán</a>
+        <a class="mini-cart__view" href="cart.html">Xem giỏ hàng</a>
+      </footer>
+    </section>
+
+    <template data-mini-cart-template>
+      <li class="cart-line">
+        <div class="cart-line__media">
+          <img class="cart-line__img" src="" alt="" width="88" height="110" loading="lazy">
+        </div>
+        <div class="cart-line__body">
+          <p class="cart-line__name"></p>
+          <p class="cart-line__variant"></p>
+          <div class="cart-line__row">
+            <div class="qty qty--sm">
+              <button class="qty__btn" type="button" data-qty-step="-1">
+                <img src="assets/icons/minus-14.svg" alt="" width="14" height="14">
+              </button>
+              <input class="qty__input" type="number" min="1" max="99" inputmode="numeric">
+              <button class="qty__btn" type="button" data-qty-step="1">
+                <img src="assets/icons/plus-14.svg" alt="" width="14" height="14">
+              </button>
+            </div>
+            <p class="cart-line__price"></p>
+          </div>
+        </div>
+      </li>
+    </template>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

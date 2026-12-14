@@ -1850,3 +1850,92 @@ const initQuiz = () => {
 };
 
 initQuiz();
+
+const plainText = (text) => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/đ/gi, 'd').toLowerCase();
+
+const initFaq = () => {
+  const search = document.querySelector('[data-faq-search]');
+  if (!search) return;
+
+  const items = Array.from(document.querySelectorAll('[data-faq-item]'));
+  const chips = Array.from(document.querySelectorAll('[data-faq-filter]'));
+  const empty = document.querySelector('[data-faq-empty]');
+  let topic = 'order';
+
+  const apply = () => {
+    const query = plainText(search.value.trim());
+    items.forEach((item) => {
+      item.hidden = query
+        ? !plainText(item.textContent).includes(query)
+        : !item.dataset.faqItem.split(' ').includes(topic);
+    });
+    chips.forEach((chip) => chip.setAttribute('aria-pressed', String(!query && chip.dataset.faqFilter === topic)));
+    empty.textContent = items.every((item) => item.hidden) ? 'Không tìm thấy câu hỏi phù hợp.' : '';
+  };
+
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    topic = chip.dataset.faqFilter;
+    search.value = '';
+    apply();
+  }));
+  search.addEventListener('input', apply);
+};
+
+const initPolicyTabs = () => {
+  const tabs = Array.from(document.querySelectorAll('[data-support] [role="tab"]'));
+  if (tabs.length === 0) return;
+
+  const select = (tab) => {
+    tabs.forEach((item) => {
+      const active = item === tab;
+      item.setAttribute('aria-selected', String(active));
+      item.setAttribute('aria-pressed', String(active));
+      item.tabIndex = active ? 0 : -1;
+      document.getElementById(item.getAttribute('aria-controls')).hidden = !active;
+    });
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', (event) => {
+      const offset = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (!offset) return;
+      event.preventDefault();
+      const next = tabs[(index + offset + tabs.length) % tabs.length];
+      select(next);
+      next.focus();
+    });
+  });
+};
+
+const CONTACT_RULES = {
+  name: (value) => (value ? '' : 'Vui lòng nhập họ và tên'),
+  phone: (value) => (PHONE.test(value.replace(/\s/g, '')) ? '' : 'Vui lòng nhập số điện thoại hợp lệ'),
+  email: (value) => (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? '' : 'Vui lòng nhập email hợp lệ'),
+  message: (value) => (value ? '' : 'Vui lòng nhập nội dung cần hỗ trợ'),
+};
+
+const initContact = () => {
+  const form = document.querySelector('[data-contact-form]');
+  if (!form) return;
+
+  const fields = Array.from(form.querySelectorAll('[required]'));
+  const status = form.querySelector('[data-contact-status]');
+
+  form.addEventListener('input', (event) => {
+    if (event.target.hasAttribute('aria-invalid')) showFieldError(event.target, '');
+    status.textContent = '';
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    status.textContent = '';
+    if (!validateFields(fields, CONTACT_RULES)) return;
+    form.reset();
+    status.textContent = 'Cảm ơn bạn, Cocoon sẽ phản hồi sớm nhất.';
+  });
+};
+
+initFaq();
+initPolicyTabs();
+initContact();
